@@ -1,30 +1,33 @@
 {
-  "document_version": "1.6",
-  "reviewed_on": "2026-11-21",
-  "engine_revision": "2ba8cc6b4f059ec09b4e6ed71d08c70b5022d4b3",
+  "document_version": "1.7",
+  "reviewed_on": "2026-11-29",
+  "engine_revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
   "source_sha256": {
     "modules/levels/level_classifier.py": "e4242fdc70c61c16c1f67eb584a5ef3f19466e624618e89722d66eae940f3feb",
     "modules/levels/definitions.py": "b73bdf07cc0e15f7cb22e957b88794ee486eafdfa76df5f7c44a553bf8579f94",
     "modules/levels/descriptors.py": "31072313cd013526618d3a2e2325e241b567efab10caeada8dfef882d4a4123b",
     "modules/rss/engine.py": "00fd3d770934a5c06b0bf44ff782876bfc506c1e09ff4c0889a438920c5da935",
-    "core/kidney_categories.py": "6b2865a76db8ab062cbe67551c8f352de433f1a56d9eca542a02ad2620a8b086",
+    "core/kidney_categories.py": "4b5f19b89a1c30f40a5c0473f9bf82d36139461f87f9c1509f7f522a93603fd0",
     "core/hypertension.py": "cdd628e1b443e2602e0c6ab6bcddf7a5a1678180ab2bf58105eb62709ef29fe0",
     "core/version.py": "474e1cf7c1d71ad030be6e44109faad52d469fcb4b8f4db3c968cfe149e62026",
     "modules/lipids/severe_hypercholesterolemia.py": "ff42ef3491a5f8b4d7fff96e5913b059e0885f93202a6b5409d7478679c8b5b7",
     "modules/prevent/eligibility.py": "fa21e90c748c85acc4a9c7737fcb25efe50014f6e79a9fccf999c4e93f0dd917",
     "modules/prevent/precision.py": "d7082cd77c765b939ddc2960d296d26b6e89b7ddf1390d55b44e79e528a6eb4a",
-    "modules/prevent/treatment_effects.py": "f130a69e9d180cba8e07911556a14e58caa7881503b583c383e278e60d95906a",
-    "api/simulate.py": "fefcede5c98d948128da9f0c536353c93efaa660d92900f4676adb380565b83b",
-    "modules/prevent/option_effects.py": "d850efc49278fdc3f050bb6a43ab006a40848366ada084a0886f1a26fd56de10",
+    "modules/prevent/treatment_effects.py": "4fa06033dc3ef9fd51d28b76ac3b51c41939c3c988a3555a7fdd4630d7c9e940",
+    "api/simulate.py": "412a2043216fde6cf5b3f5da615e15442d7781f78f974770da504034538e40dd",
+    "modules/prevent/option_effects.py": "670d6eb51be4556e060310e4ccd7a6247d5e3c1d5e81df8e06c964a9c79d5de3",
     "modules/prevent/relative_reduction.py": "b1d9982c540e6f71b6cd05ee5b88afd7371a4b9d419c5cf4609476546fd9e012",
-    "modules/actions/plan_options.py": "4c73fdbcc1da29c549c1476253b811f8e4085ab70dbef61298c3e5d169327bab",
-    "modules/prevent/lipid_bands.py": "56f3a8909665cf704595db5d1165310f03d5feaf0386a66554cd72014787fe4d",
+    "modules/actions/plan_options.py": "20b8fb6ccdf69bd558962522f9672fde775752d01a77965b41135d8e7a08c651",
+    "modules/prevent/lipid_bands.py": "7027a3a7bf796fc65aea434dab098720a35b9b7876b7dbceba14b115586e29c8",
     "modules/lipids/cac_zero_policy.py": "ed029284150ff870043479814af2447d634e8fcd1772d8af04a1d5fb1b9a951a",
     "modules/liver/fib4.py": "01562139406dd83d0d1dd0ff327db94a5cad79ab04d433f3229ebcc93681e428",
     "modules/kidney/kfre.py": "aedfd2a25d898db4d4a25f48645c79ab0228fe9eb762630fa4ae44bfb82f67d3",
     "modules/heart_failure/pre_hf.py": "8e5e800e06f4e8ee4c34cf9208732cbe76a3cf8a1e73dc31ae0da47a9fc7d56a",
-    "modules/hypertension/primary_aldosteronism.py": "4bfe2cda48dc71066c555b6a9af03de937987c33964b7b5d053cda282b4c7604",
-    "modules/af/stroke_prevention.py": "10a9ae4dbee1ead3556dfb1b26b6021dde49890ba80f28fc2ec52b38fff9f405"
+    "modules/hypertension/primary_aldosteronism.py": "0b538369dcdbf962af9845913f3c45a614a38ef61f07cae0d4ff7e40302bbdeb",
+    "modules/af/stroke_prevention.py": "f6daa02769faacb0cec90fbaf1be3075095b21d5dd1c3f130170104d6fc29b81",
+    "modules/evidence/registry.py": "5e154f29a02287eefdf2d923819aeb14357cef35b9252319fd7cc1b199cd1262",
+    "modules/evidence/lever_standard.py": "d7e62ebf8727ecd9bf3a316b184cfd05084c3bfea1901fa040f931272e075482",
+    "modules/prevent/plan_goals.py": "4751a480b69b99d2e0846825a3a2a976ef4ecf6fee53675a209def8b22471598"
   },
   "rss": {
     "version": "rss-methodology-v2",
@@ -609,6 +612,578 @@
     "LEVEL_1_MINIMAL_RISK"
   ],
   "interpretation": "RCCKM-specific rules and weights are prespecified implementation choices. Clinical evaluation is reported separately from software verification.",
+  "option_catalog": {
+    "options": [
+      {
+        "id": "statin",
+        "name": "Start a statin",
+        "curve": "ascvd",
+        "population": "Statin trials across baseline risk, including primary prevention; the proportional benefit per mmol/L was at least as large at low risk (CTT 2012). Offered by the engine's statin gate.",
+        "endpoint": "major vascular events (heart attack, stroke, coronary death or revascularisation)",
+        "endpoint_match": "broader",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "ctt_2010",
+            "source": "CTT 2010",
+            "citation": "Cholesterol Treatment Trialists' (CTT) Collaboration. Lancet 2010;376:1670-81",
+            "doi": "10.1016/S0140-6736(10)61350-5",
+            "unit": "per 1.0 mmol/L (38.67 mg/dL) LDL-C",
+            "point": 0.78,
+            "low": 0.76,
+            "high": 0.8,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "intensify",
+        "name": "Stronger statin",
+        "curve": "ascvd",
+        "population": "Statin trials across baseline risk, including primary prevention; the proportional benefit per mmol/L was at least as large at low risk (CTT 2012). Offered by the engine's statin gate.",
+        "endpoint": "major vascular events",
+        "endpoint_match": "broader",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "ctt_2010",
+            "source": "CTT 2010",
+            "citation": "Cholesterol Treatment Trialists' (CTT) Collaboration. Lancet 2010;376:1670-81",
+            "doi": "10.1016/S0140-6736(10)61350-5",
+            "unit": "per 1.0 mmol/L (38.67 mg/dL) LDL-C",
+            "point": 0.78,
+            "low": 0.76,
+            "high": 0.8,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "ezetimibe",
+        "name": "Ezetimibe",
+        "curve": "ascvd",
+        "population": "Outcome trials enrolled people with cardiovascular disease (IMPROVE-IT, FOURIER) or at high risk (CLEAR Outcomes). The effect is scaled by LDL-C lowering, which acts through the same LDL relation as statins (Silverman 2016), so it applies across PREVENT's range.",
+        "endpoint": "CV death, MI, unstable angina, revascularisation or stroke",
+        "endpoint_match": "broader",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "improve_it_2015",
+            "source": "IMPROVE-IT 2015",
+            "citation": "Cannon CP, et al (IMPROVE-IT). Ezetimibe added to statin therapy after acute coronary syndromes. N Engl J Med 2015;372:2387-2397",
+            "doi": "10.1056/NEJMoa1410489",
+            "unit": "",
+            "point": 0.936,
+            "low": 0.89,
+            "high": 0.99,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "bempedoic",
+        "name": "Bempedoic acid",
+        "curve": "ascvd",
+        "population": "Outcome trials enrolled people with cardiovascular disease (IMPROVE-IT, FOURIER) or at high risk (CLEAR Outcomes). The effect is scaled by LDL-C lowering, which acts through the same LDL relation as statins (Silverman 2016), so it applies across PREVENT's range.",
+        "endpoint": "CV death, MI, stroke or coronary revascularisation",
+        "endpoint_match": "broader",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "clear_outcomes_2023",
+            "source": "CLEAR Outcomes 2023",
+            "citation": "Nissen SE, et al (CLEAR Outcomes). Bempedoic acid and cardiovascular outcomes in statin-intolerant patients. N Engl J Med 2023;388:1353-1364",
+            "doi": "10.1056/NEJMoa2215024",
+            "unit": "",
+            "point": 0.87,
+            "low": 0.79,
+            "high": 0.96,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "pcsk9",
+        "name": "PCSK9 injection",
+        "curve": "ascvd",
+        "population": "Outcome trials enrolled people with cardiovascular disease (IMPROVE-IT, FOURIER) or at high risk (CLEAR Outcomes). The effect is scaled by LDL-C lowering, which acts through the same LDL relation as statins (Silverman 2016), so it applies across PREVENT's range.",
+        "endpoint": "CV death, MI, stroke, unstable angina or revascularisation",
+        "endpoint_match": "broader",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "fourier_2017",
+            "source": "FOURIER 2017",
+            "citation": "Sabatine MS, et al (FOURIER). Evolocumab and clinical outcomes in patients with cardiovascular disease. N Engl J Med 2017;376:1713-1722",
+            "doi": "10.1056/NEJMoa1615664",
+            "unit": "",
+            "point": 0.85,
+            "low": 0.79,
+            "high": 0.92,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "bp",
+        "name": "Lower blood pressure",
+        "curve": "ascvd",
+        "population": "Blood pressure trials across populations (Ettehad 2016); smaller effects with type 2 diabetes (Nazarzadeh 2022) and with CKD plus type 2 diabetes (Zeng 2026), used for those patients.",
+        "endpoint": "heart attack, stroke, heart failure or cardiovascular death",
+        "endpoint_match": "broader",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "ettehad_2016_mace",
+            "source": "Ettehad 2016",
+            "citation": "Ettehad D, et al. Blood pressure lowering for prevention of cardiovascular disease and death. Lancet 2016;387:957-67",
+            "doi": "10.1016/S0140-6736(15)01225-8",
+            "unit": "per 10 mmHg SBP",
+            "point": 0.8,
+            "low": 0.77,
+            "high": 0.83,
+            "on_curve": true,
+            "withheld_because": ""
+          },
+          {
+            "ref": "nazarzadeh_2022_diabetes",
+            "source": "Nazarzadeh 2022, type 2 diabetes",
+            "citation": "Nazarzadeh M, et al (BPLTTC). Lancet Diabetes Endocrinol 2022;10:645-54",
+            "doi": "10.1016/S2213-8587(22)00172-3",
+            "unit": "per 5 mmHg SBP",
+            "point": 0.94,
+            "low": 0.91,
+            "high": 0.98,
+            "on_curve": true,
+            "withheld_because": ""
+          },
+          {
+            "ref": "zeng_2026_diabetes_ckd",
+            "source": "Zeng 2026, type 2 diabetes with CKD",
+            "citation": "Zeng G, et al (BPLTTC). Lancet 2026;407:1626-38",
+            "doi": "10.1016/S0140-6736(26)00367-3",
+            "unit": "per 5 mmHg SBP",
+            "point": 0.96,
+            "low": 0.9,
+            "high": 1.02,
+            "on_curve": false,
+            "withheld_because": "magnitude: interval 0.9-1.02 includes no effect"
+          }
+        ]
+      },
+      {
+        "id": "bp_hf",
+        "name": "Lower blood pressure",
+        "curve": "hf",
+        "population": "Blood pressure trials (Ettehad 2016); by CKD stage below eGFR 60 (Zeng 2026).",
+        "endpoint": "heart failure",
+        "endpoint_match": "matched",
+        "combination": "own_lane",
+        "effects": [
+          {
+            "ref": "ettehad_2016_hf",
+            "source": "Ettehad 2016",
+            "citation": "Ettehad D, et al. Lancet 2016;387:957-67",
+            "doi": "10.1016/S0140-6736(15)01225-8",
+            "unit": "per 10 mmHg SBP",
+            "point": 0.72,
+            "low": 0.67,
+            "high": 0.78,
+            "on_curve": true,
+            "withheld_because": ""
+          },
+          {
+            "ref": "zeng_2026_hf_ckd_3a",
+            "source": "Zeng 2026, CKD G3a",
+            "citation": "Zeng G, et al (BPLTTC). Lancet 2026;407:1626-38",
+            "doi": "10.1016/S0140-6736(26)00367-3",
+            "unit": "per 5 mmHg SBP",
+            "point": 0.83,
+            "low": 0.75,
+            "high": 0.93,
+            "on_curve": true,
+            "withheld_because": ""
+          },
+          {
+            "ref": "zeng_2026_hf_ckd_3b",
+            "source": "Zeng 2026, CKD G3b",
+            "citation": "Zeng G, et al (BPLTTC). Lancet 2026;407:1626-38",
+            "doi": "10.1016/S0140-6736(26)00367-3",
+            "unit": "per 5 mmHg SBP",
+            "point": 0.86,
+            "low": 0.74,
+            "high": 0.99,
+            "on_curve": true,
+            "withheld_because": ""
+          },
+          {
+            "ref": "zeng_2026_hf_ckd_4_5",
+            "source": "Zeng 2026, CKD G4-5",
+            "citation": "Zeng G, et al (BPLTTC). Lancet 2026;407:1626-38",
+            "doi": "10.1016/S0140-6736(26)00367-3",
+            "unit": "per 5 mmHg SBP",
+            "point": 0.88,
+            "low": 0.67,
+            "high": 1.16,
+            "on_curve": false,
+            "withheld_because": "magnitude: interval 0.67-1.16 includes no effect"
+          }
+        ]
+      },
+      {
+        "id": "combo",
+        "name": "Statin + BP together",
+        "curve": "ascvd",
+        "population": "People without cardiovascular disease, on neither a statin nor blood pressure treatment (TIPS-3, HOPE-3, PolyIran); the engine offers it only to such patients.",
+        "endpoint": "CV death, heart attack, stroke or revascularisation",
+        "endpoint_match": "broader",
+        "combination": "replaces",
+        "effects": [
+          {
+            "ref": "joseph_2021_fdc_no_aspirin",
+            "source": "Joseph 2021",
+            "citation": "Joseph P, et al (Polypill Trialists' Collaboration). Fixed-dose combination therapies with and without aspirin for primary prevention of cardiovascular disease: an individual participant data meta-analysis. Lancet 2021;398:1133-1146",
+            "doi": "10.1016/S0140-6736(21)01827-4",
+            "unit": "",
+            "point": 0.68,
+            "low": 0.57,
+            "high": 0.81,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "diet",
+        "name": "Mediterranean eating",
+        "curve": "ascvd",
+        "population": "Adults at high cardiovascular risk without cardiovascular disease (PREDIMED); the engine's gate.",
+        "endpoint": "heart attack, stroke or cardiovascular death",
+        "endpoint_match": "matched",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "predimed_2018_pooled",
+            "source": "PREDIMED 2018",
+            "citation": "Estruch R, et al (PREDIMED). N Engl J Med 2018;378:e34, Supplementary Appendix",
+            "doi": "10.1056/NEJMoa1800389",
+            "unit": "",
+            "point": 0.7,
+            "low": 0.55,
+            "high": 0.89,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "aspirin",
+        "name": "Low-dose aspirin",
+        "curve": "ascvd",
+        "population": "Adults without cardiovascular disease: with diabetes (ASCEND) or pooled primary prevention trials (Zheng 2019). Shown with its bleeding harm.",
+        "endpoint": "heart attack, stroke, TIA or vascular death",
+        "endpoint_match": "broader",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "ascend_2018",
+            "source": "ASCEND 2018",
+            "citation": "ASCEND Study Collaborative Group. N Engl J Med 2018;379:1529-39",
+            "doi": "10.1056/NEJMoa1804988",
+            "unit": "",
+            "point": 0.88,
+            "low": 0.79,
+            "high": 0.97,
+            "on_curve": true,
+            "withheld_because": ""
+          },
+          {
+            "ref": "zheng_2019",
+            "source": "Zheng 2019",
+            "citation": "Zheng SL, Roddick AJ. JAMA 2019;321:277-87 (corrected June 11, 2019)",
+            "doi": "10.1001/jama.2018.20578",
+            "unit": "",
+            "point": 0.89,
+            "low": 0.84,
+            "high": 0.94,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "glp1",
+        "name": "GLP-1 medicine",
+        "curve": "ascvd",
+        "population": "Type 2 diabetes with CKD in FLOW's range (FLOW). Without prior cardiovascular disease the effect could be none (Grenet 2026; REWIND's subgroup 0.87, 0.74-1.02), so no number there.",
+        "endpoint": "CV death, heart attack or stroke",
+        "endpoint_match": "matched",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "flow_2024_mace",
+            "source": "FLOW 2024",
+            "citation": "Perkovic V, et al (FLOW). Effects of semaglutide on chronic kidney disease in patients with type 2 diabetes. N Engl J Med 2024;391:109-121",
+            "doi": "10.1056/NEJMoa2403347",
+            "unit": "",
+            "point": 0.82,
+            "low": 0.68,
+            "high": 0.98,
+            "on_curve": true,
+            "withheld_because": ""
+          },
+          {
+            "ref": "grenet_2026",
+            "source": "Grenet 2026",
+            "citation": "Grenet G, et al. GLP-1 receptor agonists for primary cardiovascular disease prevention in type 2 diabetes, a systematic review. BMJ Open Diabetes Res Care 2026;14(4):e006225",
+            "doi": "10.1136/bmjdrc-2026-006225",
+            "unit": "",
+            "point": 0.88,
+            "low": 0.74,
+            "high": 1.05,
+            "on_curve": false,
+            "withheld_because": "magnitude: interval 0.74-1.05 includes no effect"
+          }
+        ]
+      },
+      {
+        "id": "metformin",
+        "name": "Metformin",
+        "curve": "ascvd",
+        "population": "Overweight adults newly diagnosed with type 2 diabetes (UKPDS 34); the engine's gate requires BMI 25 or more and the engine's metformin suggestion.",
+        "endpoint": "heart attack (applied to heart attack and stroke)",
+        "endpoint_match": "narrower",
+        "combination": "replaces",
+        "effects": [
+          {
+            "ref": "ukpds34_1998_mi",
+            "source": "UKPDS 34 (1998)",
+            "citation": "UK Prospective Diabetes Study (UKPDS) Group. Effect of intensive blood-glucose control with metformin on complications in overweight patients with type 2 diabetes (UKPDS 34). Lancet 1998;352:854-865",
+            "doi": "10.1016/S0140-6736(98)07037-8",
+            "unit": "",
+            "point": 0.61,
+            "low": 0.41,
+            "high": 0.89,
+            "on_curve": false,
+            "withheld_because": "endpoint: the trial measured a narrower outcome than the curve"
+          }
+        ]
+      },
+      {
+        "id": "salt_sub",
+        "name": "Salt substitute",
+        "curve": "ascvd",
+        "population": "Prior stroke or age 60+ with high blood pressure (SSaSS, rural China); the engine's gate mirrors it.",
+        "endpoint": "stroke, acute coronary syndrome or vascular death",
+        "endpoint_match": "broader",
+        "combination": "multiplied",
+        "effects": [
+          {
+            "ref": "ssass_2021",
+            "source": "SSaSS 2021",
+            "citation": "Neal B, et al (SSaSS). Effect of salt substitution on cardiovascular events and death. N Engl J Med 2021;385:1067-1077",
+            "doi": "10.1056/NEJMoa2105675",
+            "unit": "",
+            "point": 0.87,
+            "low": 0.8,
+            "high": 0.94,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "sglt2",
+        "name": "SGLT2 medicine",
+        "curve": "hf",
+        "population": "Type 2 diabetes (SGLT2 outcome trials, Zelniker 2019).",
+        "endpoint": "heart failure hospital stays, applied to any new heart failure",
+        "endpoint_match": "broader",
+        "combination": "own_lane",
+        "effects": [
+          {
+            "ref": "zelniker_2019",
+            "source": "Zelniker 2019",
+            "citation": "Zelniker TA, et al. SGLT2 inhibitors for primary and secondary prevention in type 2 diabetes. Lancet 2019;393:31-39",
+            "doi": "10.1016/S0140-6736(18)32590-X",
+            "unit": "",
+            "point": 0.69,
+            "low": 0.61,
+            "high": 0.79,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "sglt2_kidney",
+        "name": "SGLT2 medicine (kidneys)",
+        "curve": "kidney",
+        "population": "Type 2 diabetes, CKD or heart failure (SMART-C, 10 trials); the engine's gate and KFRE.",
+        "endpoint": "kidney failure",
+        "endpoint_match": "broader",
+        "combination": "own_lane",
+        "effects": [
+          {
+            "ref": "smart_c_2026_kidney_failure",
+            "source": "SMART-C 2026",
+            "citation": "Neuen BL, et al (SMART-C). SGLT2 inhibitors and kidney outcomes by glomerular filtration rate and albuminuria: a meta-analysis. JAMA 2026;335:233-244",
+            "doi": "10.1001/jama.2025.20834",
+            "unit": "",
+            "point": 0.66,
+            "low": 0.58,
+            "high": 0.75,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "glp1_kidney",
+        "name": "GLP-1 medicine (kidneys)",
+        "curve": "kidney",
+        "population": "Type 2 diabetes with CKD in FLOW's eGFR and UACR range; the engine's gate.",
+        "endpoint": "kidney failure, 50% eGFR decline or kidney death",
+        "endpoint_match": "broader",
+        "combination": "own_lane",
+        "effects": [
+          {
+            "ref": "flow_2024_kidney",
+            "source": "FLOW 2024",
+            "citation": "Perkovic V, et al (FLOW). Effects of semaglutide on chronic kidney disease in patients with type 2 diabetes. N Engl J Med 2024;391:109-121",
+            "doi": "10.1056/NEJMoa2403347",
+            "unit": "",
+            "point": 0.79,
+            "low": 0.66,
+            "high": 0.94,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "finerenone",
+        "name": "Finerenone",
+        "curve": "kidney",
+        "population": "Type 2 diabetes with albuminuric CKD on an ACE inhibitor or ARB (FIDELITY); the engine's finerenone gate.",
+        "endpoint": "end-stage kidney disease (dialysis or transplant)",
+        "endpoint_match": "matched",
+        "combination": "own_lane",
+        "effects": [
+          {
+            "ref": "fidelity_2022_eskd",
+            "source": "FIDELITY 2022",
+            "citation": "Agarwal R, et al (FIDELITY). Cardiovascular and kidney outcomes with finerenone in patients with type 2 diabetes and chronic kidney disease: the FIDELITY pooled analysis. Eur Heart J 2022;43:474-484",
+            "doi": "10.1093/eurheartj/ehab777",
+            "unit": "",
+            "point": 0.8,
+            "low": 0.64,
+            "high": 0.99,
+            "on_curve": true,
+            "withheld_because": ""
+          }
+        ]
+      }
+    ],
+    "plan_items": [
+      {
+        "item": "Metformin",
+        "when": "Engine suggests metformin; type 2 diabetes",
+        "states": "Fewer heart attacks: 39% in UKPDS",
+        "basis": "Shown in a large trial",
+        "trial_result": [
+          {
+            "label": "Heart attacks",
+            "per_100": 61,
+            "low": 41,
+            "high": 89,
+            "p_value": null,
+            "ref": "ukpds34_1998_mi"
+          }
+        ],
+        "summary": "Metformin lowered any diabetes-related end point by 32% (95% CI 13-47%), diabetes-related death by 42% (9-63%) and death from any cause by 36% (9-55%) over a median 10.7 years.",
+        "ref": "ukpds34_1998",
+        "citation": "UK Prospective Diabetes Study (UKPDS) Group. Effect of intensive blood-glucose control with metformin on complications in overweight patients with type 2 diabetes (UKPDS 34). Lancet 1998;352:854-865",
+        "doi": "10.1016/S0140-6736(98)07037-8"
+      },
+      {
+        "item": "Metformin",
+        "when": "Engine suggests metformin to prevent diabetes; prediabetes",
+        "states": "Prevents diabetes: 31% fewer new cases",
+        "basis": "Proven in trials",
+        "trial_result": [
+          {
+            "label": "New cases of diabetes",
+            "per_100": 69,
+            "low": 57,
+            "high": 83,
+            "p_value": null,
+            "ref": "dpp_2002_metformin"
+          }
+        ],
+        "summary": "Metformin lowered new diabetes by 31% vs placebo; it did not lower heart attacks or strokes over 21 years.",
+        "ref": "dpp_2002_metformin",
+        "citation": "Diabetes Prevention Program Research Group. Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin. N Engl J Med 2002;346:393-403",
+        "doi": "10.1056/NEJMoa012512"
+      },
+      {
+        "item": "Metformin",
+        "when": "As above, with prior gestational diabetes",
+        "states": "Prevents diabetes: half the new cases",
+        "basis": "Proven in trials",
+        "trial_result": [
+          {
+            "label": "New cases of diabetes",
+            "per_100": 50,
+            "low": null,
+            "high": null,
+            "p_value": 0.006,
+            "ref": "ratner_2008_metformin_gdm"
+          }
+        ],
+        "summary": "Metformin lowered new diabetes by 50% vs placebo; it did not lower heart attacks or strokes over 21 years.",
+        "ref": "ratner_2008_metformin_gdm",
+        "citation": "Ratner RE, et al; Diabetes Prevention Program Research Group. Prevention of diabetes in women with a history of gestational diabetes: effects of metformin and lifestyle interventions. J Clin Endocrinol Metab 2008;93:4774-9",
+        "doi": "10.1210/jc.2008-0772"
+      },
+      {
+        "item": "GLP-1 medicine",
+        "when": "Engine suggests a GLP-1; type 2 diabetes outside FLOW's population",
+        "states": "Lowers A1c about 1 point and weight about 4 kg",
+        "basis": "Proven in trials",
+        "trial_result": [
+          {
+            "label": "Heart attacks, strokes and heart deaths",
+            "per_100": 88,
+            "low": 74,
+            "high": 105,
+            "p_value": null,
+            "ref": "grenet_2026"
+          }
+        ],
+        "summary": "Pooled hazard ratio 0.88 (95% CI 0.74-1.05); not significant, low certainty.",
+        "ref": "grenet_2026",
+        "citation": "Grenet G, et al. GLP-1 receptor agonists for primary cardiovascular disease prevention in type 2 diabetes, a systematic review. BMJ Open Diabetes Res Care 2026;14(4):e006225",
+        "doi": "10.1136/bmjdrc-2026-006225"
+      },
+      {
+        "item": "GLP-1 medicine",
+        "when": "Engine suggests a GLP-1 for weight; no diabetes",
+        "states": "Helps with weight loss",
+        "basis": "Proven in trials",
+        "trial_result": [],
+        "summary": "In STEP 1, semaglutide 2.4 mg weekly plus lifestyle support: body weight -14.9% vs -2.4% on placebo at 68 weeks (difference 12.4 points, 95% CI 11.5-13.4). A trial average, not this patient's estimate.",
+        "ref": "wilding_2021_step1",
+        "citation": "Wilding JPH, et al (STEP 1). Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med 2021;384:989-1002",
+        "doi": "10.1056/NEJMoa2032183"
+      }
+    ]
+  },
   "implementation_changes": [
     {
       "pr": 80,

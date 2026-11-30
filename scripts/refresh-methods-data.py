@@ -39,7 +39,7 @@ SOURCE_FILES = (
 )
 CURVES = {"ascvd": "Heart attack and stroke (PREVENT 10-year ASCVD)", "hf": "Heart failure (PREVENT 10-year)",
           "kidney": "Kidney failure (KFRE 5-year)"}
-COMBINE = {"multiplied": "Multiplies into the plan", "replaces": "Replaces statin and BP (never stacked)",
+COMBINE = {"multiplied": "Multiplies into the plan", "replaces": "Replaces the separate statin and BP effects (never stacked)",
            "own_lane": "Its own outcome"}
 SHORT = {"ctt": "CTT", "ukpds34": "UKPDS 34", "flow": "FLOW", "smart": "SMART-C", "fidelity": "FIDELITY",
          "ssass": "SSaSS", "ukpds34": "UKPDS 34 (1998)", "clear": "CLEAR Outcomes", "fourier": "FOURIER", "improve": "IMPROVE-IT", "ascend": "ASCEND",
@@ -128,7 +128,11 @@ def catalog_html(cat: dict) -> str:
             f'{_link(x)}: {_fmt(x["point"])} ({_fmt(x["low"])}&ndash;{_fmt(x["high"])}){" " + escape(x["unit"]) if x["unit"] else ""}'
             + ("" if x["on_curve"] else f' &middot; <i>not on the curve: {escape(x["withheld_because"].split(": ", 1)[-1])}</i>')
             for x in o["effects"])
-        rows.append(f'<tr><th scope="row">{escape(o["name"])}<br><small>{escape(CURVES[o["curve"]])}; {escape(COMBINE[o["combination"]]).lower()}</small></th>'
+        on_curve = any(x["on_curve"] for x in o["effects"])
+        role = COMBINE[o["combination"]] if on_curve else "Plan item, never on the curve"
+        if o["combination"] == "replaces" and on_curve and o["id"] != "combo":
+            role = "Never stacked on the effects it overlaps"
+        rows.append(f'<tr><th scope="row">{escape(o["name"])}<br><small>{escape(CURVES[o["curve"]])}; {escape(role[0].lower() + role[1:])}</small></th>'
                     f'<td>{escape(o["population"])}</td><td>{eff}</td><td>{escape(o["endpoint"])} ({escape(o["endpoint_match"])})</td></tr>')
     table = ('<div class="table-scroll" tabindex="0" role="region" aria-label="Option catalog"><table><caption>Option catalog: '
              'every option and the trial effect behind it, from the engine&rsquo;s evidence registry and lever standard.</caption>'

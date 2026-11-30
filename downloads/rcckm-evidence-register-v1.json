@@ -1,15 +1,15 @@
 {
-  "document_version": "1.7",
-  "verified_on": "2026-11-29",
+  "document_version": "1.8",
+  "verified_on": "2026-11-30",
   "maintained_by": "Risk Continuum Health LLC",
   "engine_repository": "rcckm-nextjs-preview",
-  "engine_revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
-  "tested_application_revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
+  "engine_revision": "074c94ebb1c3dbdba21773916d79d800267733e9",
+  "tested_application_revision": "074c94ebb1c3dbdba21773916d79d800267733e9",
   "source_relationship": "The documented implementation reference is the tested revision; CI ran on the merge to main.",
   "deployment_note": "Source revision alone does not establish which version is being served.",
   "current_ci": {
-    "run_id": 46327294973,
-    "url": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/actions/runs/46327294973",
+    "run_id": 46347651373,
+    "url": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/actions/runs/46347651373",
     "date_et": "2026-11-29",
     "conclusion": "success",
     "jobs": [
@@ -36,25 +36,25 @@
     ]
   },
   "routine_validation": {
-    "run_id": 46327294973,
-    "revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
+    "run_id": 46347651373,
+    "revision": "074c94ebb1c3dbdba21773916d79d800267733e9",
     "date_et": "2026-11-29",
     "suite": "Full pytest suite, each of Ubuntu and Windows",
-    "passed": 7099,
+    "passed": 7139,
     "skipped": 185,
     "warnings": 2,
     "platform_log_receipts": {
       "Ubuntu": [
-        "7099 passed, 185 skipped, 2 warnings in 457.74s (0:07:37)"
+        "7139 passed, 185 skipped, 2 warnings in 488.69s (0:08:08)"
       ],
       "Windows": [
-        "7099 passed, 185 skipped, 2 warnings in 605.40s (0:10:05)"
+        "7139 passed, 185 skipped, 2 warnings in 897.03s (0:14:57)"
       ]
     }
   },
   "clinical_output_snapshots": {
-    "run_id": 46327294973,
-    "revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
+    "run_id": 46347651373,
+    "revision": "074c94ebb1c3dbdba21773916d79d800267733e9",
     "date_et": "2026-11-29",
     "status": "PASS",
     "snapshots": 770,
@@ -93,20 +93,20 @@
     "run_id": 44963454994
   },
   "on_device_engine_parity": {
-    "run_id": 46327294973,
+    "run_id": 46347651373,
     "runtime": "pyodide",
     "journeys": 116,
     "responses_compared": 1624,
     "mismatches": 0
   },
   "fhir_paste_parity": {
-    "run_id": 46327294973,
+    "run_id": 46347651373,
     "journeys": 500,
     "status": "PASS",
     "scope": "Agreement of supported FHIR and paste-normalized synthetic inputs."
   },
   "nextjs_build_and_browser": {
-    "run_id": 46327294973,
+    "run_id": 46347651373,
     "status": "PASS",
     "scope": "Next.js build, typecheck and web tests, including the patient-view and take-home link tests."
   },
@@ -123,8 +123,10 @@
       "#194",
       "#195",
       "#196",
-      "#199"
-    ]
+      "#199",
+      "#200"
+    ],
+    "changes_in_v1_8": "Semaglutide 2.4 mg weekly (SELECT) as a secondary-prevention plan item (#200); trial results shown as a line, not a circle (#203)."
   },
   "clinical_evaluation": {
     "status": "PLANNED",
@@ -141,6 +143,105 @@
     "Independent clinical usefulness, prospective benefit and calibration of the RCCKM-specific frameworks remain evaluation priorities."
   ],
   "historical_validation": {
+    "2026-11-29_v1.7": {
+      "engine_revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
+      "tested_application_revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
+      "current_ci": {
+        "run_id": 46327294973,
+        "url": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/actions/runs/46327294973",
+        "date_et": "2026-11-29",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "tests (ubuntu-24.04)",
+            "conclusion": "success"
+          },
+          {
+            "name": "tests (windows-latest)",
+            "conclusion": "success"
+          },
+          {
+            "name": "clinical-outputs",
+            "conclusion": "success"
+          },
+          {
+            "name": "parity",
+            "conclusion": "success"
+          },
+          {
+            "name": "nextjs",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "routine_validation": {
+        "run_id": 46327294973,
+        "revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
+        "date_et": "2026-11-29",
+        "suite": "Full pytest suite, each of Ubuntu and Windows",
+        "passed": 7099,
+        "skipped": 185,
+        "warnings": 2,
+        "platform_log_receipts": {
+          "Ubuntu": [
+            "7099 passed, 185 skipped, 2 warnings in 457.74s (0:07:37)"
+          ],
+          "Windows": [
+            "7099 passed, 185 skipped, 2 warnings in 605.40s (0:10:05)"
+          ]
+        }
+      },
+      "clinical_output_snapshots": {
+        "run_id": 46327294973,
+        "revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
+        "date_et": "2026-11-29",
+        "status": "PASS",
+        "snapshots": 770,
+        "result": "No clinical output changes across the snapshot set.",
+        "contents": "EMR note, patient roadmap, action list, PREVENT, diagnoses, report panels, scripted statin reconciliation and the patient view's plan options, produced through the same API functions the web app calls.",
+        "independent_contract": "critic500_contract_v6",
+        "contract_journeys": 725,
+        "contract_failures": 0,
+        "approval_rule": "A pull request that changes any snapshot file blocks merge until the physician owner applies the clinical-approved label after reviewing the grouped diff.",
+        "adopted": "2026-11-13",
+        "replaces": "Frozen-candidate deterministic replay and model-assisted semantic review (application PRs #97, #101).",
+        "evidence_trace": "Every curve bend in every snapshot case (the everything-plan and each option alone) traced to a registry record that passes the lever standard; effect sizes, heart failure and kidney final risks recomputed; no effect counted twice; every plan item states its trial benefit."
+      },
+      "on_device_engine_parity": {
+        "run_id": 46327294973,
+        "runtime": "pyodide",
+        "journeys": 116,
+        "responses_compared": 1624,
+        "mismatches": 0
+      },
+      "fhir_paste_parity": {
+        "run_id": 46327294973,
+        "journeys": 500,
+        "status": "PASS",
+        "scope": "Agreement of supported FHIR and paste-normalized synthetic inputs."
+      },
+      "nextjs_build_and_browser": {
+        "run_id": 46327294973,
+        "status": "PASS",
+        "scope": "Next.js build, typecheck and web tests, including the patient-view and take-home link tests."
+      },
+      "option_estimates": {
+        "catalog": "lever evidence standard and evidence registry (modules/evidence/lever_standard.py, modules/evidence/registry.py)",
+        "export": "downloads/rcckm-methods-data-v1.json, key option_catalog (every option, its trial effect and interval, endpoint match, combination rule; plan items with their stated benefit)",
+        "changes_in_v1_7": "One ranked plan (#195, #196); heart attack and stroke options multiply into the plan; plan items state their trial benefit (#199); evidence trace on every change (#189); option catalog generated from the engine.",
+        "physician_approvals": [
+          "application PR #187",
+          "#188",
+          "#189",
+          "#190",
+          "#193",
+          "#194",
+          "#195",
+          "#196",
+          "#199"
+        ]
+      }
+    },
     "2026-11-21_v1.6": {
       "engine_revision": "2ba8cc6b4f059ec09b4e6ed71d08c70b5022d4b3",
       "tested_application_revision": "2ba8cc6b4f059ec09b4e6ed71d08c70b5022d4b3",

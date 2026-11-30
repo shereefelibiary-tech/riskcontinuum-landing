@@ -1,7 +1,7 @@
 {
-  "document_version": "1.7",
-  "reviewed_on": "2026-11-29",
-  "engine_revision": "e1b3fedaf23b616d6047f6129e279282de732ced",
+  "document_version": "1.8",
+  "reviewed_on": "2026-11-30",
+  "engine_revision": "074c94ebb1c3dbdba21773916d79d800267733e9",
   "source_sha256": {
     "modules/levels/level_classifier.py": "e4242fdc70c61c16c1f67eb584a5ef3f19466e624618e89722d66eae940f3feb",
     "modules/levels/definitions.py": "b73bdf07cc0e15f7cb22e957b88794ee486eafdfa76df5f7c44a553bf8579f94",
@@ -14,8 +14,8 @@
     "modules/prevent/eligibility.py": "fa21e90c748c85acc4a9c7737fcb25efe50014f6e79a9fccf999c4e93f0dd917",
     "modules/prevent/precision.py": "d7082cd77c765b939ddc2960d296d26b6e89b7ddf1390d55b44e79e528a6eb4a",
     "modules/prevent/treatment_effects.py": "4fa06033dc3ef9fd51d28b76ac3b51c41939c3c988a3555a7fdd4630d7c9e940",
-    "api/simulate.py": "412a2043216fde6cf5b3f5da615e15442d7781f78f974770da504034538e40dd",
-    "modules/prevent/option_effects.py": "670d6eb51be4556e060310e4ccd7a6247d5e3c1d5e81df8e06c964a9c79d5de3",
+    "api/simulate.py": "e947d0647d3e3d542a8120126fb9e641cce8f86a5d618a3bcaaf4887b9d0a1eb",
+    "modules/prevent/option_effects.py": "456163965592483f55c984903dd2fca79f7878193f53bce64684edd615ff86f4",
     "modules/prevent/relative_reduction.py": "b1d9982c540e6f71b6cd05ee5b88afd7371a4b9d419c5cf4609476546fd9e012",
     "modules/actions/plan_options.py": "20b8fb6ccdf69bd558962522f9672fde775752d01a77965b41135d8e7a08c651",
     "modules/prevent/lipid_bands.py": "7027a3a7bf796fc65aea434dab098720a35b9b7876b7dbceba14b115586e29c8",
@@ -25,9 +25,9 @@
     "modules/heart_failure/pre_hf.py": "8e5e800e06f4e8ee4c34cf9208732cbe76a3cf8a1e73dc31ae0da47a9fc7d56a",
     "modules/hypertension/primary_aldosteronism.py": "0b538369dcdbf962af9845913f3c45a614a38ef61f07cae0d4ff7e40302bbdeb",
     "modules/af/stroke_prevention.py": "f6daa02769faacb0cec90fbaf1be3075095b21d5dd1c3f130170104d6fc29b81",
-    "modules/evidence/registry.py": "5e154f29a02287eefdf2d923819aeb14357cef35b9252319fd7cc1b199cd1262",
-    "modules/evidence/lever_standard.py": "d7e62ebf8727ecd9bf3a316b184cfd05084c3bfea1901fa040f931272e075482",
-    "modules/prevent/plan_goals.py": "4751a480b69b99d2e0846825a3a2a976ef4ecf6fee53675a209def8b22471598"
+    "modules/evidence/registry.py": "d55e3be23284845fb753f29cfa26fd6d3cd103e4781ec95d864e84c215bca0a5",
+    "modules/evidence/lever_standard.py": "310f9d1e2287dbff6f04a6315a81076f676e9cf6ce9568ffa42f878b1269c03c",
+    "modules/prevent/plan_goals.py": "dc78c0b6268571bc7d2578649361fd53c7d8f547d0fbf8f7bd311ec3e7f6c3ff"
   },
   "rss": {
     "version": "rss-methodology-v2",
@@ -1181,6 +1181,26 @@
         "ref": "wilding_2021_step1",
         "citation": "Wilding JPH, et al (STEP 1). Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med 2021;384:989-1002",
         "doi": "10.1056/NEJMoa2032183"
+      },
+      {
+        "item": "GLP-1 medicine",
+        "when": "Secondary prevention: prior MI, stroke or symptomatic PAD; BMI 27 or more; age 45 or more; no diabetes",
+        "states": "Semaglutide 2.4 mg weekly: 20% fewer heart attacks, strokes and heart deaths in SELECT",
+        "basis": "Proven in a large trial",
+        "trial_result": [
+          {
+            "label": "Heart attacks, strokes and heart deaths",
+            "per_100": 80,
+            "low": 72,
+            "high": 90,
+            "p_value": null,
+            "ref": "lincoff_2023_select"
+          }
+        ],
+        "summary": "Semaglutide 2.4 mg weekly: hazard ratio 0.80 (95% CI 0.72-0.90) for heart attacks, strokes and heart deaths vs placebo.",
+        "ref": "lincoff_2023_select",
+        "citation": "Lincoff AM, et al (SELECT). Semaglutide and cardiovascular outcomes in obesity without diabetes. N Engl J Med 2023;389:2221-32",
+        "doi": "10.1056/NEJMoa2307563"
       }
     ]
   },

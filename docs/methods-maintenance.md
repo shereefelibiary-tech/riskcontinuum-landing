@@ -1,6 +1,14 @@
 # Methods and evidence: maintenance
 
-Version 1.7 describes application revision
+Version 1.8 describes application revision
+`074c94ebb1c3dbdba21773916d79d800267733e9` (production, November 30, 2026),
+tested in CI run `46347651373`: 7,139 tests passed, 185 skipped on each
+platform; snapshots unchanged; on-device parity 116 journeys, 1,624 responses,
+zero mismatches. It adds the SELECT plan item (secondary prevention) and the
+trial result as a line instead of a circle. RSS weights and Level rule IDs are
+unchanged.
+
+Version 1.7 described application revision
 `e1b3fedaf23b616d6047f6129e279282de732ced` (production, November 29, 2026),
 tested in CI run `46327294973`. It describes the ranked plan, heart attack and
 stroke options multiplying into the plan, plan items that state their own

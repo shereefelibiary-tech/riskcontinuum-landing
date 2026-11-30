@@ -1414,9 +1414,9 @@ Management Considerations:
       <div class="rk-list" role="group" aria-label="Options ranked by people in 100 spared over 30 years">
         <button class="rk-row" type="button" data-lever="statin" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Start a statin</b><small>Proven in trials</small></span><span class="rk-bar"><i style="width:100%"></i></span><span class="rk-out">Fewer heart attacks and strokes</span></span><span class="rk-num">&minus;3<small>in 30 yr</small></span></button>
         <button class="rk-row" type="button" data-lever="bp" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Systolic BP to 120</b><small>Proven in trials</small></span><span class="rk-bar"><i style="width:66.7%"></i></span><span class="rk-out">Fewer heart attacks and strokes</span></span><span class="rk-num">&minus;2<small>in 30 yr</small></span></button>
-        <button class="rk-row rk-plain" type="button" data-lever="metformin" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Start metformin</b><small>Benefit expected</small></span><span class="rk-out">Recommended for her</span></span><span class="rk-num">&check;</span></button>
+        <button class="rk-row rk-plain" type="button" data-lever="metformin" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Start metformin</b><small>Proven in trials</small></span><span class="rk-out">Prevents diabetes: half the new cases</span></span><span class="rk-num">&minus;50%<small>diabetes</small></span></button>
       </div>
-      <p class="rp-note">Each number is people in 100 spared on its own outcome, from trial effects applied to her PREVENT risk. Treatments without a number join the plan and move no curve. Demo patient; every value is RCCKM engine output.</p>
+      <p class="rp-note">Each number is people in 100 spared on its own outcome, from trial effects applied to her PREVENT risk. Metformin&rsquo;s benefit for her is preventing diabetes (half the new cases in women like her in the Diabetes Prevention Program), so it doesn&rsquo;t move the heart curve. Demo patient; every value is RCCKM engine output.</p>
     </div>
     <span class="autoplay" id="autoplay">Playing a demo. Tap an option to take over.</span>
 
@@ -1942,8 +1942,8 @@ Management Considerations:
       rows.forEach(function (b) { var o = on[b.dataset.lever]; b.classList.toggle("on", o); b.setAttribute("aria-pressed", o ? "true" : "false"); });
       document.getElementById("rk-nums").innerHTML = moved ? "<s>" + NOW.r30.toFixed(1) + "%</s><b>" + s.r30.toFixed(1) + "%</b>" : "<b>" + NOW.r30.toFixed(1) + "%</b>";
       document.getElementById("rk-line").innerHTML = moved && s.f30 >= 1
-        ? "Your plan: <b>" + s.f30 + " fewer in 100</b>" + (on.metformin ? " · plus metformin" : "")
-        : any ? "Your plan: metformin, benefit expected" : "Today. Tap a treatment to build the plan.";
+        ? "Your plan: <b>" + s.f30 + " fewer in 100</b>" + (on.metformin ? " · metformin halves her diabetes risk" : "")
+        : any ? "Your plan: metformin, <b>half the new cases of diabetes</b>" : "Today. Tap a treatment to build the plan.";
       drawCurve(s, moved);
     }
     var auto = !reduced, autoTimer = null, autoIdx = 0;

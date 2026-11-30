@@ -22,7 +22,7 @@ import subprocess
 from typing import Any, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE_REVISION = "e1b3fedaf23b616d6047f6129e279282de732ced"
+ENGINE_REVISION = "074c94ebb1c3dbdba21773916d79d800267733e9"
 SOURCE_FILES = (
     "modules/levels/level_classifier.py", "modules/levels/definitions.py",
     "modules/levels/descriptors.py", "modules/rss/engine.py",
@@ -51,6 +51,8 @@ PLAN_ITEMS = (
     ("Metformin", "As above, with prior gestational diabetes", "metformin_prevention_evidence", (True,)),
     ("GLP-1 medicine", "Engine suggests a GLP-1; type 2 diabetes outside FLOW's population", "glp1_evidence", ()),
     ("GLP-1 medicine", "Engine suggests a GLP-1 for weight; no diabetes", "glp1_weight_evidence", ()),
+    ("GLP-1 medicine", "Secondary prevention: prior MI, stroke or symptomatic PAD; BMI 27 or more; age 45 or more; no diabetes",
+     "glp1_select_evidence", ()),
 )
 
 
@@ -149,7 +151,7 @@ def catalog_html(cat: dict) -> str:
     plan = ('<div class="table-scroll" tabindex="0" role="region" aria-label="Plan items"><table><caption>Plan items: indicated treatments '
             'whose trial gives no number on the curve for this patient. Each states its own trial benefit.</caption>'
             '<thead><tr><th scope="col">Item (shown when)</th><th scope="col">States</th>'
-            '<th scope="col">Trial circle (events per 100 on the comparator)</th><th scope="col">Source</th></tr></thead>'
+            '<th scope="col">Trial result (events per 100 on the comparator)</th><th scope="col">Source</th></tr></thead>'
             f'<tbody>{"".join(items)}</tbody></table></div>')
     return table + "\n" + plan
 
@@ -184,7 +186,7 @@ def export(source: Path) -> dict:
     level_source = (source / "modules/levels/level_classifier.py").read_text()
     rule_ids = list(dict.fromkeys(re.findall(r'"(LEVEL_(?:[1-5][A-C]?|INCOMPLETE)_[A-Z0-9_]+)"', level_source)))
     return {
-        "document_version": "1.7", "reviewed_on": "2026-11-29",
+        "document_version": "1.8", "reviewed_on": "2026-11-30",
         "engine_revision": ENGINE_REVISION,
         "source_sha256": {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in SOURCE_FILES},
         "rss": method, "rss_exact_numeric_intervals": bands,

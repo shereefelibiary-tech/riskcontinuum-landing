@@ -83,6 +83,14 @@ def main() -> int:
         if line.strip():
             expected[f"roadmap: {line[:40]}"] = line.strip()
     missing = {k: v for k, v in expected.items() if flat(v) not in text}
+    # The other direction: every line in the page's note and roadmap blocks must still be engine output.
+    raw = PAGE.read_text(encoding="utf-8")
+    shown = [html.unescape(re.sub(r"<[^>]+>", "", b)) for b in re.findall(r"<pre>(.*?)</pre>", raw, flags=re.S)]
+    engine_lines = {flat(l) for l in (data["note"] + "\n" + data["roadmap"]).splitlines() if l.strip()}
+    for block in shown:
+        for line in block.splitlines():
+            if line.strip() and flat(line) not in engine_lines:
+                missing[f"page only: {line[:40]}"] = line.strip() + "  (on the page, no longer in engine output)"
     if missing:
         print(f"{len(missing)} engine value(s) not found on lipid-guidelines.html:")
         for key, value in missing.items():

@@ -54,8 +54,8 @@
     <p class="lg-byline"><span>By <b>Shereef El-Ibiary, MD</b>, internal medicine</span>
       <!-- Show once the clinical copy has been reviewed: <span>Clinically reviewed <time datetime="YYYY-MM-DD">Month D, YYYY</time></span> -->
     </p>
-    <!-- Clinical review: the hero lede, "Stage is not risk", "Explaining the stage to a patient" and the Scope paragraph are written for this page, not engine output. Every element marked data-engine is engine output, checked by scripts/check-ckm-stages.py. -->
-    <p class="lede">Cardiovascular-kidney-metabolic (CKM) syndrome links obesity, diabetes, chronic kidney disease and cardiovascular disease into one condition that progresses in stages. The American Heart Association&rsquo;s staging runs from 0, no risk factors, to 4, clinical cardiovascular disease. Below is one test patient at each stage: what puts them there, what Risk Continuum CKM (RCCKM) writes in the chart, and how it explains the stage to the patient.</p>
+    <!-- Clinical review: the hero lede, the short note under each stage, "Stage is not risk", "Explaining the stage to a patient" and the Scope paragraph are written for this page, not engine output. Every element marked data-engine is engine output, checked by scripts/check-ckm-stages.py. -->
+    <p class="lede">Cardiovascular-kidney-metabolic (CKM) syndrome runs from stage 0, no risk factors, to stage 4, clinical cardiovascular disease. Below: one test patient per stage, what Risk Continuum CKM (RCCKM) writes in the chart, and what it tells the patient.</p>
     <div class="methods-actions lg-actions">
       <a class="method-button" href="#stages">See the five stages</a>
       <a class="method-button secondary" href="/#demo" data-cta="try-a-patient">Try a patient</a>
@@ -82,7 +82,7 @@
             </tbody>
           </table>
         </div>
-        <p>Every patient below is a test patient from RCCKM&rsquo;s demo gallery, and every quoted line is RCCKM engine output. None of it is real patient data.</p>
+        <p>Test patients only. Every quoted line is RCCKM engine output.</p>
       </section>
 
       <section class="method-section ck-stage" id="stage-0" aria-labelledby="stage-0-heading">
@@ -95,17 +95,15 @@
           <ul class="ck-lines">
             <li data-case="healthy_low_risk_prevention" data-engine>PREVENT ASCVD: 10y 0.2% (Low), 30y 1.3% (Low)</li>
             <li data-case="healthy_low_risk_prevention" data-engine>Lipids: No lipid-lowering medication indicated. LDL-C 88.</li>
-            <li data-case="healthy_low_risk_prevention" data-engine>Metabolic: No glycemic action. A1c 5.2%.</li>
           </ul>
         </div>
         <div class="ck-explain">
           <p class="lg-label">For the patient</p>
           <ul>
-            <li data-case="healthy_low_risk_prevention" data-engine>10-year ASCVD risk is low.</li>
             <li data-case="healthy_low_risk_prevention" data-engine>About 1 in 100 similar patients may have a heart attack, stroke, or related artery disease event over 30 years.</li>
           </ul>
         </div>
-        <p>Stage 0 is the goal to keep: normal weight, blood pressure, glucose, lipids and kidney function. The prevention work here is keeping her there.</p>
+        <p>The goal: keep her here.</p>
       </section>
 
       <section class="method-section ck-stage" id="stage-1" aria-labelledby="stage-1-heading">
@@ -118,7 +116,6 @@
           <p class="ck-driven">Driven by <span class="ck-chip" data-case="rheumatoid_arthritis_risk_enhancer" data-engine>BMI 27.8</span></p>
           <ul class="ck-lines">
             <li data-case="rheumatoid_arthritis_risk_enhancer" data-engine>PREVENT ASCVD: 10y 1.6% (Low), 30y 9.8% (Low)</li>
-            <li data-case="rheumatoid_arthritis_risk_enhancer" data-engine>Lipids: Lifestyle emphasized; statin reasonable after shared decision-making. LDL-C 132. If treatment is selected: LDL-C goal &lt;100.</li>
             <li data-case="rheumatoid_arthritis_risk_enhancer" data-engine>Metabolic: GLP-1 weight therapy: eligible. BMI 27.8 with dyslipidemia; A1c 5.4%.</li>
           </ul>
         </div>
@@ -127,10 +124,9 @@
           <ul>
             <li data-case="rheumatoid_arthritis_risk_enhancer" data-engine>Risk driver: Chronic inflammatory condition.</li>
             <li data-case="rheumatoid_arthritis_risk_enhancer" data-engine>Risk driver: Father MI age 49.</li>
-            <li data-case="rheumatoid_arthritis_risk_enhancer" data-engine>Weight: You meet criteria to discuss GLP-1 or GLP-1/GIP treatment for weight benefit.</li>
           </ul>
         </div>
-        <p>Her stage comes from weight alone. Her rheumatoid arthritis and family history are not part of CKM staging, but RCCKM still counts them as risk drivers and names them for her.</p>
+        <p>Weight alone sets her stage. Her arthritis and family history don&rsquo;t change the stage, but RCCKM still names them.</p>
       </section>
 
       <section class="method-section ck-stage" id="stage-2" aria-labelledby="stage-2-heading">
@@ -143,7 +139,6 @@
           <p class="ck-driven">Driven by <span class="ck-chip" data-case="prediabetes_insulin_resistance" data-engine>TG 168</span> <span class="ck-chip" data-case="prediabetes_insulin_resistance" data-engine>A1c 6.1%</span></p>
           <ul class="ck-lines">
             <li data-case="prediabetes_insulin_resistance" data-engine>PREVENT ASCVD: 10y 2.1% (Low), 30y 12.2% (Mildly elevated)</li>
-            <li data-case="prediabetes_insulin_resistance" data-engine>Lipids: Moderate-intensity statin reasonable. Despite low 10-year risk, elevated 30-year risk supports discussing a moderate-intensity statin to reduce cumulative LDL exposure. LDL-C 122. If treatment is selected: LDL-C goal &lt;100.</li>
             <li data-case="prediabetes_insulin_resistance" data-engine>Metabolic: BMI ≥30: consider GLP-1 RA for weight and cardiometabolic risk. A1c 6.1%.</li>
           </ul>
         </div>
@@ -151,11 +146,10 @@
           <p class="lg-label">For the patient</p>
           <ul>
             <li data-case="prediabetes_insulin_resistance" data-engine>10-year risk is low; 30-year risk is higher than expected.</li>
-            <li data-case="prediabetes_insulin_resistance" data-engine>Early metabolic signals are present.</li>
             <li data-case="prediabetes_insulin_resistance" data-engine>Cholesterol: Discuss cholesterol-lowering medicine with your clinician.</li>
           </ul>
         </div>
-        <p>Prediabetes and excess weight alone would make her stage 1; her triglycerides make her stage 2. Her full lipid decision, from chart to note, is worked through on the <a href="/lipid-guidelines">2026 lipid guideline tool</a> page.</p>
+        <p>Triglycerides move her from stage 1 to 2. Her statin decision: <a href="/lipid-guidelines">2026 lipid guideline tool</a>.</p>
       </section>
 
       <section class="method-section ck-stage" id="stage-3" aria-labelledby="stage-3-heading">
@@ -167,7 +161,6 @@
           <p class="lg-head" data-case="cac_100_high_plaque_burden" data-engine>CKM 3 (CAC/subclinical CVD; CKD not established) | CAC 145</p>
           <p class="ck-driven" data-case="cac_100_high_plaque_burden" data-engine>CAC 145 indicates high plaque burden.</p>
           <ul class="ck-lines">
-            <li data-case="cac_100_high_plaque_burden" data-engine>Not used for lipid decisions: plaque present (CAC 145)</li>
             <li data-case="cac_100_high_plaque_burden" data-engine>Lipids: High-intensity statin recommended. LDL-C 124; target &lt;70.</li>
             <li data-case="cac_100_high_plaque_burden" data-engine>Aspirin: Consider low-dose aspirin if bleeding risk is low.</li>
           </ul>
@@ -176,12 +169,11 @@
           <p class="lg-label">For the patient</p>
           <ul>
             <li data-case="cac_100_high_plaque_burden" data-engine>Your calcium scan shows plaque, so the scan guides cholesterol treatment more than these risk estimates.</li>
-            <li data-case="cac_100_high_plaque_burden" data-engine>Cholesterol: Discuss starting a high-intensity statin to lower plaque-driving cholesterol.</li>
           </ul>
         </div>
-        <p>Stage 3 can also come from a risk equivalent with no imaging at all: high predicted 10-year CVD risk, very high-risk CKD, or an elevated NT-proBNP (pre-heart failure).</p>
+        <p>Without imaging, stage 3 can also come from high predicted CVD risk, very high-risk CKD or an elevated NT-proBNP.</p>
         <div class="ck-callout">
-          <p><b>Not every plaque is stage 3.</b> RCCKM counts coronary calcium toward stage 3 at a score of 100 or more. A <span data-case="cac_1_99_plaque_present" data-input="age">62</span>-year-old woman with <span data-case="cac_1_99_plaque_present" data-input="cac">CAC 38</span> stays at <span class="ck-quote" data-case="cac_1_99_plaque_present" data-engine>CKM 2 | CAC 38</span>, yet her plaque still changes treatment: <span class="ck-quote" data-case="cac_1_99_plaque_present" data-engine>Lipids: High-intensity statin recommended. LDL-C 128; target &lt;70.</span></p>
+          <p><b>Not every plaque is stage 3.</b> RCCKM uses CAC 100 or more. A <span data-case="cac_1_99_plaque_present" data-input="age">62</span>-year-old woman with <span data-case="cac_1_99_plaque_present" data-input="cac">CAC 38</span> stays at <span class="ck-quote" data-case="cac_1_99_plaque_present" data-engine>CKM 2 | CAC 38</span>, but her plaque still changes treatment: <span class="ck-quote" data-case="cac_1_99_plaque_present" data-engine>Lipids: High-intensity statin recommended. LDL-C 128; target &lt;70.</span></p>
         </div>
       </section>
 
@@ -194,7 +186,6 @@
           <p class="lg-head" data-case="af_hypertension_no_anticoagulant" data-engine>CKM Stage 4a · Atrial fibrillation</p>
           <ul class="ck-lines">
             <li data-case="af_hypertension_no_anticoagulant" data-engine>Aspirin: Not indicated. AF, CHA2DS2-VASc 2 → eval for DOAC.</li>
-            <li data-case="af_hypertension_no_anticoagulant" data-engine>BP: Confirm BP; treat if persistent. Current BP 138/82 mmHg.</li>
             <li data-case="af_hypertension_no_anticoagulant" data-engine>Lipids: Moderate-intensity statin recommended. LDL-C 108; target &lt;100.</li>
           </ul>
         </div>
@@ -204,26 +195,25 @@
             <li data-case="af_hypertension_no_anticoagulant" data-engine>Atrial fibrillation: Your stroke-risk score for atrial fibrillation is high enough that a blood thinner is usually recommended; discuss this with your clinician.</li>
           </ul>
         </div>
-        <p>Stage 4 covers clinical cardiovascular disease: coronary disease, stroke, peripheral artery disease, heart failure and atrial fibrillation. Here it is atrial fibrillation, and the most urgent item in his plan is stroke prevention.</p>
+        <p>Stage 4 includes coronary disease, stroke, PAD, heart failure and AF. His most urgent item: stroke prevention.</p>
       </section>
 
       <section class="method-section" id="stage-vs-risk" aria-labelledby="risk-heading">
         <p class="section-number">Reading the stages</p>
         <h2 id="risk-heading">Stage is not risk.</h2>
-        <p>CKM stage says where a patient is on the path from risk factors to disease. The stage does not say how likely an event is. The stage 1 patient above has a 30-year PREVENT-ASCVD risk of 9.8%; the stage 2 patient&rsquo;s 10-year risk is 2.1%. Both have a statin in the conversation for different reasons. That is why RCCKM always shows the stage next to the PREVENT estimates, and keeps its own RCCKM Level separate from the AHA stage (see <a href="/methods.html#levels">Methods</a>).</p>
+        <p>Stage shows where a patient is on the path to disease, not how likely an event is. RCCKM shows the stage next to the PREVENT estimates for that reason (see <a href="/methods.html#levels">Methods</a>).</p>
       </section>
 
       <section class="method-section" id="explaining" aria-labelledby="explain-heading">
         <p class="section-number">In the visit</p>
         <h2 id="explain-heading">Explaining the stage to a patient.</h2>
-        <p>Most patients have not heard of CKM. Three points usually land:</p>
+        <p>Two points usually land:</p>
         <ol class="lg-steps">
-          <li><strong>CKM is one connected condition.</strong> Weight, blood sugar, blood pressure, kidneys and the heart affect each other, so treating one often helps the others.</li>
-          <li><strong>The stage can move.</strong> Earlier stages are where prevention works best, and treating the drivers can keep a patient from moving forward.</li>
-          <li><strong>The plan names the drivers.</strong> Each &ldquo;For the patient&rdquo; box above is RCCKM&rsquo;s patient roadmap: their numbers, what is driving them, and the next steps, in plain language for the after-visit summary.</li>
+          <li><strong>CKM is one connected condition.</strong> Treating one part often helps the others.</li>
+          <li><strong>The stage can move.</strong> Treating the drivers early can keep a patient from moving forward.</li>
         </ol>
         <div class="lg-try">
-          <p><b>Try a patient</b>Pick one of the test patients on the homepage and read the note RCCKM writes. No account needed.</p>
+          <p><b>Try a patient</b>Read the note RCCKM writes. No account needed.</p>
           <a class="method-button" href="/#demo" data-cta="try-a-patient">Try a patient</a>
         </div>
       </section>

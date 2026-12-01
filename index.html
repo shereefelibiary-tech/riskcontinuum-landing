@@ -458,7 +458,7 @@
     .ap-act span { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
     .ap-gap { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #85590A; background: #F8EED3; border-radius: 999px; padding: 3px 10px; }
     .ap-pop { grid-column: 2 / -1; max-height: 0; overflow: hidden; margin-top: 0; background: var(--surface); border: 1px solid transparent; border-radius: 14px; padding: 0 14px; font-size: 14px; color: var(--body); opacity: 0; transition: max-height .45s var(--ease), opacity .35s var(--ease), margin-top .45s var(--ease), padding .45s var(--ease), border-color .3s; }
-    .ap-pop.show { opacity: 1; max-height: 160px; margin-top: 10px; padding: 12px 14px; border-color: var(--line-2); }
+    .ap-pop.show { opacity: 1; max-height: 240px; margin-top: 10px; padding: 12px 14px; border-color: var(--line-2); }
     .ap-act .ap-gap { display: inline-block; }
     .ap-pop small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
     .ap-pop .src { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
@@ -1037,6 +1037,7 @@
         <a href="#demo">Sample notes</a>
         <a href="#founder">Founder</a>
         <a href="methods.html">Methods &amp; evidence</a>
+        <a href="/lipid-guidelines">2026 lipid guideline tool</a>
         <a href="faq.html">FAQs</a>
         <a href="#pilot">Health systems</a>
         <a href="https://app.riskcontinuum.health/sign-up">Create a free account</a>
@@ -1381,7 +1382,7 @@ Management Considerations:
           </li>
           <li class="rm-step"><span class="rm-mark" aria-hidden="true"></span>
             <h4><span class="rm-k">Step 4</span>Your next steps</h4>
-            <ol class="rm-next"><li><b>Cholesterol:</b> Discuss cholesterol-lowering medicine with your clinician.</li><li><b>Weight:</b> Discuss GLP-1 or GLP-1/GIP treatment as an option for weight benefit.</li><li><b>Coronary plaque:</b> Discuss a coronary calcium scan (CAC) to check for plaque.</li></ol>
+            <ol class="rm-next"><li><b>Cholesterol:</b> Discuss cholesterol-lowering medicine with your clinician.</li><li><b>Weight:</b> Discuss GLP-1 or GLP-1/GIP treatment as an option for weight benefit.</li></ol>
           </li>
         </ol>
       </div>
@@ -1424,7 +1425,7 @@ Management Considerations:
       <div class="reveal">
         <span class="eyebrow">Next steps</span>
         <h3>Every recommendation shows its work.</h3>
-        <p class="lede">Each step traces back to the patient&rsquo;s values and the guideline behind it, including the test that was never ordered.</p>
+        <p class="lede">Each step traces back to the patient&rsquo;s values and the guideline behind it.</p>
         <p class="fineprint">Same 52-year-old demo patient as the simulator. Every line is RCCKM engine output.</p>
       </div>
       <div class="card ap-card reveal" id="ap">
@@ -1433,9 +1434,9 @@ Management Considerations:
           <button class="btn btn-ghost btn-sm" id="ap-replay" type="button">&#8635; Replay</button>
         </div>
         <ol class="ap-list">
-          <li class="ap-row"><span class="ap-n">1</span><span class="ap-dom">Lipid lowering</span><span class="ap-act"><b>Moderate-intensity statin reasonable</b><span>LDL-C 122. If treatment is selected: LDL-C goal &lt;100.</span></span></li>
-          <li class="ap-row" id="ap-plaque"><span class="ap-n">2</span><span class="ap-dom">Plaque</span><span class="ap-act"><b>Consider CAC</b><span class="ap-gap">Plaque not measured</span></span>
-            <div class="ap-pop" id="ap-pop" role="note"><small>Why this step</small>Age 52 &middot; 10-yr PREVENT 2.12% &middot; 30-yr PREVENT 12.17%<div class="src"><span>ACC/AHA 2026</span><span>Audit trail</span></div></div></li>
+          <li class="ap-row" id="ap-focus"><span class="ap-n">1</span><span class="ap-dom">Lipid lowering</span><span class="ap-act"><b>Moderate-intensity statin reasonable</b><span>Despite low 10-year risk, elevated 30-year risk supports discussing a moderate-intensity statin to reduce cumulative LDL exposure. LDL-C 122. If treatment is selected: LDL-C goal &lt;100.</span></span>
+            <div class="ap-pop" id="ap-pop" role="note"><small>Why this step</small>TG &ge;150 + Prediabetes-range A1c &middot; 10-yr PREVENT 2.12% &middot; LDL-C 122 (goal &lt;100)<div class="src"><span>ACC/AHA 2026 &sect;4.2.3.7 Rec 3</span><span>Audit trail</span></div></div></li>
+          <li class="ap-row"><span class="ap-n">2</span><span class="ap-dom">Plaque</span><span class="ap-act"><b>CAC not indicated</b></span></li>
           <li class="ap-row"><span class="ap-n">3</span><span class="ap-dom">Kidney protection</span><span class="ap-act"><b>Stable</b></span></li>
           <li class="ap-row"><span class="ap-n">4</span><span class="ap-dom">Blood pressure</span><span class="ap-act"><b>Continue routine BP surveillance</b></span></li>
           <li class="ap-row"><span class="ap-n">5</span><span class="ap-dom">Glycemia / metabolic</span><span class="ap-act"><b>BMI &ge;30: consider GLP-1 RA for weight and cardiometabolic risk</b><span>A1c 6.1%.</span></span></li>
@@ -1617,6 +1618,7 @@ Management Considerations:
       <div id="levels"><h3><a href="methods.html#levels">What do the RCCKM Levels mean?</a></h3><p>From no signals to advanced plaque. What separates 3B from 3C?</p></div>
       <div id="signal"><h3><a href="methods.html#rss">What does the Risk Signal Score add?</a></h3><p>What PREVENT doesn&rsquo;t count, tallied in the open.</p></div>
       <div><h3><a href="methods.html#ckm-checks">What else does RCCKM check?</a></h3><p>Liver, kidney failure, AF, early heart failure, adrenal.</p></div>
+      <div><h3><a href="/lipid-guidelines">2026 lipid guideline tool</a></h3><p>One test patient: low 10-year risk, elevated 30-year risk, and the statin conversation, from chart to note.</p></div>
       <div><h3><a href="methods.html#lipids-and-cac">When isn&rsquo;t CAC 0 the end of the story?</a></h3><p>The 2026 ACC/AHA lipid guideline, built in.</p></div>
       <div><h3><a href="methods.html#simulator">How is each option estimated?</a></h3><p>Trial evidence, applied to one patient&rsquo;s own risk.</p></div>
       <div><h3><a href="methods.html#evaluation">What supports the platform?</a></h3><p>Every PREVENT value checked against the AHA&rsquo;s own code. Every clinical change signed off by a physician.</p></div>
@@ -1683,7 +1685,7 @@ Management Considerations:
       <p class="foot-pilot">For health systems: <a href="mailto:shereef@riskcontinuum.health?subject=RCCKM%20pilot">ask about a pilot</a></p>
     </div>
     <div>
-      <nav aria-label="Footer"><a href="methods.html">Methods</a><a href="faq.html">FAQs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:shereef@riskcontinuum.health">Contact</a><a href="#feedback" data-feedback>Feedback</a></nav>
+      <nav aria-label="Footer"><a href="methods.html">Methods</a><a href="/lipid-guidelines">2026 lipid guideline tool</a><a href="faq.html">FAQs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:shereef@riskcontinuum.health">Contact</a><a href="#feedback" data-feedback>Feedback</a></nav>
       <p style="margin-top:14px">&copy; 2026 Risk Continuum CKM</p>
     </div>
   </div>
@@ -1873,17 +1875,17 @@ Management Considerations:
     }, 0.35);
     if (reduced) playRss(0);
 
-    /* 2c. Action plan: steps arrive one by one, then the CAC step shows its work. */
+    /* 2c. Action plan: steps arrive one by one, then the statin step shows its work. */
     (function () {
       var card = document.getElementById("ap"); if (!card) return;
-      var rows = card.querySelectorAll(".ap-row"), pop = document.getElementById("ap-pop"), plaque = document.getElementById("ap-plaque"), timers = [];
+      var rows = card.querySelectorAll(".ap-row"), pop = document.getElementById("ap-pop"), focus = document.getElementById("ap-focus"), timers = [];
       function play() {
         timers.forEach(clearTimeout); timers = [];
-        rows.forEach(function (r) { r.classList.remove("in"); }); plaque.classList.remove("focus"); pop.classList.remove("show");
-        if (reduced) { rows.forEach(function (r) { r.classList.add("in"); }); plaque.classList.add("focus"); pop.classList.add("show"); return; }
+        rows.forEach(function (r) { r.classList.remove("in"); }); focus.classList.remove("focus"); pop.classList.remove("show");
+        if (reduced) { rows.forEach(function (r) { r.classList.add("in"); }); focus.classList.add("focus"); pop.classList.add("show"); return; }
         rows.forEach(function (r, i) { timers.push(setTimeout(function () { r.classList.add("in"); }, 150 + i * 220)); });
         var t = 150 + rows.length * 220 + 500;
-        timers.push(setTimeout(function () { plaque.classList.add("focus"); }, t));
+        timers.push(setTimeout(function () { focus.classList.add("focus"); }, t));
         timers.push(setTimeout(function () { pop.classList.add("show"); }, t + 450));
       }
       var started = false;
@@ -1972,7 +1974,7 @@ Management Considerations:
     });
 
     /* 4. Live demo: demo cases; each note is RCCKM engine output. */
-    var patients = [{"name": "Patient A", "meta": "34F · non-smoker · clean prevention visit", "labs": [["A1c", "5.2 %"], ["LDL-C", "88 mg/dL"], ["ApoB", "70 mg/dL"], ["BP", "108/68"], ["eGFR · UACR", "105 · 4"], ["BMI", "22.0"]], "flags": [], "pos": 10, "label": "Level 1 · No signals found", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum CKM™[/k]\nLevel 1 | CKM 0\n[k]PREVENT ASCVD:[/k] 10y 0.2% (Low), 30y 1.3% (Low) | Total CVD: 10y 0.3%, 30y 2.1%\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] No lipid-lowering medication indicated. LDL-C 88.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] No glycemic action. A1c 5.2%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient B", "meta": "52F · gestational diabetes hx · labs rising since 2024", "labs": [["A1c", "6.1 % ↑"], ["LDL-C", "122 mg/dL ↑"], ["ApoB", "92 mg/dL"], ["TG", "168 mg/dL ↑"], ["BP", "128/78 ↑"], ["BMI", "31.6"]], "flags": [0, 1, 3, 5], "pos": 50, "label": "Level 3B · Actionable drivers", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum CKM™[/k]\nLevel 3B | Actionable drivers | CKM 2 | CAC Not Measured\n[k]PREVENT ASCVD:[/k] 10y 2.1% (Low), 30y 12.2% (Mildly elevated) | Total CVD: 10y 3.4%, 30y 20.3%\n\n[k]Assessment (ICD-10):[/k]\n- Hypertriglyceridemia (E78.1)\n- Prediabetes (R73.03)\n- Obesity, BMI 31.6 (E66.9, Z68.31)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin reasonable. LDL-C 122. If treatment is selected: LDL-C goal <100.\n- [k]Plaque:[/k] Consider CAC.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] BMI ≥30: consider GLP-1 RA for weight and cardiometabolic risk. A1c 6.1%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient C", "meta": "62F · treated hypertension · CAC 38 (82nd percentile)", "labs": [["A1c", "5.8 %"], ["LDL-C", "128 mg/dL"], ["ApoB", "95 mg/dL"], ["BP", "132/78 · treated"], ["Lp(a)", "82 nmol/L"], ["CAC", "38"]], "flags": [1, 4, 5], "pos": 70, "label": "Level 4 · Plaque present", "sub": "Plaque present (CAC 38)", "note": "[k]Risk Continuum CKM™[/k]\nLevel 4 | CKM 3 (CAC/subclinical CVD; CKD not established) | CAC 38\n[k]PREVENT ASCVD:[/k] 10y 4.7% (Borderline) | Total CVD: 10y 8.3%\n\n[k]Assessment (ICD-10):[/k]\n- Subclinical coronary atherosclerosis (CAC 38) (no ICD-10 code)\n- Primary hypertension (I10)\n- Prediabetes (R73.03)\n\n[k]Risk Drivers:[/k]\nCAC 38\n\n[k]Context:[/k]\n- Lp(a) 82 nmol/L (intermediate)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin recommended. LDL-C 128; target <70.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Confirm BP; treat if persistent. Current BP 132/78 mmHg.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29.5 with hypertension; A1c 5.8%.\n- [k]Aspirin:[/k] Not indicated.\n\n[k]Further Risk Assessment:[/k]\n- hsCRP"}, {"name": "Patient D", "meta": "67M · on rosuvastatin 20 mg · CAC 420 · Lp(a) 210", "labs": [["LDL-C", "104 mg/dL on statin"], ["ApoB", "102 mg/dL"], ["Lp(a)", "210 nmol/L"], ["CAC", "420"], ["BP", "126/74 · treated"], ["A1c", "5.9 %"]], "flags": [0, 1, 2, 3], "pos": 90, "label": "Level 5 · Advanced plaque or disease", "sub": "CAC 420", "note": "[k]Risk Continuum CKM™[/k]\nLevel 5 | CKM 3 (CAC/subclinical CVD; CKD not established) | CAC 420\n[k]PREVENT:[/k] Not applicable (CAC >=300 indicates severe subclinical cardiovascular disease; PREVENT is not reported in this context)\n\n[k]Assessment (ICD-10):[/k]\n- Severe subclinical coronary atherosclerosis (CAC 420) (no ICD-10 code)\n- Primary hypertension (I10)\n- Elevated lipoprotein(a) (E78.41)\n- Hypertriglyceridemia (E78.1)\n- Prediabetes (R73.03)\n\n[k]Risk Drivers:[/k]\nCAC 420 | ApoB 102 mg/dL | Lp(a) 210 nmol/L\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Currently receiving rosuvastatin 20 mg. LDL-C 104; target <70. Review current lipid-lowering regimen and residual target gap. Consider additional nonstatin LDL-lowering therapy.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue current BP regimen.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29 with hypertension; A1c 5.9%.\n- [k]Aspirin:[/k] Low-dose aspirin is generally reasonable if bleeding risk is acceptable."}];
+    var patients = [{"name": "Patient A", "meta": "34F · non-smoker · clean prevention visit", "labs": [["A1c", "5.2 %"], ["LDL-C", "88 mg/dL"], ["ApoB", "70 mg/dL"], ["BP", "108/68"], ["eGFR · UACR", "105 · 4"], ["BMI", "22.0"]], "flags": [], "pos": 10, "label": "Level 1 · No signals found", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum CKM™[/k]\nLevel 1 | CKM 0\n[k]PREVENT ASCVD:[/k] 10y 0.2% (Low), 30y 1.3% (Low) | Total CVD: 10y 0.3%, 30y 2.1%\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] No lipid-lowering medication indicated. LDL-C 88.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] No glycemic action. A1c 5.2%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient B", "meta": "52F · gestational diabetes hx · labs rising since 2024", "labs": [["A1c", "6.1 % ↑"], ["LDL-C", "122 mg/dL ↑"], ["ApoB", "92 mg/dL"], ["TG", "168 mg/dL ↑"], ["BP", "128/78 ↑"], ["BMI", "31.6"]], "flags": [0, 1, 3, 5], "pos": 50, "label": "Level 3B · Actionable drivers", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum CKM™[/k]\nLevel 3B | Actionable drivers | CKM 2 | CAC Not Measured\n[k]PREVENT ASCVD:[/k] 10y 2.1% (Low), 30y 12.2% (Mildly elevated) | Total CVD: 10y 3.4%, 30y 20.3%\n\n[k]Assessment (ICD-10):[/k]\n- Hypertriglyceridemia (E78.1)\n- Prediabetes (R73.03)\n- Obesity, BMI 31.6 (E66.9, Z68.31)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin reasonable. Despite low 10-year risk, elevated 30-year risk supports discussing a moderate-intensity statin to reduce cumulative LDL exposure. LDL-C 122. If treatment is selected: LDL-C goal <100.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] BMI ≥30: consider GLP-1 RA for weight and cardiometabolic risk. A1c 6.1%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient C", "meta": "62F · treated hypertension · CAC 38 (82nd percentile)", "labs": [["A1c", "5.8 %"], ["LDL-C", "128 mg/dL"], ["ApoB", "95 mg/dL"], ["BP", "132/78 · treated"], ["Lp(a)", "82 nmol/L"], ["CAC", "38"]], "flags": [1, 4, 5], "pos": 70, "label": "Level 4 · Plaque present", "sub": "Plaque present (CAC 38)", "note": "[k]Risk Continuum CKM™[/k]\nLevel 4 | CKM 3 (CAC/subclinical CVD; CKD not established) | CAC 38\n[k]PREVENT ASCVD:[/k] 10y 4.7% (Borderline) | Total CVD: 10y 8.3%\n\n[k]Assessment (ICD-10):[/k]\n- Subclinical coronary atherosclerosis (CAC 38) (no ICD-10 code)\n- Primary hypertension (I10)\n- Prediabetes (R73.03)\n\n[k]Risk Drivers:[/k]\nCAC 38\n\n[k]Context:[/k]\n- Lp(a) 82 nmol/L (intermediate)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin recommended. LDL-C 128; target <70.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Confirm BP; treat if persistent. Current BP 132/78 mmHg.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29.5 with hypertension; A1c 5.8%.\n- [k]Aspirin:[/k] Not indicated.\n\n[k]Further Risk Assessment:[/k]\n- hsCRP"}, {"name": "Patient D", "meta": "67M · on rosuvastatin 20 mg · CAC 420 · Lp(a) 210", "labs": [["LDL-C", "104 mg/dL on statin"], ["ApoB", "102 mg/dL"], ["Lp(a)", "210 nmol/L"], ["CAC", "420"], ["BP", "126/74 · treated"], ["A1c", "5.9 %"]], "flags": [0, 1, 2, 3], "pos": 90, "label": "Level 5 · Advanced plaque or disease", "sub": "CAC 420", "note": "[k]Risk Continuum CKM™[/k]\nLevel 5 | CKM 3 (CAC/subclinical CVD; CKD not established) | CAC 420\n[k]PREVENT:[/k] Not applicable (CAC >=300 indicates severe subclinical cardiovascular disease; PREVENT is not reported in this context)\n\n[k]Assessment (ICD-10):[/k]\n- Severe subclinical coronary atherosclerosis (CAC 420) (no ICD-10 code)\n- Primary hypertension (I10)\n- Elevated lipoprotein(a) (E78.41)\n- Hypertriglyceridemia (E78.1)\n- Prediabetes (R73.03)\n\n[k]Risk Drivers:[/k]\nCAC 420 | ApoB 102 mg/dL | Lp(a) 210 nmol/L\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Currently receiving rosuvastatin 20 mg. LDL-C 104; target <70. Review current lipid-lowering regimen and residual target gap. Consider additional nonstatin LDL-lowering therapy.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue current BP regimen.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29 with hypertension; A1c 5.9%.\n- [k]Aspirin:[/k] Low-dose aspirin is generally reasonable if bleeding risk is acceptable."}];
     var dTiles = document.querySelectorAll("#demo-cont .tile"), dWalker = document.getElementById("demo-walker");
     var dDefaults = Array.prototype.map.call(dTiles, function (t) { return [t.querySelector("b").textContent, t.querySelector("span").textContent]; });
     var pchips = document.querySelectorAll(".demo .pchip"), note = document.getElementById("note"), body = document.getElementById("note-body"), copy = document.getElementById("copy");

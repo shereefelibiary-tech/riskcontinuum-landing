@@ -2,7 +2,10 @@
 (function () {
   "use strict";
   var endpoint = "https://app.riskcontinuum.health/api/analytics/landing";
-  var paths = { "/": "landing", "/landing.html": "landing", "/privacy.html": "privacy", "/terms.html": "terms" };
+  var paths = { "/": "landing", "/landing.html": "landing", "/privacy.html": "privacy", "/terms.html": "terms",
+    "/methods": "methods", "/methods.html": "methods", "/faq": "faq", "/faq.html": "faq",
+    "/lipid-guidelines": "lipid_guidelines", "/lipid-guidelines.html": "lipid_guidelines",
+    "/ckm-stages": "ckm_stages", "/ckm-stages.html": "ckm_stages" };
   var page = paths[location.pathname];
   if (!page || !crypto.randomUUID) return;
   var enabled = false, queue = [], timer, source = {}, internal = false;

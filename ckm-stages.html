@@ -78,7 +78,7 @@
               <tr><th scope="row"><a href="#stage-1">Stage 1</a></th><td data-case="healthy_low_risk_prevention" data-engine>Excess or dysfunctional adiposity, including prediabetes.</td><td>53-year-old woman</td></tr>
               <tr><th scope="row"><a href="#stage-2">Stage 2</a></th><td data-case="healthy_low_risk_prevention" data-engine>Metabolic risk factors (hypertriglyceridemia, hypertension, diabetes, metabolic syndrome) or moderate- to high-risk CKD.</td><td>52-year-old woman</td></tr>
               <tr><th scope="row"><a href="#stage-3">Stage 3</a></th><td data-case="healthy_low_risk_prevention" data-engine>Subclinical cardiovascular disease, or a risk equivalent: high predicted CVD risk or very high-risk CKD.</td><td>61-year-old woman</td></tr>
-              <tr><th scope="row"><a href="#stage-4">Stage 4</a></th><td data-case="healthy_low_risk_prevention" data-engine>Clinical cardiovascular disease.</td><td>68-year-old man</td></tr>
+              <tr><th scope="row"><a href="#stage-4">Stage 4</a></th><td data-case="healthy_low_risk_prevention" data-engine>Clinical cardiovascular disease.</td><td>66-year-old man, prior MI</td></tr>
             </tbody>
           </table>
         </div>
@@ -192,22 +192,24 @@
       <section class="method-section ck-stage" id="stage-4" aria-labelledby="stage-4-heading">
         <p class="section-number">Stage 4 · <span data-case="healthy_low_risk_prevention" data-engine>Clinical CVD</span></p>
         <h2 id="stage-4-heading">Stage 4: clinical cardiovascular disease.</h2>
-        <p class="ck-patient"><span data-case="af_hypertension_no_anticoagulant" data-input="age">68</span>-year-old <span data-case="af_hypertension_no_anticoagulant" data-input="sex">man</span> with atrial fibrillation and treated hypertension, not on an anticoagulant · <span data-case="af_hypertension_no_anticoagulant" data-input="bp">BP 138/82</span></p>
+        <p class="ck-patient"><span data-case="severe_secondary_prevention" data-input="age">66</span>-year-old <span data-case="severe_secondary_prevention" data-input="sex">man</span> with coronary artery disease: prior MI with PCI, on atorvastatin 80 mg · <span data-case="severe_secondary_prevention" data-input="ldl_c">LDL-C 205</span> · <span data-case="severe_secondary_prevention" data-input="a1c">A1c 7.8%</span> · <span data-case="severe_secondary_prevention" data-input="egfr">eGFR 55</span></p>
         <div class="lg-decision">
           <p class="lg-label">In the chart</p>
-          <p class="lg-head" data-case="af_hypertension_no_anticoagulant" data-engine>CKM Stage 4a · Atrial fibrillation</p>
-          <p class="ck-note">Stage 4 includes coronary disease, stroke, PAD, heart failure and AF. His most urgent item: stroke prevention.</p>
+          <p class="lg-head" data-case="severe_secondary_prevention" data-engine>CKM Stage 4a · Clinical ASCVD</p>
+          <p class="ck-driven" data-case="severe_secondary_prevention" data-engine>Clinical ASCVD / coronary artery disease with prior MI with PCI; ischemic stroke; PAD (I25.10)</p>
+          <p class="ck-note">An MI puts him at stage 4 for good. The work now is preventing the next event, starting with an LDL-C far above goal.</p>
         </div>
         <details class="lg-more">
           <summary>What RCCKM writes for this patient</summary>
           <ul class="ck-lines">
-            <li data-case="af_hypertension_no_anticoagulant" data-engine>Aspirin: Not indicated. AF, CHA2DS2-VASc 2 → eval for DOAC.</li>
-            <li data-case="af_hypertension_no_anticoagulant" data-engine>Lipids: Moderate-intensity statin recommended. LDL-C 108; target &lt;100.</li>
+            <li data-case="severe_secondary_prevention" data-engine>PREVENT: Not applicable (established Clinical ASCVD)</li>
+            <li data-case="severe_secondary_prevention" data-engine>Lipids: Currently receiving atorvastatin 80 mg. LDL-C 205; target &lt;55.</li>
           </ul>
           <div class="ck-explain">
             <p class="lg-label">For the patient</p>
             <ul>
-              <li data-case="af_hypertension_no_anticoagulant" data-engine>Atrial fibrillation: Your stroke-risk score for atrial fibrillation is high enough that a blood thinner is usually recommended; discuss this with your clinician.</li>
+              <li data-case="severe_secondary_prevention" data-engine>Known cardiovascular disease is present.</li>
+              <li data-case="severe_secondary_prevention" data-engine>The focus is preventing another heart, stroke, or artery disease event.</li>
             </ul>
           </div>
         </details>
@@ -237,7 +239,7 @@
         <p class="section-number">Scope</p>
         <p>RCCKM is clinical decision support for clinician review. RCCKM&rsquo;s suggestions are not treatment orders. The software is independent and is not affiliated with or endorsed by the American Heart Association. Chart text is processed in the browser and never leaves the clinician&rsquo;s device.</p>
         <div class="provenance">
-          <!-- Demo cases: healthy_low_risk_prevention, rheumatoid_arthritis_risk_enhancer, prediabetes_insulin_resistance, cac_100_high_plaque_burden, cac_1_99_plaque_present, af_hypertension_no_anticoagulant --><p><strong>About these examples.</strong> Test patients from RCCKM&rsquo;s demo gallery, not real patient data. Engine output at revision <code>7814d04</code> (December 1, 2026).</p>
+          <!-- Demo cases: healthy_low_risk_prevention, rheumatoid_arthritis_risk_enhancer, prediabetes_insulin_resistance, cac_100_high_plaque_burden, cac_1_99_plaque_present, severe_secondary_prevention --><p><strong>About these examples.</strong> Test patients from RCCKM&rsquo;s demo gallery, not real patient data. Engine output at revision <code>7814d04</code> (December 1, 2026).</p>
         </div>
         <h3 id="sources">Sources</h3>
         <ol class="references">

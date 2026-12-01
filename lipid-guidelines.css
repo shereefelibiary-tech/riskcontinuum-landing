@@ -30,8 +30,9 @@
 @media (max-width: 600px) {
   .top nav .nav-optional { display: none; }
   .top .open-app { white-space: nowrap; }
-  .lg-figures { grid-template-columns: 1fr; }
-  .lg-figure dd.lg-value { font-size: 34px; }
+  .lg-figures { gap: 10px; }
+  .lg-figure { padding: 14px; }
+  .lg-figure dd.lg-value { font-size: 28px; }
   .lg-decision { padding: 18px 16px; }
   .lg-decision dl { grid-template-columns: 1fr; gap: 2px; }
   .lg-decision dd + dt { margin-top: 10px; }
@@ -42,3 +43,12 @@
   .lg-actions, .lg-try { display: none; }
   .lg-output, .lg-decision, .lg-figure { break-inside: avoid; }
 }
+.lg-more { margin: 12px 0 22px; }
+.lg-more summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.lg-more[open] summary { margin-bottom: 4px; }
+@media print { .lg-more { display: block; } .lg-more summary { display: none; } }
+.lg-patient { font-size: 15px; color: var(--muted); margin: 0 0 4px; line-height: 1.7; }
+.lg-decision .lg-meta { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.lg-facts { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 18px; margin: 18px 0; font-size: 15px; line-height: 1.65; }
+.lg-facts dt { font-weight: 600; color: var(--ink); }
+@media (max-width: 600px) { .lg-facts { grid-template-columns: 1fr; gap: 2px; } .lg-facts dd + dt { margin-top: 10px; } }

@@ -53,10 +53,9 @@
     <p class="lg-byline"><span>By <b>Shereef El-Ibiary, MD</b>, internal medicine</span>
       <!-- Show once the clinical copy has been reviewed: <span>Clinically reviewed <time datetime="YYYY-MM-DD">Month D, YYYY</time></span> -->
     </p>
-    <p class="lede">Risk Continuum CKM (RCCKM) is independent clinical decision support built by a practicing internist. RCCKM reads a patient&rsquo;s chart, calculates PREVENT-ASCVD risk at 10 and 30 years, weighs LDL-C, the other lipids and coronary calcium against the 2026 ACC/AHA dyslipidemia guideline, and writes a chart-ready note and a plain-language plan for the patient.</p>
+    <p class="lede">Risk Continuum CKM (RCCKM) applies the 2026 ACC/AHA dyslipidemia guideline to a patient&rsquo;s chart: 10- and 30-year PREVENT-ASCVD, the statin decision, LDL-C goals and coronary calcium. Then RCCKM writes a chart-ready note and a plain-language patient plan.</p>
     <div class="methods-actions lg-actions">
       <a class="method-button" href="/#plan" data-cta="try-this-case">Try this case</a>
-      <a class="method-button secondary" href="#worked-example">Read the worked example</a>
       <a href="/methods.html#lipids-and-cac">Methods &amp; Evidence</a>
       <a href="https://doi.org/10.1161/CIR.0000000000001423" rel="noopener">The 2026 guideline (Circulation)</a>
     </div>
@@ -64,86 +63,33 @@
 
   <div class="lg-layout">
     <article class="methods-content">
-      <section class="method-section" id="what-it-shows" aria-labelledby="shows-heading">
-        <p class="section-number">What this example shows</p>
-        <h2 id="shows-heading">Four lipid decisions in one primary care visit.</h2>
-        <ol class="lg-steps">
-          <li><strong>Calculate both horizons.</strong> PREVENT-ASCVD gives the 10-year risk the guideline&rsquo;s categories use, and the 30-year risk that matters for a patient in her 50s.</li>
-          <li><strong>Decide whether a statin belongs in the conversation.</strong> Here the 10-year risk is low, but the 30-year risk is high enough for the guideline to call a moderate-intensity statin reasonable.</li>
-          <li><strong>State the goal, and when it applies.</strong> The LDL-C, non-HDL-C and ApoB goals apply only if treatment is selected. RCCKM keeps that condition in the note and the patient plan.</li>
-          <li><strong>Decide whether coronary calcium would help.</strong> RCCKM records that CAC has not been measured and whether a scan is indicated for this patient.</li>
-        </ol>
-        <p>Every figure below is RCCKM engine output for a test patient. None of it is real patient data.</p>
-      </section>
-
       <section class="method-section" id="worked-example" aria-labelledby="question-heading">
-        <p class="section-number">Worked example · 52-year-old woman</p>
+        <p class="section-number">Worked example</p>
         <h2 class="lg-question" id="question-heading">How can low 10-year risk and elevated 30-year risk change the statin conversation?</h2>
+        <p class="lg-patient">52-year-old woman · LDL-C 122 · TG 168 · A1c 6.1% · BMI 31.6 · BP 128/78 · prior gestational diabetes · no CAC</p>
 
-        <h3 id="inputs">1 · Pertinent chart inputs</h3>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Pertinent chart inputs">
-          <table>
-            <caption>Test patient, as entered in the RCCKM worksheet</caption>
-            <thead><tr><th scope="col">Input</th><th scope="col">Value</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Age, sex</th><td>52, female</td></tr>
-              <tr><th scope="row">Blood pressure</th><td>128/78 mmHg, not on BP treatment</td></tr>
-              <tr><th scope="row">Total cholesterol / HDL-C</th><td>198 / 46 mg/dL</td></tr>
-              <tr><th scope="row">LDL-C</th><td>122 mg/dL</td></tr>
-              <tr><th scope="row">Non-HDL-C</th><td>152 mg/dL (calculated, TC &minus; HDL-C)</td></tr>
-              <tr><th scope="row">Triglycerides</th><td>168 mg/dL</td></tr>
-              <tr><th scope="row">ApoB</th><td>92 mg/dL</td></tr>
-              <tr><th scope="row">Lp(a)</th><td>40 nmol/L</td></tr>
-              <tr><th scope="row">A1c</th><td>6.1%, no diabetes</td></tr>
-              <tr><th scope="row">eGFR / UACR</th><td>88 mL/min/1.73m&sup2; / 12 mg/g</td></tr>
-              <tr><th scope="row">BMI</th><td>31.6</td></tr>
-              <tr><th scope="row">Smoking</th><td>Not a current smoker</td></tr>
-              <tr><th scope="row">History</th><td>Gestational diabetes; no premature family history of ASCVD; clinical ASCVD not documented</td></tr>
-              <tr><th scope="row">Lipid-lowering therapy</th><td>None (medications: vitamin D)</td></tr>
-              <tr><th scope="row">Coronary calcium</th><td>Not measured</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 id="prevent">2 · The two PREVENT estimates</h3>
         <dl class="lg-figures">
-          <div class="lg-figure"><dt>10-year PREVENT-ASCVD</dt><dd class="lg-value">2.12%</dd><dd class="lg-band">Low (&lt;3%)</dd><dd class="lg-sub">About 2 in 100 similar patients may have a heart attack, stroke, or related artery disease event over 10 years.</dd></div>
-          <div class="lg-figure"><dt>30-year PREVENT-ASCVD</dt><dd class="lg-value">12.17%</dd><dd class="lg-band up">Mildly elevated (10&ndash;&lt;15%)</dd><dd class="lg-sub">About 12 in 100 similar patients may have a heart attack, stroke, or related artery disease event over 30 years.</dd></div>
+          <div class="lg-figure"><dt>10-year PREVENT-ASCVD</dt><dd class="lg-value">2.12%</dd><dd class="lg-band">Low (&lt;3%)</dd></div>
+          <div class="lg-figure"><dt>30-year PREVENT-ASCVD</dt><dd class="lg-value">12.17%</dd><dd class="lg-band up">Mildly elevated (10&ndash;&lt;15%)</dd></div>
         </dl>
-        <p>Full PREVENT model (with UACR and HbA1c). Total CVD: 3.38% over 10 years, 20.3% over 30 years. In RCCKM&rsquo;s words: <em>10-year risk is low; 30-year risk is higher than expected.</em></p>
 
-        <h3 id="consideration">3 · Treatment consideration and rationale</h3>
         <div class="lg-decision">
-          <p class="lg-label">Lipid lowering</p>
+          <p class="lg-label">RCCKM&rsquo;s recommendation</p>
           <p class="lg-head">Moderate-intensity statin reasonable</p>
           <p>Despite low 10-year risk, elevated 30-year risk supports discussing a moderate-intensity statin to reduce cumulative LDL exposure. LDL-C 122. If treatment is selected: LDL-C goal &lt;100.</p>
-          <dl>
-            <dt>Because</dt><dd>10-yr PREVENT 2.12%; LDL-C 122 (goal &lt;100); TG &ge;150 + Prediabetes-range A1c</dd>
-            <dt>Supporting</dt><dd>Triglycerides &ge;150 mg/dL; A1c in prediabetes range</dd>
-            <dt>Guideline</dt><dd>2026 ACC/AHA dyslipidemia guideline, <strong>&sect;4.2.3.7, Recommendation 3</strong> (COR 2a, LOE C-LD). RCCKM&rsquo;s summary: &ldquo;Age 30&ndash;59, 10-yr risk &lt;3% with LDL-C 160&ndash;189 or 30-yr risk &ge;10%: moderate-intensity statin is reasonable.&rdquo;</dd>
-            <dt>What it means</dt><dd>Moderate-intensity statin therapy usually lowers LDL-C by 30-49%. Examples: atorvastatin 10-20 mg daily, rosuvastatin 5-10 mg daily, pravastatin 40-80 mg daily, or simvastatin 20-40 mg daily.</dd>
-            <dt>Could change it</dt><dd>CAC score not available. CAC score would refine this.</dd>
-          </dl>
-        </div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Targets if treatment is selected">
-          <table>
-            <caption>Targets if treatment is selected</caption>
-            <thead><tr><th scope="col">Measure</th><th scope="col">Goal</th><th scope="col">Current</th><th scope="col">When it applies</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">LDL-C</th><td>&lt;100 mg/dL</td><td>122 mg/dL</td><td>Applies if therapy is selected</td></tr>
-              <tr><th scope="row">Non-HDL-C</th><td>&lt;130 mg/dL</td><td>152 mg/dL</td><td>Applies if therapy is selected</td></tr>
-              <tr><th scope="row">ApoB</th><td>&lt;90 mg/dL</td><td>92 mg/dL</td><td>Applies if therapy is selected</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="lg-decision">
-          <p class="lg-label">Plaque</p>
-          <p class="lg-head">CAC not indicated</p>
-          <p>Coronary calcium has not been measured. RCCKM does not suggest a scan for this patient, based on her age (52) and 10-year PREVENT-ASCVD of 2.12%. The statin discussion above does not wait for one.</p>
+          <p class="lg-meta">2026 ACC/AHA guideline <strong>&sect;4.2.3.7, Recommendation 3</strong> (COR 2a, LOE C-LD) · Coronary calcium: <strong>CAC not indicated</strong></p>
         </div>
 
-        <h3 id="note">4 · The clinician note</h3>
-        <p>What RCCKM places in the chart, ready to paste:</p>
+        <p><strong>Why:</strong> on 10-year risk alone she wouldn&rsquo;t qualify. For adults 30 to 59, the 2026 guideline makes a moderate-intensity statin reasonable at a 30-year risk of 10% or more. Because it is &ldquo;reasonable,&rdquo; not &ldquo;recommended,&rdquo; the decision is shared and every goal reads &ldquo;if treatment is selected.&rdquo;</p>
+
+        <div class="lg-try">
+          <p><b>Try this case</b>Add a statin or lower her blood pressure and watch her 30-year risk change. No account needed.</p>
+          <a class="method-button" href="/#plan" data-cta="try-this-case">Try this case</a>
+        </div>
+
+        <h3 id="outputs">What RCCKM writes</h3>
+        <details class="lg-more">
+        <summary>The clinician note, ready to paste</summary>
         <figure class="lg-output">
           <figcaption><span>EMR note · RCCKM output</span><span>Version footer omitted</span></figcaption>
 <pre>Risk Continuum CKM™
@@ -170,9 +116,9 @@ Management Considerations:
 Recheck:
 Lipids, A1c, BP, eGFR, UACR, BMI/waist at least yearly.</pre>
         </figure>
-
-        <h3 id="patient-plan">5 · The patient plan</h3>
-        <p>The same decision in plain language, for the after-visit summary:</p>
+        </details>
+        <details class="lg-more">
+        <summary>The plain-language plan for the patient</summary>
         <figure class="lg-output">
           <figcaption><span>Patient roadmap · RCCKM output</span></figcaption>
 <pre>Your Prevention Roadmap
@@ -204,19 +150,43 @@ Your next steps
 1. Cholesterol: Discuss cholesterol-lowering medicine with your clinician.
 2. Weight: Discuss GLP-1 or GLP-1/GIP treatment as an option for weight benefit.</pre>
         </figure>
-
-        <div class="lg-try">
-          <p><b>Try this case</b>Open the same 52-year-old test patient in the public demo. Add a statin or lower her blood pressure and watch her modeled 30-year risk change. No account needed.</p>
-          <a class="method-button" href="/#plan" data-cta="try-this-case">Try this case</a>
+        </details>
+        <details class="lg-more">
+        <summary>Full inputs, goals and rationale</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Chart inputs">
+          <table>
+            <caption>Test patient, as entered in the RCCKM worksheet</caption>
+            <thead><tr><th scope="col">Input</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Age, sex</th><td>52, female</td></tr>
+              <tr><th scope="row">Blood pressure</th><td>128/78 mmHg, untreated</td></tr>
+              <tr><th scope="row">Lipids</th><td>TC 198, HDL-C 46, LDL-C 122, non-HDL-C 152, TG 168, ApoB 92 mg/dL; Lp(a) 40 nmol/L</td></tr>
+              <tr><th scope="row">A1c</th><td>6.1%, no diabetes</td></tr>
+              <tr><th scope="row">eGFR / UACR</th><td>88 mL/min/1.73m&sup2; / 12 mg/g</td></tr>
+              <tr><th scope="row">BMI</th><td>31.6</td></tr>
+              <tr><th scope="row">Other</th><td>Gestational diabetes; non-smoker; no lipid therapy; no clinical ASCVD; CAC not measured</td></tr>
+            </tbody>
+          </table>
         </div>
-      </section>
-
-      <section class="method-section" id="how-to-read" aria-labelledby="read-heading">
-        <p class="section-number">Reading the example</p>
-        <h2 id="read-heading">Why the 30-year estimate matters here.</h2>
-        <p>On 10-year risk alone, this patient would not reach the guideline&rsquo;s statin categories. The 2026 guideline adds a 30-year PREVENT-ASCVD estimate for adults 30 to 59, and at 10% or higher it makes a moderate-intensity statin a reasonable option. RCCKM states that reason in the note, so the chart shows why the conversation happened.</p>
-        <p>The goals are conditional. RCCKM writes &ldquo;if treatment is selected&rdquo; beside each one: the recommendation is &ldquo;reasonable&rdquo; (COR 2a), so whether to start a statin is a decision for the clinician and the patient to make together.</p>
-        <p>The rules behind each step, the PREVENT implementation and how RCCKM is tested are on <a href="/methods.html#lipids-and-cac">Methods &amp; Evidence</a>.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Goals if treatment is selected">
+          <table>
+            <caption>Goals if treatment is selected</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Goal</th><th scope="col">Current</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LDL-C</th><td>&lt;100 mg/dL</td><td>122 mg/dL</td></tr>
+              <tr><th scope="row">Non-HDL-C</th><td>&lt;130 mg/dL</td><td>152 mg/dL</td></tr>
+              <tr><th scope="row">ApoB</th><td>&lt;90 mg/dL</td><td>92 mg/dL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <dl class="lg-facts">
+          <dt>Because</dt><dd>10-yr PREVENT 2.12%; LDL-C 122 (goal &lt;100); TG &ge;150 + Prediabetes-range A1c</dd>
+          <dt>Guideline text</dt><dd>&ldquo;Age 30&ndash;59, 10-yr risk &lt;3% with LDL-C 160&ndash;189 or 30-yr risk &ge;10%: moderate-intensity statin is reasonable.&rdquo;</dd>
+          <dt>What it means</dt><dd>Moderate-intensity statin therapy usually lowers LDL-C by 30-49%. Examples: atorvastatin 10-20 mg daily, rosuvastatin 5-10 mg daily, pravastatin 40-80 mg daily, or simvastatin 20-40 mg daily.</dd>
+          <dt>Could change it</dt><dd>CAC score not available. CAC score would refine this.</dd>
+          <dt>Total CVD</dt><dd>3.38% over 10 years, 20.3% over 30 years (full PREVENT model, with UACR and HbA1c)</dd>
+        </dl>
+        </details>
       </section>
 
       <section class="method-section" id="scope" aria-labelledby="scope-heading">

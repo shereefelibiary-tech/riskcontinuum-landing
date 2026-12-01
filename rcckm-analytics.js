@@ -5,7 +5,8 @@
   var paths = { "/": "landing", "/landing.html": "landing", "/privacy.html": "privacy", "/terms.html": "terms",
     "/methods": "methods", "/methods.html": "methods", "/faq": "faq", "/faq.html": "faq",
     "/lipid-guidelines": "lipid_guidelines", "/lipid-guidelines.html": "lipid_guidelines",
-    "/ckm-stages": "ckm_stages", "/ckm-stages.html": "ckm_stages" };
+    "/ckm-stages": "ckm_stages", "/ckm-stages.html": "ckm_stages",
+    "/prevent-10-vs-30-year-risk": "prevent_risk", "/prevent-10-vs-30-year-risk.html": "prevent_risk" };
   var page = paths[location.pathname];
   if (!page || !crypto.randomUUID) return;
   var enabled = false, queue = [], timer, source = {}, internal = false;

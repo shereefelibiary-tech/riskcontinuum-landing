@@ -1,0 +1,22 @@
+/* CKM stages page: builds on legal.css, methods.css and lipid-guidelines.css. */
+.ck-patient { font-size: 15px; color: var(--muted); margin: 6px 0 4px; line-height: 1.7; }
+.ck-driven { font-size: 15px; color: var(--muted); margin: 0 0 4px; }
+.ck-chip { display: inline-block; margin: 2px 4px 2px 0; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #f6e3e6; color: var(--accent); }
+.ck-lines { margin: 12px 0 0 !important; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.ck-lines li + li, .ck-explain li + li { margin-top: 6px; }
+.ck-explain { background: #f3f7f4; border: 1px solid #d7e5db; border-radius: 14px; padding: 18px 22px; margin: 0 0 20px; }
+.ck-explain .lg-label { color: #28553d; }
+.ck-explain ul { margin: 8px 0 0 !important; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.ck-callout { background: white; border: 1px dashed var(--line-2, #d9cfd1); border-radius: 14px; padding: 18px 22px; margin: 20px 0 0; font-size: 15px; line-height: 1.65; }
+.ck-callout b { color: var(--ink); }
+.lg-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+@media (max-width: 600px) {
+  .ck-explain, .ck-callout { padding: 16px; }
+}
+@media print {
+  .ck-explain, .ck-callout { break-inside: avoid; }
+}
+#stages th[scope="row"] { white-space: nowrap; }
+.ck-quote { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; background: #f7f3f2; border-radius: 6px; padding: 1px 6px; color: var(--ink); }
+.lg-decision .ck-note { margin-top: 10px; font-size: 15px; color: var(--body, inherit); }
+.lg-more .ck-lines { margin: 10px 0 14px !important; }

@@ -43,7 +43,7 @@ def engine(app: Path) -> dict:
     session = _demo_session(CASE)
     report = wa.assess(session)
     note = str(report["emr_note"]).split("\n\n<", 1)[0]
-    note = re.sub(r"\n+RCCKM [^\n]*\| Build [^\n]*$", "", note)  # version footer is omitted on the page
+    note = re.sub(r"\n+(?:RCCKM|Risk Continuum) [^\n]*\| Build [^\n]*$", "", note)  # version footer is omitted on the page
     return {"report": report, "note": note, "roadmap": str(report["panels"]["roadmap_text"])}
 
 

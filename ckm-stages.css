@@ -20,3 +20,4 @@
 .ck-quote { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; background: #f7f3f2; border-radius: 6px; padding: 1px 6px; color: var(--ink); }
 .lg-decision .ck-note { margin-top: 10px; font-size: 15px; color: var(--body, inherit); }
 .lg-more .ck-lines { margin: 10px 0 14px !important; }
+.ck-note-line { font-size: 15px; margin-top: 12px; }

@@ -88,11 +88,14 @@ def input_value(patient, field: str) -> list[str]:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("app", type=Path, help="path to a checkout of rcckm-nextjs-preview")
+    parser.add_argument("--page", type=Path, default=PAGE, help="page to check (default: ckm-stages.html)")
     args = parser.parse_args()
     marked = Marked()
-    marked.feed(PAGE.read_text(encoding="utf-8"))
+    page = args.page if args.page.is_absolute() else ROOT / args.page
+    marked.feed(page.read_text(encoding="utf-8"))
     cache: dict[str, tuple[str, object]] = {}
     problems = []
     for item in marked.items:
@@ -108,11 +111,11 @@ def main() -> int:
     if not marked.items:
         problems.append("no data-case elements found")
     if problems:
-        print(f"{len(problems)} difference(s) between ckm-stages.html and the engine:")
+        print(f"{len(problems)} difference(s) between {page.name} and the engine:")
         for p in problems:
             print(f"  - {p}")
         return 1
-    print(f"ckm-stages.html matches the engine ({len(marked.items)} checks, {len(cache)} patients).")
+    print(f"{page.name} matches the engine ({len(marked.items)} checks, {len(cache)} patients).")
     return 0
 
 

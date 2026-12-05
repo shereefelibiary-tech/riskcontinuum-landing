@@ -1,4 +1,4 @@
-// Contact and feedback forms for the public site. Messages go to the RCCKM app
+// Contact and feedback forms for the public site. Messages go to the Risk Continuum app
 // (app.riskcontinuum.health/api/messages), which stores them for the team to read.
 // No cookies are sent. If sending fails, the visitor is pointed to the email address.
 (function () {
@@ -90,7 +90,7 @@
       '<h2 id="msg-dialog-title">Send feedback</h2>' +
       '<p class="msg-note">What works, what doesn’t, or what you’d like to see. <b>Please don’t include patient information.</b></p>' +
       '<form class="msg-form" data-kind="feedback" novalidate>' +
-      '<fieldset class="msg-rating"><legend>How useful does RCCKM look? <em>(optional)</em></legend>' +
+      '<fieldset class="msg-rating"><legend>How useful does Risk Continuum look? <em>(optional)</em></legend>' +
       [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rating="' + n + '" aria-pressed="false" aria-label="' + n + ' of 5">' + n + "</button>"; }).join("") +
       "</fieldset>" +
       '<label><span>Your feedback</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>' +

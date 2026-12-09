@@ -2814,7 +2814,7 @@ Management Considerations:
         b.innerHTML = "<span class=\"box\" aria-hidden=\"true\"></span><span></span><small></small>";
         b.children[1].textContent = o.clinician;
         b.children[2].textContent = "−" + S[o.id].fewer + " in 100";
-        b.addEventListener("click", function () { if (auto) { auto = false; stop(); } toggle(o.id); });
+        b.addEventListener("click", function () { if (auto) { auto = false; stop(); reveal(); } toggle(o.id); });
         chips.appendChild(b); chipEls[o.id] = b;
       });
       var win = document.getElementById("hx-win"), count = document.getElementById("hx-count"), ten = document.getElementById("hx-ten");
@@ -2856,7 +2856,7 @@ Management Considerations:
           cur.y1 = from.y1 + (to.y1 - from.y1) * e; cur.y2 = from.y2 + (to.y2 - from.y2) * e; cur.v = from.v + (to.v - from.v) * e;
           var p = seg(cur.y1, cur.y2);
           pp.setAttribute("d", p.f); gap.setAttribute("d", today + " L" + G.x1 + " " + n(cur.y2) + " " + p.r + " Z");
-          pd.setAttribute("cy", n(cur.y2)); pl.setAttribute("transform", "translate(0 " + n(cur.y2) + ")");
+          pd.setAttribute("cy", n(cur.y2)); pl.setAttribute("transform", "translate(0 " + n(Math.max(cur.y2, T.y2 + 84)) + ")");
           pv.textContent = Math.round(cur.v) + "%";
           run.setAttribute("transform", "translate(" + (G.x1 - 74) + " " + n(cur.y2 - 84) + ")");
           if (k < 1) anim = requestAnimationFrame(f);
@@ -2890,6 +2890,15 @@ Management Considerations:
         cur = { y1: T.y1, y2: T.y2, v: S.none.now100 }; lastKey = "none";
         [pp, pd, pl, gap, run].forEach(function (e) { e.setAttribute("opacity", 0); });
         win.innerHTML = ""; count.innerHTML = ""; ten.innerHTML = ""; stage.classList.remove("won");
+      };
+      // A visitor who takes over mid-sequence gets the baseline at once: facts, steps, today's curve and people.
+      var reveal = function () {
+        [].forEach.call(facts.children, function (li) { li.classList.add("hx-on"); });
+        [].forEach.call(steps.children, function (li) { li.classList.add("hx-on"); li.classList.remove("lit"); });
+        tp.style.transition = "none"; tp.style.strokeDashoffset = 0;
+        tl.setAttribute("opacity", 1);
+        people.forEach(function (p, idx) { if (idx < S.none.now100) p.classList.add("risk"); });
+        if (lastKey === "none" && !on.bp && !on.statin) paint(S.none, "none");
       };
       var play = function () {
         reset();

@@ -978,6 +978,7 @@
     .ck-line .dim { color: var(--muted); }
     .ck-tag { display: inline-block; margin-left: 6px; padding: 1px 10px; border-radius: 999px; background: #F6E7EA; color: var(--garnet); font-weight: 600; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
     .ck-panel.in .ck-tag { opacity: 1; transform: none; }
+    .ck-src { margin-top: 12px; font-size: 14px; color: var(--muted); }
     .ck-panel.in .ck-line:nth-of-type(2) .ck-tag { transition-delay: .25s; } .ck-panel.in .ck-line:nth-of-type(3) .ck-tag { transition-delay: .5s; } .ck-panel.in .ck-line:nth-of-type(4) .ck-tag { transition-delay: .75s; }
     .ck-names { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font-size: 15px; font-weight: 600; color: var(--muted); }
     @media (max-width: 860px) { .ck-head { grid-template-columns: 1fr; gap: 14px; } .ck { padding-top: 70px; } .ck-tag { white-space: normal; margin-left: 0; } }
@@ -1786,11 +1787,12 @@ Management Considerations:
     </div>
     <div class="ck-panel" id="ck-panel">
       <small>From the note</small>
-      <div class="ck-line"><b>Kidney:</b> <span class="dim">Optimize kidney protection.</span><span class="ck-tag">KFRE 5y 7.0% &rarr; nephrology</span></div>
-      <div class="ck-line"><b>BP:</b> <span class="dim">Confirm BP; optimize RAAS if persistent.</span><span class="ck-tag">Screen for primary aldosteronism (indication: low K 3.3)</span></div>
-      <div class="ck-line"><b>Metabolic:</b> <span class="dim">Glycemia treatment review.</span><span class="ck-tag">FIB-4 1.62 &rarr; elastography/ELF</span></div>
-      <div class="ck-line"><b>Aspirin:</b> <span class="dim">Not indicated.</span><span class="ck-tag">AF, CHA&#8322;DS&#8322;-VASc 2 &rarr; eval for DOAC</span></div>
+      <div class="ck-line"><b>Kidney:</b> <span class="dim">Review kidney-protective therapy.</span><span class="ck-tag">KFRE 5y 12.2% &rarr; nephrology</span></div>
+      <div class="ck-line"><b>BP:</b> <span class="dim">Intensify antihypertensive therapy if sustained.</span><span class="ck-tag">Screen for primary aldosteronism (indication: low K 3.3)</span></div>
+      <div class="ck-line"><b>Metabolic:</b> <span class="dim">GLP-1 weight therapy: eligible.</span><span class="ck-tag">FIB-4 2.44 &rarr; elastography/ELF</span></div>
+      <div class="ck-line"><b>Aspirin:</b> <span class="dim">Not indicated.</span><span class="ck-tag">AF, CHA2DS2-VASc 2 &rarr; eval for DOAC</span></div>
     </div>
+    <p class="ck-src">Synthetic patient, 66M: atrial fibrillation, CKD G3b/A3, hypertension and MASLD. Each line and tag is from his Risk Continuum note.</p>
     <p class="ck-names"><span>FIB-4</span><span>KFRE</span><span>CHA&#8322;DS&#8322;-VASc</span><span>Pre-heart failure</span><span>Primary aldosteronism</span></p>
   </div>
 </section>

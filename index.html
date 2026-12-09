@@ -1057,17 +1057,18 @@
     .hx-run .leg-a { transform: rotate(16deg); } .hx-run .leg-b { transform: rotate(-16deg); }
     .hx-run.running .leg-a, .hx-run.running .arm-b { animation: swing-a .225s ease-in-out 4 alternate; }
     .hx-run.running .leg-b, .hx-run.running .arm-a { animation: swing-b .225s ease-in-out 4 alternate; }
-    /* Once the plan lands he celebrates: two jumping jacks every 4 seconds, arms back down at his sides between. */
-    .hx-run.cheer .body { animation: hx-jack 4s ease-in-out .3s infinite; }
-    .hx-run.cheer .arm-a { transform: rotate(16deg); animation: hx-jack-aa 4s ease-in-out .3s infinite; }
-    .hx-run.cheer .arm-b { transform: rotate(-16deg); animation: hx-jack-ab 4s ease-in-out .3s infinite; }
-    .hx-run.cheer .leg-a { transform: rotate(8deg); animation: hx-jack-la 4s ease-in-out .3s infinite; }
-    .hx-run.cheer .leg-b { transform: rotate(-8deg); animation: hx-jack-lb 4s ease-in-out .3s infinite; }
-    @keyframes hx-jack { 0%, 12%, 24%, 36%, 100% { transform: translateY(0); } 6%, 30% { transform: translateY(-14px); } }
-    @keyframes hx-jack-aa { 0%, 12%, 24%, 36%, 100% { transform: rotate(16deg); } 6%, 30% { transform: rotate(155deg); } }
-    @keyframes hx-jack-ab { 0%, 12%, 24%, 36%, 100% { transform: rotate(-16deg); } 6%, 30% { transform: rotate(-155deg); } }
-    @keyframes hx-jack-la { 0%, 12%, 24%, 36%, 100% { transform: rotate(8deg); } 6%, 30% { transform: rotate(32deg); } }
-    @keyframes hx-jack-lb { 0%, 12%, 24%, 36%, 100% { transform: rotate(-8deg); } 6%, 30% { transform: rotate(-32deg); } }
+    /* Once the plan lands he celebrates every 4.5 seconds: crouch, a big leap with knees kicked up and a fist pump,
+       then two more pumps on landing; arms rest at his sides between. */
+    .hx-run.cheer .body { animation: hx-leap 4.5s cubic-bezier(.3,.7,.4,1) .3s infinite; }
+    .hx-run.cheer .arm-a { transform: rotate(16deg); animation: hx-leap-aa 4.5s ease-in-out .3s infinite; }
+    .hx-run.cheer .arm-b { transform: rotate(-16deg); animation: hx-leap-ab 4.5s ease-in-out .3s infinite; }
+    .hx-run.cheer .leg-a { transform: rotate(8deg); animation: hx-leap-la 4.5s ease-in-out .3s infinite; }
+    .hx-run.cheer .leg-b { transform: rotate(-8deg); animation: hx-leap-lb 4.5s ease-in-out .3s infinite; }
+    @keyframes hx-leap { 0%, 40%, 100% { transform: translateY(0); } 4% { transform: translateY(5px); } 11% { transform: translateY(-34px); } 16% { transform: translateY(-30px); } 21% { transform: translateY(0); } 23% { transform: translateY(3px); } 26% { transform: translateY(0); } }
+    @keyframes hx-leap-aa { 0%, 40%, 100% { transform: rotate(16deg); } 4% { transform: rotate(-30deg); } 10% { transform: rotate(142deg); } 14% { transform: rotate(98deg); } 18% { transform: rotate(142deg); } 24% { transform: rotate(98deg); } 29% { transform: rotate(142deg); } 34% { transform: rotate(98deg); } }
+    @keyframes hx-leap-ab { 0%, 40%, 100% { transform: rotate(-16deg); } 4% { transform: rotate(30deg); } 11%, 18% { transform: rotate(-70deg); } 24%, 34% { transform: rotate(-35deg); } }
+    @keyframes hx-leap-la { 0%, 40%, 100% { transform: rotate(8deg); } 4% { transform: rotate(14deg); } 11%, 16% { transform: rotate(-62deg); } 21% { transform: rotate(8deg); } }
+    @keyframes hx-leap-lb { 0%, 40%, 100% { transform: rotate(-8deg); } 4% { transform: rotate(-14deg); } 11%, 16% { transform: rotate(38deg); } 21% { transform: rotate(-8deg); } }
     .hx-spark { pointer-events: none; }
     .hx-spark circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
     .hx-spark.go circle { animation: hx-spark .9s ease-out forwards; }

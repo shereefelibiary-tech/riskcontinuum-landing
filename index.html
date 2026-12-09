@@ -988,7 +988,7 @@
     .hx { padding: 40px 0 40px; }
     .hx .hero-lockup { display: flex; justify-content: flex-start; margin: 0 0 34px; gap: 22px; }
     .hx .hero-mark { width: 200px; }
-    .hx .lockup-text { gap: 6px; padding-left: 22px; }
+    .hx .lockup-text { gap: 3px; padding-left: 22px; }
     .hx .lockup-name, .hx .lockup-ckm { font-size: 13px; }
     .hx-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; }
     .hx h1 { font-size: clamp(56px, 8.2vw, 128px); line-height: .92; letter-spacing: -.035em; font-weight: 500; color: var(--ink); text-wrap: balance; }
@@ -1057,17 +1057,18 @@
     .hx-run .leg-a { transform: rotate(16deg); } .hx-run .leg-b { transform: rotate(-16deg); }
     .hx-run.running .leg-a, .hx-run.running .arm-b { animation: swing-a .225s ease-in-out 4 alternate; }
     .hx-run.running .leg-b, .hx-run.running .arm-a { animation: swing-b .225s ease-in-out 4 alternate; }
-    /* Once the plan lands he celebrates: two jumping jacks every 4 seconds, arms back down at his sides between. */
-    .hx-run.cheer .body { animation: hx-jack 4s ease-in-out .3s infinite; }
-    .hx-run.cheer .arm-a { transform: rotate(16deg); animation: hx-jack-aa 4s ease-in-out .3s infinite; }
-    .hx-run.cheer .arm-b { transform: rotate(-16deg); animation: hx-jack-ab 4s ease-in-out .3s infinite; }
-    .hx-run.cheer .leg-a { transform: rotate(8deg); animation: hx-jack-la 4s ease-in-out .3s infinite; }
-    .hx-run.cheer .leg-b { transform: rotate(-8deg); animation: hx-jack-lb 4s ease-in-out .3s infinite; }
-    @keyframes hx-jack { 0%, 12%, 24%, 36%, 100% { transform: translateY(0); } 6%, 30% { transform: translateY(-14px); } }
-    @keyframes hx-jack-aa { 0%, 12%, 24%, 36%, 100% { transform: rotate(16deg); } 6%, 30% { transform: rotate(155deg); } }
-    @keyframes hx-jack-ab { 0%, 12%, 24%, 36%, 100% { transform: rotate(-16deg); } 6%, 30% { transform: rotate(-155deg); } }
-    @keyframes hx-jack-la { 0%, 12%, 24%, 36%, 100% { transform: rotate(8deg); } 6%, 30% { transform: rotate(32deg); } }
-    @keyframes hx-jack-lb { 0%, 12%, 24%, 36%, 100% { transform: rotate(-8deg); } 6%, 30% { transform: rotate(-32deg); } }
+    /* Once the plan lands he celebrates every 4.5 seconds: crouch, a big leap with knees kicked up and a fist pump,
+       then two more pumps on landing; arms rest at his sides between. */
+    .hx-run.cheer .body { animation: hx-leap 4.5s cubic-bezier(.3,.7,.4,1) .3s infinite; }
+    .hx-run.cheer .arm-a { transform: rotate(16deg); animation: hx-leap-aa 4.5s ease-in-out .3s infinite; }
+    .hx-run.cheer .arm-b { transform: rotate(-16deg); animation: hx-leap-ab 4.5s ease-in-out .3s infinite; }
+    .hx-run.cheer .leg-a { transform: rotate(8deg); animation: hx-leap-la 4.5s ease-in-out .3s infinite; }
+    .hx-run.cheer .leg-b { transform: rotate(-8deg); animation: hx-leap-lb 4.5s ease-in-out .3s infinite; }
+    @keyframes hx-leap { 0%, 40%, 100% { transform: translateY(0); } 4% { transform: translateY(5px); } 11% { transform: translateY(-34px); } 16% { transform: translateY(-30px); } 21% { transform: translateY(0); } 23% { transform: translateY(3px); } 26% { transform: translateY(0); } }
+    @keyframes hx-leap-aa { 0%, 40%, 100% { transform: rotate(16deg); } 4% { transform: rotate(-30deg); } 10% { transform: rotate(142deg); } 14% { transform: rotate(98deg); } 18% { transform: rotate(142deg); } 24% { transform: rotate(98deg); } 29% { transform: rotate(142deg); } 34% { transform: rotate(98deg); } }
+    @keyframes hx-leap-ab { 0%, 40%, 100% { transform: rotate(-16deg); } 4% { transform: rotate(30deg); } 11%, 18% { transform: rotate(-70deg); } 24%, 34% { transform: rotate(-35deg); } }
+    @keyframes hx-leap-la { 0%, 40%, 100% { transform: rotate(8deg); } 4% { transform: rotate(14deg); } 11%, 16% { transform: rotate(-62deg); } 21% { transform: rotate(8deg); } }
+    @keyframes hx-leap-lb { 0%, 40%, 100% { transform: rotate(-8deg); } 4% { transform: rotate(-14deg); } 11%, 16% { transform: rotate(38deg); } 21% { transform: rotate(-8deg); } }
     .hx-spark { pointer-events: none; }
     .hx-spark circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
     .hx-spark.go circle { animation: hx-spark .9s ease-out forwards; }
@@ -1108,6 +1109,11 @@
       .hx-center { order: 2; margin-top: 32px; } .hx-foot { order: 3; }
       .hx-sub { order: 4; margin-top: 28px; } .hx .hero-ctas { order: 5; } .hx .privacy-note { order: 6; }
       .hx-you { order: 7; margin-top: 40px; } .hx-them { order: 8; margin-top: 16px; } .hx .hero-access { order: 9; margin-top: 24px; }
+      /* Centered, bigger opening on stacked screens. */
+      .hx .hero-lockup { justify-content: center; }
+      .hx h1 { font-size: clamp(64px, 18.4vw, 132px); text-align: center; }
+      .hx-sub { text-align: center; margin-left: auto; margin-right: auto; }
+      .hx .hero-ctas { justify-content: center; } .hx .privacy-note { text-align: center; }
       .hx-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .hx-them { border-left: 0; }
     }
@@ -1115,7 +1121,7 @@
       .hx { padding: 36px 0 24px; }
       .hx .hero-lockup { margin-bottom: 30px; flex-direction: row; gap: 14px; }
       .hx .hero-mark { width: 140px; }
-      .hx .lockup-text { padding: 0 0 0 14px; border-top: 0; border-left: 1.5px solid var(--line-2); } .hx .lockup-ckm { display: none; }
+      .hx .lockup-text { padding: 0 0 0 14px; text-align: left; border-top: 0; border-left: 1.5px solid var(--line-2); } .hx .lockup-ckm { display: none; }
       .hx .lockup-text::before, .hx .lockup-text::after { display: none; }
       .hx-stage { grid-template-columns: minmax(0, 1fr); margin-top: 36px; border-radius: 22px; }
       .hx-center { padding: 20px 14px 16px; }
@@ -1273,8 +1279,9 @@
     <div class="hero-lockup">
         <svg class="logo hero-mark" viewBox="0 0 900 300" role="img" aria-label="Risk Continuum Health"><use href="#rc-logo"/></svg>
         <p class="lockup-text">
-          <span class="lockup-name">CKM prevention</span>
-          <span class="lockup-ckm"><b>C</b>ardiovascular &middot; <b>K</b>idney &middot; <b>M</b>etabolic</span>
+          <span class="lockup-name">Cardiovascular</span>
+          <span class="lockup-name">Kidney</span>
+          <span class="lockup-name">Metabolic</span>
         </p>
       </div>
     <div class="hx-head">

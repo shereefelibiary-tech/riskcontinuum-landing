@@ -966,21 +966,6 @@
 
 
     /* hero: a risk path that bends */
-    .hero-curve { position: relative; max-width: 1000px; margin: 48px auto 0; }
-    .hero-curve svg.hc-d, .hero-curve svg.hc-m { width: 100%; height: auto; display: block; overflow: visible; }
-    .hero-curve svg.hc-m { display: none; }
-    .hc-axis { stroke: var(--line-2); stroke-width: 2; }
-    .hc-today { fill: none; stroke: var(--garnet); stroke-linecap: round; }
-    .hc-plan { fill: none; stroke: var(--good); stroke-linecap: round; }
-    .hc-gap { fill: url(#hc-gap); }
-    .hc-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
-    .hc-ax { font-family: var(--ui); font-weight: 600; fill: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
-    .hc-tick { font-family: var(--ui); font-weight: 600; fill: var(--muted); }
-    .hc-lbl { font-family: var(--ui); font-weight: 600; }
-    .hc-val { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .hc-val.r, .hc-lbl.r { fill: var(--garnet); } .hc-val.g, .hc-lbl.g { fill: var(--good); }
-    .hc-cap { margin: 14px auto 0; max-width: 720px; text-align: center; font-size: 15px; color: var(--muted); }
-    @media (max-width: 720px) { .hero-curve { margin-top: 30px; } .hero-curve svg.hc-d { display: none; } .hero-curve svg.hc-m { display: block; } .hc-cap { font-size: 14px; } }
     .wt-show { margin-top: 12px; display: inline-flex; text-decoration: none; }
     /* five more checks */
     .ck { padding: 110px 0 40px; }
@@ -997,6 +982,219 @@
     .ck-names { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font-size: 15px; font-weight: 600; color: var(--muted); }
     @media (max-width: 860px) { .ck-head { grid-template-columns: 1fr; gap: 14px; } .ck { padding-top: 70px; } .ck-tag { white-space: normal; margin-left: 0; } }
     @media (prefers-reduced-motion: reduce) { .ck-tag { opacity: 1; transform: none; transition: none; } }
+    /* HERO: one visit, two winners. Left, what the clinician gets; center, the curve the plan bends;
+       right, the 100 people the patient sees. Every figure comes from #hero-data (scripts/refresh-hero.py). */
+    .hx { padding: 40px 0 40px; }
+    .hx .hero-lockup { display: flex; justify-content: flex-start; margin: 0 0 34px; gap: 22px; }
+    .hx .hero-mark { width: 200px; }
+    .hx .lockup-text { gap: 6px; padding-left: 22px; }
+    .hx .lockup-name, .hx .lockup-ckm { font-size: 13px; }
+    .hx-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+    .hx h1 { font-size: clamp(56px, 8.2vw, 128px); line-height: .92; letter-spacing: -.035em; font-weight: 500; color: var(--ink); text-wrap: balance; }
+    .hx h1 .soft { color: var(--accent); }
+    .hx-sub { font-family: var(--ui); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--body); max-width: 46ch; }
+    .hx .hero-ctas { justify-content: flex-start; margin-top: 26px; }
+    .hx .privacy-note { margin-top: 14px; }
+    .hx-stage { position: relative; margin-top: 48px; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 2.2fr) minmax(0, 0.85fr);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow-lift); overflow: hidden; }
+    .hx-stage::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(520px 300px at 50% 100%, rgba(30, 113, 72, .10), transparent 70%); opacity: 0; transition: opacity 1.2s ease; }
+    .hx-stage.won::before { opacity: 1; }
+    .hx-col { position: relative; padding: 30px 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .hx-you { border-right: 1px solid var(--line); background: linear-gradient(180deg, #FBF8F7, #FFFFFF 40%); }
+    .hx-them { border-left: 1px solid var(--line); background: linear-gradient(180deg, #F5FAF6, #FFFFFF 45%); }
+    .hx-colh { font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.1; color: var(--ink); }
+    .hx-you .hx-colh { color: var(--garnet); } .hx-them .hx-colh { color: var(--good); }
+    .hx-colsub { font-size: 14.5px; line-height: 1.45; color: var(--muted); margin-top: -4px; }
+    .hx-coln { margin-top: auto; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+    .hx-facts { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .hx-facts li { font-size: 13px; font-weight: 600; color: var(--ink); background: var(--bg-2); border-radius: 8px; padding: 4px 9px; font-variant-numeric: tabular-nums;
+      opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s var(--ease); }
+    .hx-steps { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+    .hx-steps li { position: relative; padding: 10px 12px 10px 40px; border-radius: 14px; background: #fff; border: 1px solid var(--line);
+      opacity: 0; transform: translateX(-10px); transition: opacity .4s ease, transform .45s var(--ease), border-color .4s ease, box-shadow .4s ease; }
+    .hx-steps li b { display: block; font-size: 14.5px; line-height: 1.3; color: var(--ink); font-weight: 600; }
+    .hx-steps li span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+    .hx-steps li span em { font-style: normal; color: var(--garnet); font-weight: 600; }
+    .hx-steps li i { position: absolute; left: 12px; top: 12px; width: 18px; height: 18px; border-radius: 50%; background: var(--good); }
+    .hx-steps li i::after { content: ""; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+    .hx-steps li.lit { border-color: rgba(30, 113, 72, .45); box-shadow: 0 0 0 4px rgba(30, 113, 72, .08); }
+    .hx-on { opacity: 1 !important; transform: none !important; }
+    .hx-center { position: relative; padding: 26px 26px 22px; display: flex; flex-direction: column; justify-content: center; }
+    .hx-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hx-chip { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px 11px 12px; border-radius: 999px; cursor: pointer;
+      font: 600 15.5px/1.2 var(--ui); color: var(--ink); background: #fff; border: 1.5px solid var(--line-2);
+      transition: background .3s ease, border-color .3s ease, color .3s ease, transform .2s ease, box-shadow .3s ease; }
+    .hx-chip:hover { border-color: var(--good); }
+    .hx-chip:focus-visible { outline: 3px solid rgba(30, 113, 72, .45); outline-offset: 3px; }
+    .hx-chip .box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--line-2); background: #fff; position: relative; transition: background .3s, border-color .3s; }
+    .hx-chip[aria-pressed="true"] { background: var(--good-soft); border-color: var(--good); color: #174F33; box-shadow: 0 8px 20px -12px rgba(30, 113, 72, .6); }
+    .hx-chip[aria-pressed="true"] .box { background: var(--good); border-color: var(--good); }
+    .hx-chip[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg); }
+    .hx-chip small { font-weight: 500; color: var(--muted); font-size: 13px; }
+    .hx-chip.tap { transform: scale(.96); }
+    .hx-chip.tap::before { content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid var(--good); animation: hx-ring .7s ease-out forwards; }
+    @keyframes hx-ring { from { opacity: .8; transform: scale(.9); } to { opacity: 0; transform: scale(1.12); } }
+    .hx-plot { position: relative; margin-top: 10px; }
+    .hx-curve { display: block; width: 100%; height: auto; overflow: visible; }
+    .hx-curve .ax { font: 600 19px var(--ui); fill: var(--muted); }
+    .hx-curve .tick { font: 600 18px var(--ui); fill: var(--faint); }
+    .hx-curve .grid { stroke: var(--line); stroke-dasharray: 3 6; }
+    .hx-curve .axis { stroke: var(--line-2); stroke-width: 2; }
+    .hx-curve .today { fill: none; stroke: var(--garnet); stroke-width: 6; stroke-linecap: round; }
+    .hx-curve .plan { fill: none; stroke: var(--good); stroke-width: 8; stroke-linecap: round; }
+    .hx-curve .gap { fill: url(#hx-gapfill); }
+    .hx-curve .val { font: 600 62px var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .hx-curve .lbl { font: 600 19px var(--ui); }
+    .hx-curve .r { fill: var(--garnet); } .hx-curve .g { fill: var(--good); }
+    .hx-run .body { transform-box: fill-box; }
+    .hx-run.running .body { animation: run-bob .225s ease-in-out 4, hx-hop .44s ease-out .9s 1; }
+    @keyframes hx-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } }
+    .hx-run .limb { transform-box: view-box; }
+    .hx-run .arm-a, .hx-run .arm-b { transform-origin: 12px 12px; } .hx-run .leg-a, .hx-run .leg-b { transform-origin: 12px 21px; }
+    .hx-run .arm-a { transform: rotate(28deg); } .hx-run .arm-b { transform: rotate(-28deg); }
+    .hx-run .leg-a { transform: rotate(16deg); } .hx-run .leg-b { transform: rotate(-16deg); }
+    .hx-run.running .leg-a, .hx-run.running .arm-b { animation: swing-a .225s ease-in-out 4 alternate; }
+    .hx-run.running .leg-b, .hx-run.running .arm-a { animation: swing-b .225s ease-in-out 4 alternate; }
+    .hx-run.cheer .arm-b { animation: hx-wave 1.1s ease-in-out .15s 2 both; transform: rotate(-125deg); }
+    @keyframes hx-wave { 0% { transform: rotate(-28deg); } 25% { transform: rotate(-135deg); } 50% { transform: rotate(-105deg); } 75% { transform: rotate(-135deg); } 100% { transform: rotate(-125deg); } }
+    .hx-spark { pointer-events: none; }
+    .hx-spark circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .hx-spark.go circle { animation: hx-spark .9s ease-out forwards; }
+    @keyframes hx-spark { 0% { opacity: 1; transform: translate(0, 0) scale(.5); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1); } }
+    .hx-win { margin-top: 6px; min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; text-align: center; }
+    .hx-win .big { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; color: var(--good); letter-spacing: -.015em; }
+    .hx-win .rng { font-size: 14px; color: var(--muted); }
+    .hx-win .idle { font-size: 16px; color: var(--muted); }
+    .hx-ten { margin-top: 12px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14.5px; color: var(--muted); }
+    .hx-ten .cat { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 10px; border-radius: 999px; font-weight: 700; color: var(--ink); background: var(--bg-2); transition: background .4s ease, color .4s ease; }
+    .hx-ten .cat i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .hx-ten .cat.intermediate { background: #FBE9DA; color: #7A3F0D; } .hx-ten .cat.borderline { background: #FAF2DF; color: #6B5410; }
+    .hx-ten .cat.low { background: #E4F1E8; color: #1E5A3A; } .hx-ten .cat.high { background: #F6E4E7; color: #6E0F20; }
+    .hx-ten .arrow { color: var(--good); font-weight: 700; }
+    .hx-win.pop .big { animation: hx-pop .6s var(--ease); }
+    @keyframes hx-pop { 0% { transform: scale(.85); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+    .hx-people { display: block; width: 100%; height: auto; }
+    .hx-people .p { fill: #E7DEDF; transition: fill .45s ease, transform .45s var(--ease); transform-box: fill-box; transform-origin: center bottom; }
+    .hx-people .p.risk { fill: var(--garnet); }
+    .hx-people .p.saved { fill: var(--good); transform: scale(1.12); }
+    .hx-count { font-size: 15px; line-height: 1.45; color: var(--body); }
+    .hx-count b { font-family: var(--display); font-weight: 600; font-size: 26px; font-variant-numeric: tabular-nums; }
+    .hx-count .r { color: var(--garnet); } .hx-count .g { color: var(--good); }
+    .hx-foot { margin-top: 18px; display: grid; gap: 4px; justify-items: center; text-align: center; }
+    .hx-noscript { font-size: 15px; color: var(--body); max-width: 78ch; }
+    .hx-cap { font-size: 13.5px; color: var(--muted); max-width: 78ch; }
+    .hx-replay { margin-left: 6px; font: 600 13.5px var(--ui); color: var(--accent); background: none; border: 0; padding: 2px 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .hx .hero-access { margin-top: 18px; }
+    @media (max-width: 1080px) {
+      .hx-head { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .hx-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .hx-center { grid-column: 1 / -1; order: -1; border-bottom: 1px solid var(--line); }
+      .hx-you { border-right: 1px solid var(--line); }
+      .hx-them { border-left: 0; }
+    }
+    @media (max-width: 680px) {
+      .hx { padding: 36px 0 24px; }
+      .hx .hero-lockup { margin-bottom: 30px; flex-direction: row; gap: 14px; }
+      .hx .hero-mark { width: 140px; }
+      .hx .lockup-text { padding: 0 0 0 14px; border-top: 0; border-left: 1.5px solid var(--line-2); } .hx .lockup-ckm { display: none; }
+      .hx .lockup-text::before, .hx .lockup-text::after { display: none; }
+      .hx-stage { grid-template-columns: minmax(0, 1fr); margin-top: 36px; border-radius: 22px; }
+      .hx-you { border-right: 0; border-bottom: 1px solid var(--line); }
+      .hx-center { padding: 20px 14px 16px; }
+      .hx-col { padding: 22px 18px; }
+      .hx-chip { font-size: 14.5px; padding: 9px 14px 9px 10px; }
+      .hx-curve .val { font-size: 70px; } .hx-curve .lbl, .hx-curve .ax, .hx-curve .tick { font-size: 24px; }
+      .hx-curve .tick.mid { display: none; }
+      .hx-ten { font-size: 13px; gap: 6px 8px; } .hx-ten .lead { flex-basis: 100%; text-align: center; }
+      .hx-ten .cat { padding: 4px 10px 4px 8px; font-size: 13px; }
+      .hx-them .hx-people { max-width: 230px; margin: 0 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hx-run.cheer .arm-b { animation: none; }
+      .hx-facts li, .hx-steps li, .hx-people .p, .hx-chip, .hx-stage::before { transition: none; }
+      .hx-run.running .body, .hx-run.running .limb, .hx-spark.go circle, .hx-win.pop .big { animation: none; }
+      .hx-chip.tap::before { display: none; } .hx-chip.tap { transform: none; }
+    }
+
+    /* Try a plan runner: the app's PlanWalker (web/components/RiskVisual.tsx), 10-year ASCVD on the
+       guideline categories. The figure runs from today to the plan on every tap and hops on arrival. */
+    .rw { margin: 6px 0 14px; padding: 12px 14px 8px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%); max-width: 640px; }
+    .rw-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+    .rw-title { font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--garnet); }
+    .rw-title span { font-family: var(--ui); font-size: 11.5px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--muted); margin-left: 8px; }
+    .rw-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 10px; border-radius: 999px; background: #E4F1E8; color: #1E5A3A; border: 1px solid rgba(93,181,126,.4); font-size: 13px; line-height: 1.2; white-space: nowrap; }
+    .rw-chip i { width: 9px; height: 9px; border-radius: 50%; background: #5DB57E; box-shadow: 0 0 0 3px rgba(93,181,126,.22); }
+    .rw-chip b { font-weight: 800; } .rw-chip small { font-size: 12px; font-weight: 600; opacity: .85; }
+    .rw-stage { position: relative; height: 70px; margin-top: 8px; }
+    .rw-stage.two { height: 100px; }
+    .rw-pill { position: absolute; top: 0; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 3px 10px rgba(45,12,20,.18); transition: left .9s cubic-bezier(.45,.05,.35,1), background .3s ease; }
+    .rw-pill b { font-weight: 800; }
+    .rw-pill[hidden], .rw-walker[hidden], .rw-needle[hidden] { display: none; }
+    .rw-pill.ghost { background: #fff; color: var(--muted); border: 1px solid var(--line-2); box-shadow: none; }
+    .rw-walker { position: absolute; bottom: 1px; width: 0; transition: left .9s cubic-bezier(.45,.05,.35,1); }
+    .rw-walker svg { display: block; transform: translateX(-50%); }
+    .rw-walker.ghost { opacity: .6; transition: none; }
+    .rw-body { display: block; position: relative; }
+    .rw-body.running { animation: run-bob .225s ease-in-out 4, rw-hop .44s ease-out .9s 1; }
+    @keyframes rw-hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
+    @keyframes run-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .runner.left { transform: translateX(-50%) scaleX(-1); }
+    .runner .limb, .runner .lean { transform-box: view-box; }
+    .runner .lean { transform-origin: 12px 32px; }
+    .running .runner .lean { animation: lean .9s ease-out 1; }
+    @keyframes lean { 0% { transform: rotate(0); } 12%, 80% { transform: rotate(12deg); } 100% { transform: rotate(0); } }
+    .runner .arm-a, .runner .arm-b { transform-origin: 12px 12px; }
+    .runner .leg-a, .runner .leg-b { transform-origin: 12px 21px; }
+    .runner .arm-a { transform: rotate(14deg); } .runner .arm-b { transform: rotate(-14deg); }
+    .runner .leg-a { transform: rotate(10deg); } .runner .leg-b { transform: rotate(-10deg); }
+    .running .runner .leg-a, .running .runner .arm-b { animation: swing-a .225s ease-in-out 4 alternate; }
+    .running .runner .leg-b, .running .runner .arm-a { animation: swing-b .225s ease-in-out 4 alternate; }
+    @keyframes swing-a { from { transform: rotate(45deg); } to { transform: rotate(-45deg); } }
+    @keyframes swing-b { from { transform: rotate(-45deg); } to { transform: rotate(45deg); } }
+    .sparkles { position: absolute; left: 0; top: 10px; width: 0; height: 0; pointer-events: none; }
+    .sparkles i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--good); opacity: 0; animation: spark .7s ease-out .9s 1 forwards; }
+    .sparkles i:nth-child(1) { --dx: -26px; --dy: -20px; }
+    .sparkles i:nth-child(2) { --dx: 26px; --dy: -20px; background: #f5b301; }
+    .sparkles i:nth-child(3) { --dx: 0px; --dy: -32px; }
+    .sparkles i:nth-child(4) { --dx: -30px; --dy: 0px; background: #f5b301; }
+    .sparkles i:nth-child(5) { --dx: 30px; --dy: 0px; }
+    @keyframes spark { 0% { opacity: 1; transform: translate(0, 0) scale(.4); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); } }
+    .rw-track { position: relative; display: flex; gap: 3px; height: 30px; }
+    .rw-seg { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: 12px; font-weight: 600; transition: background .35s ease, color .35s ease; }
+    .rw-seg span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rw-seg.on { font-weight: 800; }
+    .rw-seg:first-child { border-radius: 10px 4px 4px 10px; } .rw-seg:last-child { border-radius: 4px 10px 10px 4px; }
+    .rw-span { position: absolute; top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--good) 0 6px, #9fcbb2 6px 10px); transition: left .9s cubic-bezier(.45,.05,.35,1), width .9s cubic-bezier(.45,.05,.35,1), opacity .3s; }
+    .rw-needle { position: absolute; top: -2px; bottom: -6px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px #fff; transition: left .9s cubic-bezier(.45,.05,.35,1), background .3s ease; }
+    .rw-needle.ghost { background: var(--muted); opacity: .75; transition: none; }
+    .rw-cuts { position: relative; height: 18px; margin-top: 8px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .rw-cuts span { position: absolute; top: 0; transform: translateX(-50%); }
+    .rw-cuts span:first-child { transform: none; }
+    @media (max-width: 640px) { .rw { padding: 10px 10px 6px; } .rw-seg { font-size: 10.5px; padding: 0 3px; } .rw-title span { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .rw-pill, .rw-walker, .rw-span, .rw-needle, .rw-seg { transition: none; }
+      .rw-body.running, .running .runner .limb, .running .runner .lean, .sparkles i { animation: none; }
+    }
+
+    /* Guideline parity */
+    .gp { padding: 40px 0 110px; }
+    .gp-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+    .gp-grid { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .gp-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 20px 58px; box-shadow: var(--shadow); }
+    .gp-card b { display: block; font-size: 17px; line-height: 1.3; color: var(--ink); }
+    .gp-card span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+    .gp-chk { position: absolute; left: 20px; top: 20px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-2); background: #fff; transition: background .35s ease, border-color .35s ease; }
+    .gp-chk svg { width: 100%; height: 100%; stroke: #fff; stroke-width: 2.6; fill: none; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .4s ease .15s; }
+    .gp-grid.in .gp-chk { background: var(--good); border-color: var(--good); }
+    .gp-grid.in .gp-chk svg { stroke-dashoffset: 0; }
+    .gp-proof { list-style: none; margin: 26px 0 0; padding: 18px 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 18px 18px 0; box-shadow: var(--shadow); }
+    .gp-proof li { font-size: 15.5px; line-height: 1.5; color: var(--body); }
+    .gp-proof li b { color: var(--ink); }
+    .gp-more { margin-top: 18px; font-size: 15px; color: var(--muted); }
+    @media (max-width: 980px) { .gp-head { grid-template-columns: minmax(0, 1fr); gap: 8px; } .gp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gp-proof { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { .gp-grid { grid-template-columns: minmax(0, 1fr); } .gp { padding: 20px 0 80px; } }
+    @media (prefers-reduced-motion: reduce) { .gp-chk, .gp-chk svg { transition: none; } }
   </style>
 </head>
 <body>
@@ -1053,63 +1251,58 @@
 </header>
 
 <!-- HERO -->
-<section data-analytics-section="hero" class="hero" aria-labelledby="hero-h1">
+<section data-analytics-section="hero" class="hero hx" aria-labelledby="hero-h1">
   <div class="wrap">
-    <div class="hero-copy">
-      <div class="hero-lockup">
+    <div class="hero-lockup">
         <svg class="logo hero-mark" viewBox="0 0 900 300" role="img" aria-label="Risk Continuum Health"><use href="#rc-logo"/></svg>
         <p class="lockup-text">
           <span class="lockup-name">CKM prevention</span>
           <span class="lockup-ckm"><b>C</b>ardiovascular &middot; <b>K</b>idney &middot; <b>M</b>etabolic</span>
         </p>
       </div>
+    <div class="hx-head">
       <h1 id="hero-h1">Make prevention <span class="soft">visible.</span></h1>
-      <p class="sub">Risk Continuum applies cardiovascular, kidney, and metabolic guidelines to each patient’s chart and turns that assessment into an interactive visual you can walk through together during the visit.</p>
-      <p class="lede">See which recommendations apply and why. Show patients what their options could change. Leave the visit with a plan you decided on together.</p>
-      <div class="hero-ctas">
-        <a href="https://app.riskcontinuum.health/sign-up" class="btn btn-primary">Create a free account</a>
-        <a href="#pilot" class="btn btn-ghost">Discuss a pilot</a>
+      <div class="hx-intro">
+        <p class="hx-sub">Risk Continuum applies today&rsquo;s cardiovascular, kidney and metabolic guidelines in seconds, then draws what each option would change, so you and your patient choose the plan together.</p>
+        <div class="hero-ctas">
+          <a href="https://app.riskcontinuum.health/sign-up" class="btn btn-primary">Create a free account</a>
+          <a href="#pilot" class="btn btn-ghost">Discuss a pilot</a>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">🔒</span> Chart text never leaves your device.</p>
       </div>
-      <p class="privacy-note"><span aria-hidden="true">🔒</span> Chart text never leaves your device.</p>
     </div>
 
-    <figure class="hero-curve">
-      <!-- Generated by scripts/refresh-hero.py from the Risk Continuum engine (ckd_albuminuria: bp, statin). Do not edit by hand. -->
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hc-gap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E7148" stop-opacity=".32"/><stop offset="1" stop-color="#1E7148" stop-opacity=".08"/></linearGradient></defs></svg>
-      <svg class="hc-d" viewBox="0 0 1080 450" data-g="{&quot;x0&quot;: 40, &quot;x1&quot;: 860, &quot;xm&quot;: 313.3, &quot;base&quot;: 400, &quot;top&quot;: 70, &quot;t1&quot;: 310.2, &quot;t2&quot;: 70.0, &quot;p1&quot;: 355.9, &quot;p2&quot;: 229.1}" role="img" aria-label="Example patient, age 57, with treated high blood pressure and protein in his urine: modeled chance of a heart attack or stroke by age 87 is 25% on today's path and 13% with blood pressure at goal and a statin, if treatment is kept up.">
-        <text class="hc-ax" x="40" y="34" style="font-size:14px">Chance of a heart attack or stroke</text>
-        <line class="hc-grid" x1="40" y1="70" x2="860" y2="70"/>
-        <line class="hc-axis" x1="40" y1="400" x2="860" y2="400"/>
-        <path class="hc-gap" d="M40 400 C 149.3 400, 236.8 341.6, 313.3 310.2 C 389.8 278.8, 679.6 178.1, 860 70.0 L860 229.1 C 679.6 286.2, 389.8 340.5, 313.3 355.9 C 236.8 371.3, 149.3 400, 40 400 Z"/>
-        <path class="hc-today" d="M40 400 C 149.3 400, 236.8 341.6, 313.3 310.2 C 389.8 278.8, 679.6 178.1, 860 70.0" style="stroke-width:7"/>
-        <path class="hc-plan" d="M40 400 C 149.3 400, 236.8 371.3, 313.3 355.9 C 389.8 340.5, 679.6 286.2, 860 229.1" style="stroke-width:8"/>
-        <circle cx="860" cy="70.0" r="10" fill="#861327"/>
-        <circle class="hc-pd" cx="860" cy="229.1" r="11" fill="#1E7148"/>
-        <text class="hc-val r" x="882" y="88.2" style="font-size:52px">25%</text>
-        <text class="hc-lbl r" x="882" y="111.2" style="font-size:17px">today&rsquo;s path</text>
-        <g class="hc-pl"><text class="hc-val g" x="882" y="247.3" style="font-size:52px">13%</text><text class="hc-lbl g" x="882" y="270.3" style="font-size:17px">with the plan</text></g>
-        <text class="hc-tick" x="40" y="426" style="font-size:16px">Age 57 &middot; today</text>
-        <text class="hc-tick" x="860" y="426" text-anchor="end" style="font-size:16px">Age 87</text>
-      </svg>
-      <svg class="hc-m" viewBox="0 0 360 340" data-g="{&quot;x0&quot;: 6, &quot;x1&quot;: 262, &quot;xm&quot;: 91.3, &quot;base&quot;: 300, &quot;top&quot;: 58, &quot;t1&quot;: 234.2, &quot;t2&quot;: 58.0, &quot;p1&quot;: 267.7, &quot;p2&quot;: 174.7}" role="img" aria-label="Example patient, age 57, with treated high blood pressure and protein in his urine: modeled chance of a heart attack or stroke by age 87 is 25% on today's path and 13% with blood pressure at goal and a statin, if treatment is kept up.">
-        <text class="hc-ax" x="6" y="22" style="font-size:11px">Chance of a heart attack or stroke</text>
-        <line class="hc-grid" x1="6" y1="58" x2="262" y2="58"/>
-        <line class="hc-axis" x1="6" y1="300" x2="262" y2="300"/>
-        <path class="hc-gap" d="M6 300 C 40.1 300, 67.4 257.2, 91.3 234.2 C 115.2 211.2, 205.7 137.3, 262 58.0 L262 174.7 C 205.7 216.5, 115.2 256.4, 91.3 267.7 C 67.4 279.0, 40.1 300, 6 300 Z"/>
-        <path class="hc-today" d="M6 300 C 40.1 300, 67.4 257.2, 91.3 234.2 C 115.2 211.2, 205.7 137.3, 262 58.0" style="stroke-width:5"/>
-        <path class="hc-plan" d="M6 300 C 40.1 300, 67.4 279.0, 91.3 267.7 C 115.2 256.4, 205.7 216.5, 262 174.7" style="stroke-width:6"/>
-        <circle cx="262" cy="58.0" r="7" fill="#861327"/>
-        <circle class="hc-pd" cx="262" cy="174.7" r="8" fill="#1E7148"/>
-        <text class="hc-val r" x="274" y="69.9" style="font-size:34px">25%</text>
-        <text class="hc-lbl r" x="274" y="88.9" style="font-size:13px">today&rsquo;s path</text>
-        <g class="hc-pl"><text class="hc-val g" x="274" y="186.6" style="font-size:34px">13%</text><text class="hc-lbl g" x="274" y="205.6" style="font-size:13px">with the plan</text></g>
-        <text class="hc-tick" x="6" y="323" style="font-size:13px">Age 57 &middot; today</text>
-        <text class="hc-tick" x="262" y="323" text-anchor="end" style="font-size:13px">Age 87</text>
-      </svg>
-      <figcaption class="hc-cap">A 57-year-old with treated high blood pressure and protein in his urine. Bring his blood pressure to goal and start a statin: in the model, about 12 fewer in 100 people like him have a heart attack or stroke over 30 years, if treatment is kept up.</figcaption>
-    </figure>
+    <!-- Generated data: scripts/refresh-hero.py writes the block below from the Risk Continuum engine. Do not edit by hand. -->
+    <script type="application/json" id="hero-data">{"case":"ckd_albuminuria","assessment_date":"2026-11-01","age":57,"facts":{"bp":"142/86","uacr":48,"ldl":126,"egfr":64},"options":[{"id":"bp","clinician":"Systolic BP to 120","patient":"Lower blood pressure"},{"id":"statin","clinician":"Start a statin","patient":"Start a statin"}],"states":{"none":{"r10":6.72,"r30":24.7,"cat10":"intermediate","now100":25,"plan100":25,"fewer":0,"fewer_lo":0,"fewer_hi":0},"bp":{"r10":4.35,"r30":16.6,"cat10":"borderline","now100":25,"plan100":17,"fewer":8,"fewer_lo":7,"fewer_hi":10},"statin":{"r10":5.11,"r30":19.26,"cat10":"intermediate","now100":25,"plan100":19,"fewer":6,"fewer_lo":5,"fewer_hi":6},"both":{"r10":3.3,"r30":12.79,"cat10":"borderline","now100":25,"plan100":13,"fewer":12,"fewer_lo":11,"fewer_hi":13}},"steps":[{"label":"Blood pressure","headline":"Intensify antihypertensive therapy if sustained","cite":"AHA/ACC 2025 §5.2.2 Rec 1","grade":"COR 1, LOE A"},{"label":"Lipid lowering","headline":"Moderate-intensity statin recommended","cite":"ACC/AHA 2026 §4.2.3.7 Rec 5","grade":"COR 1, LOE A"},{"label":"Kidney protection","headline":"Continue ACEi/ARB","cite":"KDIGO 2024 Rec 3.6.2","grade":"Grade 2C"},{"label":"Plaque","headline":"Consider CAC","cite":"ACC/AHA 2026 §4.2.3.6 Rec 1","grade":"COR 1, LOE B-R"}]}</script>
+    <div class="hx-stage" id="hx-stage">
+      <div class="hx-col hx-you">
+        <p class="hx-colh">What you get</p>
+        <p class="hx-colsub">His chart, read and checked against the guidelines.</p>
+        <ul class="hx-facts" id="hx-facts" aria-label="Read from his chart"></ul>
+        <ol class="hx-steps" id="hx-steps" aria-label="Guideline steps that apply"></ol>
+        <p class="hx-coln">Each step cites its recommendation. The note is ready to paste.</p>
+      </div>
+      <div class="hx-center">
+        <div class="hx-chips" id="hx-chips" role="group" aria-label="Build his plan"></div>
+        <div class="hx-plot">
+          <svg id="hx-curve" class="hx-curve" viewBox="0 0 760 450" role="img" aria-label=""></svg>
+        </div>
+        <p class="hx-win" id="hx-win" aria-live="polite"></p>
+        <p class="hx-ten" id="hx-ten"></p>
+      </div>
+      <div class="hx-col hx-them">
+        <p class="hx-colh">What he sees</p>
+        <p class="hx-colsub">100 people like him, over the next 30 years.</p>
+        <svg id="hx-people" class="hx-people" viewBox="0 0 300 330" role="img" aria-label=""></svg>
+        <p class="hx-count" id="hx-count"></p>
+        <p class="hx-coln">On his phone too, if he wants a copy.</p>
+      </div>
+    </div>
+    <div class="hx-foot">
+      <p class="hx-noscript">A 57-year-old with treated high blood pressure and protein in his urine: in the model, 25 in 100 people like him have a heart attack or stroke over 30 years on today&rsquo;s path, and 13 in 100 with blood pressure at goal and a statin, if treatment is kept up.</p>
+      <p class="hx-cap">Synthetic demo patient. Every number is Risk Continuum engine output: PREVENT 30-year estimates, modeled, if treatment is kept up. <button type="button" class="hx-replay" id="hx-replay">Replay</button></p>
+    </div>
     <p class="hero-access"><a href="#plan">Try the simulator &darr;</a> &middot; <a href="#patient-view">See the patient view &darr;</a> &middot; <a href="https://app.riskcontinuum.health/">Sign in</a></p>
-
   </div>
 </section>
 
@@ -1148,6 +1341,33 @@
       <p class="lede">Risk Continuum brings the chart and the evidence into one view, so the visit can focus on what matters to the patient and what they can do next. <a href="#walkthrough">See it run&nbsp;&darr;</a></p>
       <p class="fn-notes">1. Hyun et al., <a href="https://doi.org/10.1161/JAHA.126.053440" target="_blank" rel="noopener">JAHA, 2026</a>. 2. CDC and CMS, <a href="https://millionhearts.hhs.gov/about-million-hearts/index.html" target="_blank" rel="noopener">Million Hearts</a>. 3. Neprash et al., <a href="https://pubmed.ncbi.nlm.nih.gov/33301282/" target="_blank" rel="noopener">Medical Care, 2021</a>.</p>
     </div>
+  </div>
+</section>
+
+<!-- GUIDELINE PARITY -->
+<section data-analytics-section="guidelines" class="gp" id="guidelines" aria-labelledby="gp-h2">
+  <div class="wrap">
+    <div class="gp-head reveal">
+      <div>
+        <span class="eyebrow">Guideline parity</span>
+        <h2 class="h2" id="gp-h2">Today&rsquo;s guidelines, applied <em>the moment you paste.</em></h2>
+      </div>
+      <p class="lede">Risk Continuum applies the current guidelines to this patient&rsquo;s own numbers and puts the result on screen: which steps apply, why, and what each option would change. You and your patient decide with the guideline already in front of you.</p>
+    </div>
+    <ul class="gp-grid" id="gp-grid" aria-label="Guidelines Risk Continuum applies">
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2026 ACC/AHA multisociety dyslipidemia guideline</b><span>Statin decisions on 10- and 30-year PREVENT, LDL-C and ApoB goals, Lp(a), CAC.</span></li>
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2026 AHA/ACC/ADA/ASN CKM guideline</b><span>CKM stage 0 to 4, with the kidney, heart and metabolic findings behind it.</span></li>
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2025 AHA/ACC high blood pressure guideline</b><span>Blood pressure goals and treatment, and when to screen for primary aldosteronism.</span></li>
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>KDIGO 2024 CKD guideline</b><span>G and A staging, kidney protection, potassium safety, KFRE and referral.</span></li>
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>ADA Standards of Care</b><span>Diabetes and prediabetes from A1c or fasting glucose, and the therapies that follow.</span></li>
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2023 AF and chronic coronary disease guidelines</b><span>CHA&#8322;DS&#8322;-VASc anticoagulation, and antiplatelet therapy after an event.</span></li>
+    </ul>
+    <ul class="gp-proof reveal" aria-label="How guideline parity is checked">
+      <li><b>Every step cites its source</b> on screen, down to the section and recommendation number.</li>
+      <li><b>Audited recommendation by recommendation</b> against the 2026 lipid guideline with synthetic patients, most recently December 8, 2026. None contradicted.</li>
+      <li><b>PREVENT matches the AHA&rsquo;s own code</b> exactly, on every change.</li>
+    </ul>
+    <p class="gp-more">Risk Continuum&rsquo;s own Levels and signal score are labeled apart from guideline recommendations. <a href="methods.html">Read the methods <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -1227,29 +1447,30 @@ Component	Value	Date
   <div><small>PREVENT ASCVD</small><b>10y 14.5% (High)</b><b>30y 37.1% (High)</b><span>Total CVD: 10y 22.9%, 30y 53.7%</span></div>
   <div><small>Staging</small><b>CKM 3 (total CVD ≥20%)</b><span>KDIGO G3aA2</span><span>CAC Not Measured</span></div>
 </div>
-<div class="wt-drivers"><small>Risk drivers</small><ul><li>ApoB 116 mg/dL</li><li>T2DM with CKD G3aA2</li><li>Lp(a) 168 nmol/L</li></ul></div></div><div class="wt-panel" id="wt-panel-3" data-i="3" role="tabpanel" aria-label="Review" hidden><div class="wt-pearl"><div><b>Clinical Pearl</b><span class="wt-ai">AI &middot; optional</span></div><span class="wt-btn ghost">Ask the AI: sends a de-identified summary</span><p>Persistent A2 albuminuria (UACR 126 mg/g) with eGFR 56 (G3a) plus diabetes shifts this patient from routine diabetes prevention to a cardiorenal phenotype: the kidney findings together with diabetes drive the high-intensity statin, SGLT2 inhibitor and GLP-1 recommendations, and UACR is already counted in the PREVENT full-model estimate.</p><small class="wt-pearl-foot">Clinical Pearl &middot; Not a substitute for clinical judgment &middot; Example output, lightly edited</small></div><div class="wt-note-head"><span>Clinical report &middot; EMR plain text</span><button type="button" class="wt-copy" data-copy="Risk Continuum
-Level 3C | Compounding drivers | CKM 3 (total CVD ≥20%) | G3aA2 | CAC Not Measured
-PREVENT ASCVD: 10y 14.5% (High), 30y 37.1% (High) | Total CVD: 10y 22.9%, 30y 53.7%
+<div class="wt-drivers"><small>Risk drivers</small><ul><li>ApoB 116 mg/dL</li><li>T2DM with CKD G3aA2</li><li>Lp(a) 168 nmol/L</li></ul></div></div><div class="wt-panel" id="wt-panel-3" data-i="3" role="tabpanel" aria-label="Review" hidden><div class="wt-pearl"><div><b>Clinical Pearl</b><span class="wt-ai">AI &middot; optional</span></div><span class="wt-btn ghost">Ask the AI: sends a de-identified summary</span><p>Persistent A2 albuminuria (UACR 126 mg/g) with eGFR 56 (G3a) plus diabetes shifts this patient from routine diabetes prevention to a cardiorenal phenotype: the kidney findings together with diabetes drive the high-intensity statin, SGLT2 inhibitor and GLP-1 recommendations, and UACR is already counted in the PREVENT full-model estimate.</p><small class="wt-pearl-foot">Clinical Pearl &middot; Not a substitute for clinical judgment &middot; Example output, lightly edited</small></div><div class="wt-note-head"><span>Clinical report &middot; EMR plain text</span><button type="button" class="wt-copy" data-copy="Risk Continuum™
+PREVENT ASCVD: 10y 14.5% (High), 30y 37.1% (Elevated) | Total CVD: 10y 22.9%, 30y 53.7% | Model: full (UACR + HbA1c)
+CKM 3 (total CVD ≥20%) | G3aA2 | CAC Not Measured
+Risk Continuum summary: Level 3C | Compounding drivers
 
 Assessment (ICD-10):
 - T2DM with CKD G3aA2 (E11.22, N18.31)
-- Primary hypertension (I10)
+- Hypertension with CKD (I12.9)
 - Elevated lipoprotein(a) (E78.41)
-- Hypertriglyceridemia (E78.1)
 - Obesity, BMI 35.6 (E66.9, Z68.35)
 - Metabolic dysfunction-associated steatotic liver disease (K76.0)
 - Obstructive sleep apnea (G47.33)
+- Elevated triglycerides (no ICD-10 code)
 
 Risk Drivers:
-ApoB 116 mg/dL | T2DM with CKD G3aA2 | Lp(a) 168 nmol/L
+ApoB 116 mg/dL | T2DM with CKD G3aA2 | Lp(a) 168 nmol/L | Father MI age 49 | UACR 52 → 126 (since 10/2025) | A1c 6.8 → 7.5% (since 10/2025)
 
 Management Considerations:
 - Lipids: Currently receiving atorvastatin 20 mg. Intensify to high-intensity or maximally tolerated statin therapy based on the independent risk indication. LDL-C 126; target &lt;70. If still above goal on maximally tolerated statin, consider add-on nonstatin therapy.
 - Plaque: Consider CAC.
-- Kidney: Optimize kidney protection. SGLT2i recommended unless contraindicated (T2D with CKD; eGFR 56; UACR 126). ACEi/ARB active. G3a/A2 kidney-risk pattern.
-- BP: Confirm BP; optimize RAAS if persistent. Current BP 138/84 mmHg.
-- Metabolic: Diabetes control worsening. A1c 7.5%, worsened from 6.4%; above goal; on current therapy; review regimen; Recommend GLP-1/GLP-1-GIP for glycemic, cardiovascular, cardiorenal, and weight benefits.
-- Aspirin: Not indicated.">Copy</button></div><pre class="wt-note"><span class="ln" style="--i:0">Risk Continuum</span><span class="ln" style="--i:1">Level 3C | Compounding drivers | CKM 3 (total CVD ≥20%) | G3aA2 | CAC Not Measured</span><span class="ln" style="--i:2">PREVENT ASCVD: 10y 14.5% (High), 30y 37.1% (High) | Total CVD: 10y 22.9%, 30y 53.7%</span><span class="ln" style="--i:3">&nbsp;</span><span class="ln" style="--i:4">Assessment (ICD-10):</span><span class="ln" style="--i:5">- T2DM with CKD G3aA2 (E11.22, N18.31)</span><span class="ln" style="--i:6">- Primary hypertension (I10)</span><span class="ln" style="--i:7">- Elevated lipoprotein(a) (E78.41)</span><span class="ln" style="--i:8">- Hypertriglyceridemia (E78.1)</span><span class="ln" style="--i:9">- Obesity, BMI 35.6 (E66.9, Z68.35)</span><span class="ln" style="--i:10">- Metabolic dysfunction-associated steatotic liver disease (K76.0)</span><span class="ln" style="--i:11">- Obstructive sleep apnea (G47.33)</span><span class="ln" style="--i:12">&nbsp;</span><span class="ln" style="--i:13">Risk Drivers:</span><span class="ln" style="--i:14">ApoB 116 mg/dL | T2DM with CKD G3aA2 | Lp(a) 168 nmol/L</span><span class="ln" style="--i:15">&nbsp;</span><span class="ln" style="--i:16">Management Considerations:</span><span class="ln" style="--i:17">- Lipids: Currently receiving atorvastatin 20 mg. Intensify to high-intensity or maximally tolerated statin therapy based on the independent risk indication. LDL-C 126; target &lt;70. If still above goal on maximally tolerated statin, consider add-on nonstatin therapy.</span><span class="ln" style="--i:18">- Plaque: Consider CAC.</span><span class="ln" style="--i:19">- Kidney: Optimize kidney protection. SGLT2i recommended unless contraindicated (T2D with CKD; eGFR 56; UACR 126). ACEi/ARB active. G3a/A2 kidney-risk pattern.</span><span class="ln" style="--i:20">- BP: Confirm BP; optimize RAAS if persistent. Current BP 138/84 mmHg.</span><span class="ln" style="--i:21">- Metabolic: Diabetes control worsening. A1c 7.5%, worsened from 6.4%; above goal; on current therapy; review regimen; Recommend GLP-1/GLP-1-GIP for glycemic, cardiovascular, cardiorenal, and weight benefits.</span><span class="ln" style="--i:22">- Aspirin: Not indicated.</span></pre></div><div class="wt-panel" id="wt-panel-4" data-i="4" role="tabpanel" aria-label="Try a plan" hidden>
+- Kidney: Optimize kidney protection. SGLT2i recommended unless contraindicated (T2D with CKD; eGFR 56; UACR 126). ACEi/ARB active. Finerenone recommended (eGFR 56; K 4.6); K/eGFR at baseline and 4 weeks. G3a/A2 kidney-risk pattern.
+- BP: Confirm BP; optimize RAAS if persistent. Current BP 138/84 mmHg. Screen for primary aldosteronism (indication: obstructive sleep apnea).
+- Metabolic: Diabetes control worsening. A1c 7.5%, worsened from 6.4%; above goal; on current therapy; review regimen; Recommend GLP-1/GLP-1-GIP for glycemic, cardiovascular, cardiorenal, and weight benefits; continue metformin; annual eGFR, periodic B12.
+- Aspirin: Not indicated.">Copy</button></div><pre class="wt-note"><span class="ln" style="--i:0">Risk Continuum™</span><span class="ln" style="--i:1">PREVENT ASCVD: 10y 14.5% (High), 30y 37.1% (Elevated) | Total CVD: 10y 22.9%, 30y 53.7% | Model: full (UACR + HbA1c)</span><span class="ln" style="--i:2">CKM 3 (total CVD ≥20%) | G3aA2 | CAC Not Measured</span><span class="ln" style="--i:3">Risk Continuum summary: Level 3C | Compounding drivers</span><span class="ln" style="--i:4">&nbsp;</span><span class="ln" style="--i:5">Assessment (ICD-10):</span><span class="ln" style="--i:6">- T2DM with CKD G3aA2 (E11.22, N18.31)</span><span class="ln" style="--i:7">- Hypertension with CKD (I12.9)</span><span class="ln" style="--i:8">- Elevated lipoprotein(a) (E78.41)</span><span class="ln" style="--i:9">- Obesity, BMI 35.6 (E66.9, Z68.35)</span><span class="ln" style="--i:10">- Metabolic dysfunction-associated steatotic liver disease (K76.0)</span><span class="ln" style="--i:11">- Obstructive sleep apnea (G47.33)</span><span class="ln" style="--i:12">- Elevated triglycerides (no ICD-10 code)</span><span class="ln" style="--i:13">&nbsp;</span><span class="ln" style="--i:14">Risk Drivers:</span><span class="ln" style="--i:15">ApoB 116 mg/dL | T2DM with CKD G3aA2 | Lp(a) 168 nmol/L | Father MI age 49 | UACR 52 → 126 (since 10/2025) | A1c 6.8 → 7.5% (since 10/2025)</span><span class="ln" style="--i:16">&nbsp;</span><span class="ln" style="--i:17">Management Considerations:</span><span class="ln" style="--i:18">- Lipids: Currently receiving atorvastatin 20 mg. Intensify to high-intensity or maximally tolerated statin therapy based on the independent risk indication. LDL-C 126; target &lt;70. If still above goal on maximally tolerated statin, consider add-on nonstatin therapy.</span><span class="ln" style="--i:19">- Plaque: Consider CAC.</span><span class="ln" style="--i:20">- Kidney: Optimize kidney protection. SGLT2i recommended unless contraindicated (T2D with CKD; eGFR 56; UACR 126). ACEi/ARB active. Finerenone recommended (eGFR 56; K 4.6); K/eGFR at baseline and 4 weeks. G3a/A2 kidney-risk pattern.</span><span class="ln" style="--i:21">- BP: Confirm BP; optimize RAAS if persistent. Current BP 138/84 mmHg. Screen for primary aldosteronism (indication: obstructive sleep apnea).</span><span class="ln" style="--i:22">- Metabolic: Diabetes control worsening. A1c 7.5%, worsened from 6.4%; above goal; on current therapy; review regimen; Recommend GLP-1/GLP-1-GIP for glycemic, cardiovascular, cardiorenal, and weight benefits; continue metformin; annual eGFR, periodic B12.</span><span class="ln" style="--i:23">- Aspirin: Not indicated.</span></pre></div><div class="wt-panel" id="wt-panel-4" data-i="4" role="tabpanel" aria-label="Try a plan" hidden>
 <div class="wt-sim-head">Levers ranked by how much they lower 30-yr ASCVD <span class="wt-hint">Tap to combine</span></div>
 <div class="wt-levers"><button type="button" class="wt-lever pick" style="--i:0" data-id="bp" aria-pressed="true"><span class="wt-box" aria-hidden="true"></span><span class="wt-lt"><b>Systolic BP to 120<sup>&dagger;</sup></b><span>&minus;10.4 pts &rarr; 26.6% &middot; 30-yr ASCVD</span></span></button><button type="button" class="wt-lever pick" style="--i:1" data-id="intensify" aria-pressed="true"><span class="wt-box" aria-hidden="true"></span><span class="wt-lt"><b>High-intensity statin<sup>&dagger;</sup></b><span>&minus;5.2 pts &rarr; 31.9% &middot; 30-yr ASCVD</span></span></button><button type="button" class="wt-lever" style="--i:2" data-id="uacr" aria-pressed="false"><span class="wt-box" aria-hidden="true"></span><span class="wt-lt"><b>UACR 126 → 20 mg/g<sup>*</sup></b><span>&minus;2.4 pts &rarr; 34.7% &middot; 30-yr ASCVD</span></span></button><button type="button" class="wt-lever" style="--i:3" data-id="a1c" aria-pressed="false"><span class="wt-box" aria-hidden="true"></span><span class="wt-lt"><b>A1c 7.5% → 7.0%<sup>*</sup></b><span>&minus;0.8 pts &rarr; 36.2% &middot; 30-yr ASCVD</span></span></button></div>
 <p class="wt-key">&dagger; Trial-derived treatment effect &nbsp; * Recalculated risk factor, not a treatment effect</p>
@@ -1261,7 +1482,7 @@ Management Considerations:
 <script type="application/json" id="wt-combos">{"order": ["bp", "intensify", "uacr", "a1c"], "combos": {"bp": {"t10": "9.9%", "t30": "26.6%", "note": "Systolic BP 120 mmHg: modeled PREVENT ASCVD 10y 14.5% → 9.9%, 30y 37.1% → 26.6% (trial-based estimate; not a treatment order)."}, "intensify": {"t10": "12.2%", "t30": "31.9%", "note": "High-intensity statin: modeled PREVENT ASCVD 10y 14.5% → 12.2%, 30y 37.1% → 31.9% (trial-based estimate; not a treatment order)."}, "uacr": {"t10": "11.6%", "t30": "34.7%", "note": "UACR 20 mg/g: modeled PREVENT ASCVD 10y 14.5% → 11.6%, 30y 37.1% → 34.7% (model-based estimate; not a treatment order)."}, "a1c": {"t10": "13.8%", "t30": "36.2%", "note": "A1c 7.0%: modeled PREVENT ASCVD 10y 14.5% → 13.8%, 30y 37.1% → 36.2% (model-based estimate; not a treatment order)."}, "bp,intensify": {"t10": "8.3%", "t30": "22.7%", "note": "High-intensity statin and systolic BP 120 mmHg: modeled PREVENT ASCVD 10y 14.5% → 8.3%, 30y 37.1% → 22.7% (trial-based estimate; not a treatment order)."}, "bp,uacr": {"t10": "7.9%", "t30": "24.8%", "note": "Systolic BP 120 mmHg and UACR 20 mg/g: modeled PREVENT ASCVD 10y 14.5% → 7.9%, 30y 37.1% → 24.8% (trial- and model-based estimate; not a treatment order)."}, "bp,a1c": {"t10": "9.5%", "t30": "26.0%", "note": "Systolic BP 120 mmHg and A1c 7.0%: modeled PREVENT ASCVD 10y 14.5% → 9.5%, 30y 37.1% → 26.0% (trial- and model-based estimate; not a treatment order)."}, "intensify,uacr": {"t10": "9.7%", "t30": "29.8%", "note": "High-intensity statin and UACR 20 mg/g: modeled PREVENT ASCVD 10y 14.5% → 9.7%, 30y 37.1% → 29.8% (trial- and model-based estimate; not a treatment order)."}, "intensify,a1c": {"t10": "11.6%", "t30": "31.2%", "note": "High-intensity statin and A1c 7.0%: modeled PREVENT ASCVD 10y 14.5% → 11.6%, 30y 37.1% → 31.2% (trial- and model-based estimate; not a treatment order)."}, "uacr,a1c": {"t10": "11.1%", "t30": "33.9%", "note": "A1c 7.0% and UACR 20 mg/g: modeled PREVENT ASCVD 10y 14.5% → 11.1%, 30y 37.1% → 33.9% (model-based estimate; not a treatment order)."}, "bp,intensify,uacr": {"t10": "6.6%", "t30": "21.1%", "note": "High-intensity statin, systolic BP 120 mmHg and UACR 20 mg/g: modeled PREVENT ASCVD 10y 14.5% → 6.6%, 30y 37.1% → 21.1% (trial- and model-based estimate; not a treatment order)."}, "bp,intensify,a1c": {"t10": "7.9%", "t30": "22.1%", "note": "High-intensity statin, systolic BP 120 mmHg and A1c 7.0%: modeled PREVENT ASCVD 10y 14.5% → 7.9%, 30y 37.1% → 22.1% (trial- and model-based estimate; not a treatment order)."}, "bp,uacr,a1c": {"t10": "7.5%", "t30": "24.2%", "note": "Systolic BP 120 mmHg, A1c 7.0% and UACR 20 mg/g: modeled PREVENT ASCVD 10y 14.5% → 7.5%, 30y 37.1% → 24.2% (trial- and model-based estimate; not a treatment order)."}, "intensify,uacr,a1c": {"t10": "9.3%", "t30": "29.1%", "note": "High-intensity statin, A1c 7.0% and UACR 20 mg/g: modeled PREVENT ASCVD 10y 14.5% → 9.3%, 30y 37.1% → 29.1% (trial- and model-based estimate; not a treatment order)."}, "bp,intensify,uacr,a1c": {"t10": "6.3%", "t30": "20.5%", "note": "High-intensity statin, systolic BP 120 mmHg, A1c 7.0% and UACR 20 mg/g: modeled PREVENT ASCVD 10y 14.5% → 6.3%, 30y 37.1% → 20.5% (trial- and model-based estimate; not a treatment order)."}}}</script></div></div>
       </div>
     </div>
-    <p class="wt-src">Demo patient, 58M, Level 3C (Compounding drivers). The simulator further down uses a different patient, 52F, Level 3B (Actionable drivers). Each sample keeps its own engine-assigned Level. Modeled plan estimates are for clinician review, not treatment orders.</p>
+    <p class="wt-src">Demo patient, 58M, Level 3C (Compounding drivers). The simulator further down uses a different patient, 57M, Level 3C (Compounding drivers), the same man as the curve at the top of the page. Each sample keeps its own engine-assigned Level. Modeled plan estimates are for clinician review, not treatment orders.</p>
   </div>
 </section>
 
@@ -1277,7 +1498,7 @@ Management Considerations:
     </div>
     <div class="pv-body">
       <div>
-        <ol class="pv-rail" aria-label="What the patient view shows"><li><button type="button" class="pv-step on" aria-current="step"><span class="pv-n">01</span><b data-short="Number">Their number</b><span class="pv-d">One number out of 100 people with similar health information, and the path they&rsquo;re on today.</span><span class="pv-bar"><i></i></span></button></li><li><button type="button" class="pv-step" aria-current="false"><span class="pv-n">02</span><b data-short="Bend">Bend the curve</b><span class="pv-d">Tap an option and the curve bends. A stronger statin takes 14% to 11%; add Mediterranean eating and it&rsquo;s 8%.</span><span class="pv-bar"><i></i></span></button></li><li><button type="button" class="pv-step" aria-current="false"><span class="pv-n">03</span><b data-short="Ranked">Ranked, with reasons</b><span class="pv-d">Ranked by what each does on its own, with its trial range and why it applies to them. Heart failure gets its own number.</span><span class="pv-bar"><i></i></span></button></li><li><button type="button" class="pv-step" aria-current="false"><span class="pv-n">04</span><b data-short="30 yrs">10 or 30 years</b><span class="pv-d">A 30-year projection shows what years of treatment could mean: 37% becomes 22%.</span><span class="pv-bar"><i></i></span></button></li><li><button type="button" class="pv-step" aria-current="false"><span class="pv-n">05</span><b data-short="Copy">A copy, if they want one</b><span class="pv-d">If the patient wants one, a QR code opens the plan on their phone. Nothing is stored on a server.</span><span class="pv-bar"><i></i></span></button></li></ol>
+        <ol class="pv-rail" aria-label="What the patient view shows"><li><button type="button" class="pv-step on" aria-current="step"><span class="pv-n">01</span><b data-short="Number">Their number</b><span class="pv-d">One number out of 100 people with similar health information, and the path they&rsquo;re on today.</span><span class="pv-bar"><i></i></span></button></li><li><button type="button" class="pv-step" aria-current="false"><span class="pv-n">02</span><b data-short="Bend">Bend the curve</b><span class="pv-d">Tap an option and the curve bends. A stronger statin takes 14% to 11%; add Mediterranean eating and it&rsquo;s 8%.</span><span class="pv-bar"><i></i></span></button></li><li><button type="button" class="pv-step" aria-current="false"><span class="pv-n">03</span><b data-short="Ranked">Ranked, with reasons</b><span class="pv-d">Ranked by what each does on its own, with its trial range and why it applies to them. Heart failure gets its own number.</span><span class="pv-bar"><i></i></span></button></li><li><button type="button" class="pv-step" aria-current="false"><span class="pv-n">04</span><b data-short="30 yrs">10 or 30 years</b><span class="pv-d">A 30-year projection shows what years of treatment could mean: 37% becomes 22%.</span><span class="pv-bar"><i></i></span></button></li><li><button type="button" class="pv-step" aria-current="false"><span class="pv-n">05</span><b data-short="Copy">A copy, if they want one</b><span class="pv-d">If the patient wants one, a QR code puts the plan and their next steps on their phone, most important first. The plan travels inside the code; nothing is saved on a server.</span><span class="pv-bar"><i></i></span></button></li></ol>
         <p class="pv-status" role="status">Playing a demo. Tap any option to take over.</p>
       </div>
       <div class="pv-stage">
@@ -1321,8 +1542,8 @@ Management Considerations:
       </div>
     </div>
     <p class="pv-fine">Demo patient: the same 58-year-old man with type 2 diabetes, kidney disease (G3a/A2) and high blood pressure as <a href="#walkthrough">See it run</a>. Every number and phrase on this screen is Risk Continuum engine output, worded the way the app words it. Option figures are rough estimates for discussion, not treatment orders; each range covers trial uncertainty only. <a href="methods.html#option-estimates">How each option is estimated</a>.</p>
-    <script type="application/json" id="pv-data">{"today":{"ascvd_10y":14.46,"ascvd_30y":37.08,"hf_10y":16.63,"category":"high"},"horizon":10,"options":[{"id":"diet","name":"Mediterranean eating","lane":"ascvd","evidence":"single_trial","counted":false,"lever_id":null,"fewer_per_100":4.1,"fewer_per_100_best":6.23,"fewer_per_100_worst":1.48,"relative_reduction":30,"risk_after":10.36,"harm_per_100":null,"why":[{"fact":"diabetes","value":7.5}],"line":"Vegetables, beans, fish, olive oil and nuts, one change at a time.","long_term":null,"crosses_no_effect":false},{"id":"intensify","name":"Stronger statin","lane":"ascvd","evidence":"proven","counted":true,"lever_id":"intensify","fewer_per_100":3.08,"fewer_per_100_best":3.37,"fewer_per_100_worst":2.8,"relative_reduction":20,"risk_after":11.38,"harm_per_100":null,"why":[{"fact":"lipid","value":174,"measure":"non-HDL-C","expected":134,"on_statin":true}],"line":"Lowers LDL cholesterol further. Your clinician chooses the medicine and dose.","long_term":{"horizon_years":30,"risk":37.08,"risk_after":30.11,"fewer_per_100":6.97,"fewer_per_100_low":6.3,"fewer_per_100_high":15.61,"high_basis":"lifelong_lowering","relative_reduction":20,"assumes":"trial effect sustained for 30 years","method":"Pencina et al, Circulation 2020","lifelong_source":"Ference et al, Eur Heart J 2017"},"crosses_no_effect":false},{"id":"bp_hf","name":"Lower blood pressure","lane":"hf","evidence":"proven","counted":false,"lever_id":"bp","fewer_per_100":7.75,"fewer_per_100_best":10.38,"fewer_per_100_worst":3.56,"relative_reduction":45,"risk_after":8.88,"harm_per_100":null,"why":[{"fact":"sbp","value":138,"target":120}],"line":"Comes with the blood pressure option above.","long_term":null,"crosses_no_effect":false},{"id":"sglt2","name":"SGLT2 medicine","lane":"hf","evidence":"proven","counted":false,"lever_id":null,"fewer_per_100":4.84,"fewer_per_100_best":6.13,"fewer_per_100_worst":3.25,"relative_reduction":30,"risk_after":11.79,"harm_per_100":null,"why":[{"fact":"diabetes","value":7.5},{"fact":"egfr_low","value":56},{"fact":"uacr_high","value":126}],"line":"A daily pill that also protects the kidneys.","long_term":null,"crosses_no_effect":false}],"plans":{"|diet":{"a10":10.36,"a30":27.7,"cat":"high","rrr10":30,"rrr30":25,"possible":null},"intensify|":{"a10":11.37,"a30":30.1,"cat":"high","rrr10":20,"rrr30":20,"possible":null},"intensify|diet":{"a10":8.1,"a30":22.17,"cat":"intermediate","rrr10":45,"rrr30":40,"possible":null}},"thirty_note":"30-year figures assume each trial effect is sustained beyond its trial (statin and BP trials about 5 years; FOURIER 2.2, CLEAR Outcomes 3.4, IMPROVE-IT about 7).","goals":["Urine protein: confirm it and protect your kidneys","Blood sugar (A1c) toward your goal","Start a GLP-1 medicine"]}</script>
-    <script type="application/json" id="pv-words">{"options":[{"id":"diet","lane":"ascvd","counted":false,"lever":null,"name":"Mediterranean eating","line":"Vegetables, beans, fish, olive oil and nuts, one change at a time.","evidence":"single_trial","evidenceLabel":"Shown in a large trial","why":"Diabetes (A1c 7.5).","ten":{"unclear":false,"fewer":4,"rel":30,"range":"Likely 1 to 6 fewer","pt":4.1,"lo":1.48,"hi":6.23},"longLine":"","thirty":null,"noThirtyLine":"Over 10 years: about 4 fewer of 100"},{"id":"intensify","lane":"ascvd","counted":true,"lever":"intensify","name":"Stronger statin","line":"Lowers LDL cholesterol further. Your clinician chooses the medicine and dose.","evidence":"proven","evidenceLabel":"Proven in large trials","why":"Non-HDL cholesterol 174 on a statin; expected about 134.","ten":{"unclear":false,"fewer":3,"rel":20,"range":"Likely 3 to 3 fewer","pt":3.08,"lo":2.8,"hi":3.37},"longLine":"Over 30 years: about 6 to 16 fewer","thirty":{"fewer":7,"rel":20,"range":"Likely 6 to 16 fewer","pt":6.97,"lo":6.3,"hi":15.61,"tenLine":"Over 10 years: about 3 fewer of 100"},"noThirtyLine":null},{"id":"bp_hf","lane":"hf","counted":false,"lever":"bp","name":"Lower blood pressure","line":"Comes with the blood pressure option above.","evidence":"proven","evidenceLabel":"Proven in large trials","why":"Blood pressure 138; goal about 120.","ten":{"unclear":false,"fewer":8,"rel":45,"range":"Likely 4 to 10 fewer","pt":7.75,"lo":3.56,"hi":10.38},"longLine":"","thirty":null,"noThirtyLine":"Over 10 years: about 8 fewer of 100"},{"id":"sglt2","lane":"hf","counted":false,"lever":null,"name":"SGLT2 medicine","line":"A daily pill that also protects the kidneys.","evidence":"proven","evidenceLabel":"Proven in large trials","why":"Diabetes (A1c 7.5), reduced kidney function (eGFR 56) and protein in the urine (UACR 126).","ten":{"unclear":false,"fewer":5,"rel":30,"range":"Likely 3 to 6 fewer","pt":4.84,"lo":3.25,"hi":6.13},"longLine":"","thirty":null,"noThirtyLine":"Over 10 years: about 5 fewer of 100"}],"order30":["intensify","diet","bp_hf","sglt2"]}</script>
+    <script type="application/json" id="pv-data">{"today":{"ascvd_10y":14.46,"ascvd_30y":37.08,"hf_10y":16.63,"category":"high"},"horizon":10,"options":[{"id":"diet","name":"Mediterranean eating","lane":"ascvd","evidence":"single_trial","counted":false,"lever_id":null,"fewer_per_100":4.1,"fewer_per_100_best":6.23,"fewer_per_100_worst":1.48,"relative_reduction":30,"risk_after":10.36,"harm_per_100":null,"why":[{"fact":"diabetes","value":7.5}],"line":"Vegetables, beans, fish, olive oil and nuts, one change at a time.","long_term":null,"crosses_no_effect":false},{"id":"intensify","name":"Stronger statin","lane":"ascvd","evidence":"proven","counted":true,"lever_id":"intensify","fewer_per_100":3.08,"fewer_per_100_best":3.37,"fewer_per_100_worst":2.8,"relative_reduction":20,"risk_after":11.38,"harm_per_100":null,"why":[{"fact":"lipid","value":174,"measure":"non-HDL-C","expected":134,"on_statin":true}],"line":"Lowers LDL cholesterol further. Your clinician chooses the medicine and dose.","long_term":{"horizon_years":30,"risk":37.08,"risk_after":30.11,"fewer_per_100":6.97,"fewer_per_100_low":6.3,"fewer_per_100_high":15.61,"high_basis":"lifelong_lowering","relative_reduction":20,"assumes":"trial effect sustained for 30 years","method":"Pencina et al, Circulation 2020","lifelong_source":"Ference et al, Eur Heart J 2017"},"crosses_no_effect":false},{"id":"bp_hf","name":"Lower blood pressure","lane":"hf","evidence":"proven","counted":false,"lever_id":"bp","fewer_per_100":7.75,"fewer_per_100_best":10.38,"fewer_per_100_worst":3.56,"relative_reduction":45,"risk_after":8.88,"harm_per_100":null,"why":[{"fact":"sbp","value":138,"target":120}],"line":"Lowers the strain that wears the heart down.","long_term":null,"crosses_no_effect":false},{"id":"sglt2","name":"SGLT2 medicine","lane":"hf","evidence":"proven","counted":false,"lever_id":null,"fewer_per_100":4.84,"fewer_per_100_best":6.13,"fewer_per_100_worst":3.25,"relative_reduction":30,"risk_after":11.79,"harm_per_100":null,"why":[{"fact":"diabetes","value":7.5},{"fact":"egfr_low","value":56},{"fact":"uacr_high","value":126}],"line":"A daily pill that also protects the kidneys.","long_term":null,"crosses_no_effect":false}],"plans":{"|diet":{"a10":10.36,"a30":27.7,"cat":"high","rrr10":30,"rrr30":25,"possible":null},"intensify|":{"a10":11.37,"a30":30.1,"cat":"high","rrr10":20,"rrr30":20,"possible":null},"intensify|diet":{"a10":8.1,"a30":22.17,"cat":"intermediate","rrr10":45,"rrr30":40,"possible":null}},"thirty_note":"30-year figures assume each trial effect is sustained beyond its trial (statin and BP trials about 5 years; FOURIER 2.2, CLEAR Outcomes 3.4, IMPROVE-IT about 7).","goals":["Urine protein: confirm it and protect your kidneys","Blood sugar (A1c) toward your goal","Start a GLP-1 medicine"]}</script>
+    <script type="application/json" id="pv-words">{"options":[{"id":"diet","lane":"ascvd","counted":false,"lever":null,"name":"Mediterranean eating","line":"Vegetables, beans, fish, olive oil and nuts, one change at a time.","evidence":"single_trial","evidenceLabel":"Shown in a large trial","why":"Diabetes (A1c 7.5).","ten":{"unclear":false,"fewer":4,"rel":30,"range":"Likely 1 to 6 fewer","pt":4.1,"lo":1.48,"hi":6.23},"longLine":"","thirty":null,"noThirtyLine":"Over 10 years: about 4 fewer of 100"},{"id":"intensify","lane":"ascvd","counted":true,"lever":"intensify","name":"Stronger statin","line":"Lowers LDL cholesterol further. Your clinician chooses the medicine and dose.","evidence":"proven","evidenceLabel":"Proven in large trials","why":"Non-HDL cholesterol 174 on a statin; expected about 134.","ten":{"unclear":false,"fewer":3,"rel":20,"range":"Likely 3 to 3 fewer","pt":3.08,"lo":2.8,"hi":3.37},"longLine":"Over 30 years: about 6 to 16 fewer","thirty":{"fewer":7,"rel":20,"range":"Likely 6 to 16 fewer","pt":6.97,"lo":6.3,"hi":15.61,"tenLine":"Over 10 years: about 3 fewer of 100"},"noThirtyLine":null},{"id":"bp_hf","lane":"hf","counted":false,"lever":"bp","name":"Lower blood pressure","line":"Lowers the strain that wears the heart down.","evidence":"proven","evidenceLabel":"Proven in large trials","why":"Blood pressure 138; goal about 120.","ten":{"unclear":false,"fewer":8,"rel":45,"range":"Likely 4 to 10 fewer","pt":7.75,"lo":3.56,"hi":10.38},"longLine":"","thirty":null,"noThirtyLine":"Over 10 years: about 8 fewer of 100"},{"id":"sglt2","lane":"hf","counted":false,"lever":null,"name":"SGLT2 medicine","line":"A daily pill that also protects the kidneys.","evidence":"proven","evidenceLabel":"Proven in large trials","why":"Diabetes (A1c 7.5), reduced kidney function (eGFR 56) and protein in the urine (UACR 126).","ten":{"unclear":false,"fewer":5,"rel":30,"range":"Likely 3 to 6 fewer","pt":4.84,"lo":3.25,"hi":6.13},"longLine":"","thirty":null,"noThirtyLine":"Over 10 years: about 5 fewer of 100"}],"order30":["intensify","diet","bp_hf","sglt2"]}</script>
   </div>
 </section>
 
@@ -1400,7 +1621,7 @@ Management Considerations:
     <div class="plan-head center reveal">
       <span class="eyebrow">Try a plan</span>
       <h2 class="h2 plan-big" id="plan-h2">What happens if&hellip;</h2>
-      <p class="lede">Start a statin? Bring her blood pressure down? Answer it in the room. Every option, ranked by how many people in 100 it spares, and the curve bends as you tap.</p>
+      <p class="lede">Bring his blood pressure down? Start a statin? Answer it in the room. Every option, ranked by how many people in 100 it spares, and the curve bends as you tap.</p>
     </div>
 
     <div class="card rp" id="rp">
@@ -1410,17 +1631,27 @@ Management Considerations:
       </div>
       <div class="rk-head" aria-live="polite">
         <span class="rk-what">Heart attack or stroke, next 30 years</span>
-        <span class="rk-nums" id="rk-nums"><b>12.2%</b></span>
+        <span class="rk-nums" id="rk-nums"><b>24.7%</b></span>
         <span class="rk-line" id="rk-line">Today. Tap a treatment to build the plan.</span>
+      </div>
+      <div class="rw" id="rw" role="img" aria-label="10-year ASCVD risk today 6.72%, Intermediate">
+        <div class="rw-head"><span class="rw-title">10-year ASCVD<span>guideline categories</span></span><span class="rw-chip" id="rw-chip"><i></i><b>Intermediate</b><small>5&ndash;&lt;10%</small></span></div>
+        <div class="rw-stage" id="rw-stage">
+          <span class="rw-pill ghost" id="rw-pill-now" hidden>Today <b>6.72%</b></span>
+          <span class="rw-pill" id="rw-pill">Today <b>6.72%</b></span>
+          <span class="rw-walker ghost" id="rw-ghost" hidden><svg width="22" height="31" viewBox="0 0 24 34" aria-hidden="true"><circle cx="12" cy="5" r="4.2" fill="var(--muted)"/><path d="M7 11h10a3 3 0 0 1 3 3v8h-3v12h-4v-9h-2v9H7V22H4v-8a3 3 0 0 1 3-3z" fill="var(--muted)"/></svg></span>
+          <span class="rw-walker" id="rw-walker"><span class="rw-body" id="rw-body"></span></span>
+        </div>
+        <div class="rw-track" id="rw-track"><span class="rw-span" id="rw-span" style="opacity:0"></span><i class="rw-needle ghost" id="rw-needle-now" hidden></i><i class="rw-needle" id="rw-needle"></i></div>
+        <div class="rw-cuts"><span style="left:0">0%</span><span style="left:25%">3%</span><span style="left:50%">5%</span><span style="left:75%">10%</span></div>
       </div>
       <svg class="rk-curve" id="rk-curve" viewBox="0 0 560 200" role="img" aria-label="Heart attack or stroke risk over 30 years, today and with the plan"></svg>
       <p class="rk-cap">Dots show estimated risk. The 30-year projection assumes treatment keeps working.</p>
       <div class="rk-list" role="group" aria-label="Options ranked by people in 100 spared over 30 years">
-        <button class="rk-row" type="button" data-lever="statin" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Start a statin</b><small>Proven in trials</small></span><span class="rk-bar"><i style="width:100%"></i></span><span class="rk-out">Fewer heart attacks and strokes</span></span><span class="rk-num">&minus;3<small>in 30 yr</small></span></button>
-        <button class="rk-row" type="button" data-lever="bp" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Systolic BP to 120</b><small>Proven in trials</small></span><span class="rk-bar"><i style="width:66.7%"></i></span><span class="rk-out">Fewer heart attacks and strokes</span></span><span class="rk-num">&minus;2<small>in 30 yr</small></span></button>
-        <button class="rk-row rk-plain" type="button" data-lever="metformin" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Start metformin</b><small>Proven in trials</small></span><span class="rk-out">Prevents diabetes: half the new cases</span></span><span class="rk-num">&minus;50%<small>diabetes</small></span></button>
+        <button class="rk-row" type="button" data-lever="bp" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Systolic BP to 120</b><small>Proven in trials</small></span><span class="rk-bar"><i style="width:100%"></i></span><span class="rk-out">Fewer heart attacks and strokes</span></span><span class="rk-num">&minus;8<small>in 30 yr</small></span></button>
+        <button class="rk-row" type="button" data-lever="statin" aria-pressed="false"><span class="rk-chk"></span><span class="rk-body"><span class="rk-top"><b>Start a statin</b><small>Proven in trials</small></span><span class="rk-bar"><i style="width:75%"></i></span><span class="rk-out">Fewer heart attacks and strokes</span></span><span class="rk-num">&minus;6<small>in 30 yr</small></span></button>
       </div>
-      <p class="rp-note">Each number is people in 100 spared on its own outcome, from trial effects applied to her PREVENT risk. Metformin&rsquo;s benefit for her is preventing diabetes (half the new cases in women like her in the Diabetes Prevention Program), so it doesn&rsquo;t move the heart curve. Demo patient; every value is Risk Continuum engine output.</p>
+      <p class="rp-note">Each number is people in 100 spared on its own outcome, from trial effects applied to his PREVENT risk. Demo patient: the same 57-year-old man with treated high blood pressure and protein in his urine as the curve at the top of the page. Every value is Risk Continuum engine output.</p>
     </div>
     <span class="autoplay" id="autoplay">Playing a demo. Tap an option to take over.</span>
 
@@ -1429,7 +1660,7 @@ Management Considerations:
         <span class="eyebrow">Next steps</span>
         <h3>Every recommendation shows its work.</h3>
         <p class="lede">Each step traces back to the patient&rsquo;s values and the guideline behind it.</p>
-        <p class="fineprint">Same 52-year-old demo patient as the simulator. Every line is Risk Continuum engine output.</p>
+        <p class="fineprint">A different demo patient: a 52-year-old woman with low 10-year and elevated 30-year risk. Every line is Risk Continuum engine output.</p>
       </div>
       <div class="card ap-card reveal" id="ap">
         <div class="ap-head">
@@ -1602,7 +1833,7 @@ Management Considerations:
       </div>
     </div>
     <div class="founder-quote reveal">
-      <blockquote>"The true power of Risk Continuum is showing patients why prevention is worth it, and helping them get on board. That's hard to do in an era of rampant misinformation and conflicting health advice."</blockquote>
+      <blockquote>"Guidelines, lab trends, risk scores&hellip; Risk Continuum turns it into a picture that clinicians and patients can understand together, feel good about, and both believe in."</blockquote>
       <p class="moments">More birthdays. More weddings. More graduations.</p>
     </div>
   </div>
@@ -1910,22 +2141,30 @@ Management Considerations:
       }, 0.2);
     })();
 
-    /* 3. Try a plan: the engine's simulate output for this demo patient (featured_silent_progression), per
-       combination. f30 is the engine's whole-person count of people in 100 spared over 30 years. Metformin is a
-       plan-only item: it joins the plan and moves no number. */
-    var AGE = 52;
+    /* Guideline parity: each guideline checks off in turn as the section comes into view. */
+    (function () {
+      var g = document.getElementById("gp-grid"); if (!g) return;
+      var cards = g.querySelectorAll(".gp-card");
+      cards.forEach(function (c, i) { var k = c.querySelector(".gp-chk"); k.style.transitionDelay = reduced ? "0s" : (i * 0.18) + "s"; k.querySelector("svg").style.transitionDelay = reduced ? "0s" : (i * 0.18 + 0.15) + "s"; });
+      onView(g, function (v) { if (v) g.classList.add("in"); }, 0.3);
+    })();
+
+    /* 3. Try a plan: the engine's simulate output for this demo patient (ckd_albuminuria, the hero's 57-year-old;
+       assessment date 2026-11-01), per combination. f30 is the engine's whole-person count of people in 100 spared
+       over 30 years; cat is the engine's 10-year PREVENT category. */
+    var AGE = 57;
     var SCEN = {
-      none:        { r10: 2.12, r30: 12.17, f30: 0 },
-      statin:      { r10: 1.61, r30: 9.38,  f30: 3 },
-      bp:          { r10: 1.78, r30: 10.29, f30: 2 },
-      "statin+bp": { r10: 1.35, r30: 7.91,  f30: 4 }
+      none:        { r10: 6.72, r30: 24.7,  f30: 0,  cat: "Intermediate" },
+      statin:      { r10: 5.11, r30: 19.26, f30: 6,  cat: "Intermediate" },
+      bp:          { r10: 4.35, r30: 16.6,  f30: 8,  cat: "Borderline" },
+      "statin+bp": { r10: 3.3,  r30: 12.79, f30: 12, cat: "Borderline" }
     };
     var ORDER = ["statin", "bp"];
     var NOW = SCEN.none;
-    var on = { statin: false, bp: false, metformin: false };
+    var on = { statin: false, bp: false };
     var rows = document.querySelectorAll(".rk-row[data-lever]");
     var curve = document.getElementById("rk-curve");
-    var CW = 560, CH = 200, CL = 36, CR = 70, CT = 16, CB = 28, YMAX = 14;
+    var CW = 560, CH = 200, CL = 36, CR = 70, CT = 16, CB = 28, YMAX = 28;
     var cx = function (yr) { return CL + (CW - CL - CR) * yr / 30; };
     var cy = function (v) { return CT + (CH - CT - CB) * (1 - v / YMAX); };
     function path(r10, r30) { return "M" + cx(0) + " " + cy(0) + " L" + cx(10) + " " + cy(r10).toFixed(1) + " L" + cx(30) + " " + cy(r30).toFixed(1); }
@@ -1945,19 +2184,74 @@ Management Considerations:
     }
     function key() { return ORDER.filter(function (n) { return on[n]; }).join("+") || "none"; }
     function render() {
-      var k = key(), s = SCEN[k], moved = k !== "none", any = moved || on.metformin;
+      var k = key(), s = SCEN[k], moved = k !== "none";
       rows.forEach(function (b) { var o = on[b.dataset.lever]; b.classList.toggle("on", o); b.setAttribute("aria-pressed", o ? "true" : "false"); });
       document.getElementById("rk-nums").innerHTML = moved ? "<s>" + NOW.r30.toFixed(1) + "%</s><b>" + s.r30.toFixed(1) + "%</b>" : "<b>" + NOW.r30.toFixed(1) + "%</b>";
       document.getElementById("rk-line").innerHTML = moved && s.f30 >= 1
-        ? "Your plan: <b>" + s.f30 + " fewer in 100</b>" + (on.metformin ? " · metformin halves her diabetes risk" : "")
-        : any ? "Your plan: metformin, <b>half the new cases of diabetes</b>" : "Today. Tap a treatment to build the plan.";
+        ? "Your plan: <b>" + s.f30 + " fewer in 100</b>"
+        : "Today. Tap a treatment to build the plan.";
       drawCurve(s, moved);
+      runTo(s, moved);
+    }
+    /* The runner (the app's PlanWalker): 10-year ASCVD on the guideline categories, the same engine values
+       as the curve. Positions: each category gets an equal share of the track, linear inside it, as in the app. */
+    var RW_BANDS = [
+      { label: "Low", range: "<3%", lo: 0, hi: 3, on: "#5DB57E", off: "#E4F1E8", ink: "#1E5A3A" },
+      { label: "Borderline", range: "3\u2013<5%", lo: 3, hi: 5, on: "#E0B92E", off: "#FAF2DF", ink: "#6B5410" },
+      { label: "Intermediate", range: "5\u2013<10%", lo: 5, hi: 10, on: "#F08A2E", off: "#FBE9DA", ink: "#7A3F0D" },
+      { label: "High", range: "\u226510%", lo: 10, hi: 20, on: "#C2334D", off: "#F6E4E7", ink: "#6E0F20" }
+    ];
+    var RUNNER_SVG = '<svg class="runner" width="24" height="34" viewBox="0 0 24 34" aria-hidden="true"><g class="lean"><g stroke="COLOR" stroke-width="3.2" stroke-linecap="round" fill="none"><line class="limb arm-a" x1="12" y1="12" x2="12" y2="20"/><line class="limb arm-b" x1="12" y1="12" x2="12" y2="20"/><line x1="12" y1="11" x2="12" y2="21"/><line class="limb leg-a" x1="12" y1="21" x2="12" y2="32"/><line class="limb leg-b" x1="12" y1="21" x2="12" y2="32"/></g><circle cx="12" cy="5.5" r="4.2" fill="COLOR"/></g></svg>';
+    var rwTrack = document.getElementById("rw-track"), rwStage = document.getElementById("rw-stage");
+    RW_BANDS.forEach(function (b) { var d = document.createElement("div"); d.className = "rw-seg"; d.innerHTML = "<span>" + b.label + "</span>"; rwTrack.insertBefore(d, rwTrack.firstChild ? rwTrack.querySelector(".rw-span") : null); });
+    var rwSegs = rwTrack.querySelectorAll(".rw-seg");
+    function bandIdx(v) { for (var i = 0; i < RW_BANDS.length; i++) if (v < RW_BANDS[i].hi || i === RW_BANDS.length - 1) return i; }
+    function rx(v) { var i = bandIdx(v), b = RW_BANDS[i], t = Math.max(0, Math.min(1, (v - b.lo) / (b.hi - b.lo))); return (i + t) / RW_BANDS.length * 100; }
+    function tagShift(x) { return x > 78 ? "translateX(-92%)" : x < 22 ? "translateX(-8%)" : "translateX(-50%)"; }
+    var rwLast = NOW.r10, rwFirst = true;
+    function runTo(s, moved) {
+      var v = moved ? s.r10 : NOW.r10, xNow = rx(NOW.r10), xLead = rx(v), better = moved && v < NOW.r10;
+      var color = moved ? (better ? "var(--good)" : "var(--garnet)") : "var(--ink)";
+      var byLabel = function (sc) { for (var i = 0; i < RW_BANDS.length; i++) if (RW_BANDS[i].label === sc.cat) return RW_BANDS[i]; return RW_BANDS[bandIdx(sc.r10)]; };
+      var band = byLabel(moved ? s : NOW), fromBand = byLabel(NOW);
+      var xs = moved ? [xLead, xNow] : [xLead], n = RW_BANDS.length;
+      rwSegs.forEach(function (d, i) {
+        var on = RW_BANDS[i] === band; d.classList.toggle("on", on); d.style.background = on ? band.on : RW_BANDS[i].off; d.style.color = on ? "#fff" : RW_BANDS[i].ink;
+        // As in the app (labelSide): a band's name moves to the side of its segment with more room when a marker stands in it.
+        var inside = xs.map(function (x) { return x / 100 * n - i; }).filter(function (t) { return t >= 0 && t <= 1; });
+        var mean = inside.length ? inside.reduce(function (p, q) { return p + q; }, 0) / inside.length : -1;
+        d.style.justifyContent = mean < 0 ? "center" : mean > 0.5 ? "flex-start" : "flex-end";
+      });
+      var chip = document.getElementById("rw-chip");
+      chip.innerHTML = (moved && band !== fromBand ? '<span style="font-size:12px;font-weight:600;color:var(--muted)">' + fromBand.label + " \u2192</span>" : "") + "<i></i><b>" + band.label + "</b><small>" + band.range.replace("<", "&lt;") + "</small>";
+      chip.style.background = band.off; chip.style.color = band.ink; chip.querySelector("i").style.background = band.on;
+      var close = moved && Math.abs(xLead - xNow) < 26;
+      rwStage.classList.toggle("two", close);
+      var pill = document.getElementById("rw-pill"), pillNow = document.getElementById("rw-pill-now");
+      pill.innerHTML = (moved ? (better ? "With plan" : "Scenario") : "Today") + " <b>" + v.toFixed(2) + "%</b>";
+      pill.style.left = xLead + "%"; pill.style.background = color;
+      pill.style.transform = moved && !close ? (xLead > xNow ? "translateX(-6%)" : "translateX(-94%)") : tagShift(xLead);
+      pillNow.hidden = !moved; pillNow.style.left = xNow + "%";
+      pillNow.style.top = close ? "30px" : ""; pillNow.style.transform = close ? tagShift(xNow) : (xNow >= xLead ? "translateX(-6%)" : "translateX(-94%)");
+      pillNow.innerHTML = "Today <b>" + NOW.r10.toFixed(2) + "%</b>";
+      document.getElementById("rw-ghost").hidden = !moved; document.getElementById("rw-ghost").style.left = xNow + "%";
+      document.getElementById("rw-needle-now").hidden = !moved; document.getElementById("rw-needle-now").style.left = xNow + "%";
+      var nd = document.getElementById("rw-needle"); nd.style.left = xLead + "%"; nd.style.background = color;
+      var sp = document.getElementById("rw-span"); sp.style.left = Math.min(xNow, xLead) + "%"; sp.style.width = Math.abs(xNow - xLead) + "%"; sp.style.opacity = moved ? 1 : 0;
+      var walker = document.getElementById("rw-walker"); walker.style.left = xLead + "%";
+      var ran = !rwFirst && Math.abs(v - rwLast) >= 0.01, left = v > rwLast;
+      var body = document.getElementById("rw-body"), fresh = body.cloneNode(false);
+      fresh.className = "rw-body" + (ran ? " running" : "");
+      fresh.innerHTML = RUNNER_SVG.replace(/COLOR/g, color).replace('class="runner"', 'class="runner' + (left ? " left" : "") + '"') + (ran && better && v < rwLast ? '<span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : "");
+      body.parentNode.replaceChild(fresh, body);
+      document.getElementById("rw").setAttribute("aria-label", "10-year ASCVD risk today " + NOW.r10.toFixed(2) + "%" + (moved ? ", " + (better ? "with plan " : "scenario ") + v.toFixed(2) + "%" : "") + ", " + band.label);
+      rwLast = v; rwFirst = false;
     }
     var auto = !reduced, autoTimer = null, autoIdx = 0;
-    var SEQ = [{ statin: false, bp: false, metformin: false }, { statin: true, bp: false, metformin: false }, { statin: true, bp: true, metformin: false }, { statin: true, bp: true, metformin: true }, { statin: true, bp: true, metformin: true }];
+    var SEQ = [{ statin: false, bp: false }, { statin: false, bp: true }, { statin: true, bp: true }, { statin: true, bp: true }];
     var autoNote = document.getElementById("autoplay");
     function stopAuto() { auto = false; if (autoTimer) clearInterval(autoTimer); autoTimer = null; autoNote.textContent = "Tap the options to compare plans."; }
-    function tick() { autoIdx = (autoIdx + 1) % SEQ.length; on = { statin: SEQ[autoIdx].statin, bp: SEQ[autoIdx].bp, metformin: SEQ[autoIdx].metformin }; render(); }
+    function tick() { autoIdx = (autoIdx + 1) % SEQ.length; on = { statin: SEQ[autoIdx].statin, bp: SEQ[autoIdx].bp }; render(); }
     rows.forEach(function (b) {
       b.addEventListener("click", function () { stopAuto(); on[b.dataset.lever] = !on[b.dataset.lever]; render(); });
     });
@@ -1979,7 +2273,7 @@ Management Considerations:
     });
 
     /* 4. Live demo: demo cases; each note is Risk Continuum engine output. */
-    var patients = [{"name": "Patient A", "meta": "34F · non-smoker · clean prevention visit", "labs": [["A1c", "5.2 %"], ["LDL-C", "88 mg/dL"], ["ApoB", "70 mg/dL"], ["BP", "108/68"], ["eGFR · UACR", "105 · 4"], ["BMI", "22.0"]], "flags": [], "pos": 10, "label": "Level 1 · No signals found", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum[/k]\nLevel 1 | CKM 0\n[k]PREVENT ASCVD:[/k] 10y 0.2% (Low), 30y 1.3% (Low) | Total CVD: 10y 0.3%, 30y 2.1%\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] No lipid-lowering medication indicated. LDL-C 88.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] No glycemic action. A1c 5.2%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient B", "meta": "52F · gestational diabetes hx · labs rising since 2024", "labs": [["A1c", "6.1 % ↑"], ["LDL-C", "122 mg/dL ↑"], ["ApoB", "92 mg/dL"], ["TG", "168 mg/dL ↑"], ["BP", "128/78 ↑"], ["BMI", "31.6"]], "flags": [0, 1, 3, 5], "pos": 50, "label": "Level 3B · Actionable drivers", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum[/k]\nLevel 3B | Actionable drivers | CKM 2 | CAC Not Measured\n[k]PREVENT ASCVD:[/k] 10y 2.1% (Low), 30y 12.2% (Mildly elevated) | Total CVD: 10y 3.4%, 30y 20.3%\n\n[k]Assessment (ICD-10):[/k]\n- Hypertriglyceridemia (E78.1)\n- Prediabetes (R73.03)\n- Obesity, BMI 31.6 (E66.9, Z68.31)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin reasonable. Despite low 10-year risk, elevated 30-year risk supports discussing a moderate-intensity statin to reduce cumulative LDL exposure. LDL-C 122. If treatment is selected: LDL-C goal <100.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] BMI ≥30: consider GLP-1 RA for weight and cardiometabolic risk. A1c 6.1%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient C", "meta": "62F · treated hypertension · CAC 38 (82nd percentile)", "labs": [["A1c", "5.8 %"], ["LDL-C", "128 mg/dL"], ["ApoB", "95 mg/dL"], ["BP", "132/78 · treated"], ["Lp(a)", "82 nmol/L"], ["CAC", "38"]], "flags": [1, 4, 5], "pos": 70, "label": "Level 4 · Plaque present", "sub": "Plaque present (CAC 38)", "note": "[k]Risk Continuum[/k]\nLevel 4 | CKM 3 (CAC/subclinical CVD; CKD not established) | CAC 38\n[k]PREVENT ASCVD:[/k] 10y 4.7% (Borderline) | Total CVD: 10y 8.3%\n\n[k]Assessment (ICD-10):[/k]\n- Subclinical coronary atherosclerosis (CAC 38) (no ICD-10 code)\n- Primary hypertension (I10)\n- Prediabetes (R73.03)\n\n[k]Risk Drivers:[/k]\nCAC 38\n\n[k]Context:[/k]\n- Lp(a) 82 nmol/L (intermediate)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin recommended. LDL-C 128; target <70.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Confirm BP; treat if persistent. Current BP 132/78 mmHg.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29.5 with hypertension; A1c 5.8%.\n- [k]Aspirin:[/k] Not indicated.\n\n[k]Further Risk Assessment:[/k]\n- hsCRP"}, {"name": "Patient D", "meta": "67M · on rosuvastatin 20 mg · CAC 420 · Lp(a) 210", "labs": [["LDL-C", "104 mg/dL on statin"], ["ApoB", "102 mg/dL"], ["Lp(a)", "210 nmol/L"], ["CAC", "420"], ["BP", "126/74 · treated"], ["A1c", "5.9 %"]], "flags": [0, 1, 2, 3], "pos": 90, "label": "Level 5 · Advanced plaque or disease", "sub": "CAC 420", "note": "[k]Risk Continuum[/k]\nLevel 5 | CKM 3 (CAC/subclinical CVD; CKD not established) | CAC 420\n[k]PREVENT:[/k] Not applicable (CAC >=300 indicates severe subclinical cardiovascular disease; PREVENT is not reported in this context)\n\n[k]Assessment (ICD-10):[/k]\n- Severe subclinical coronary atherosclerosis (CAC 420) (no ICD-10 code)\n- Primary hypertension (I10)\n- Elevated lipoprotein(a) (E78.41)\n- Hypertriglyceridemia (E78.1)\n- Prediabetes (R73.03)\n\n[k]Risk Drivers:[/k]\nCAC 420 | ApoB 102 mg/dL | Lp(a) 210 nmol/L\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Currently receiving rosuvastatin 20 mg. LDL-C 104; target <70. Review current lipid-lowering regimen and residual target gap. Consider additional nonstatin LDL-lowering therapy.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue current BP regimen.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29 with hypertension; A1c 5.9%.\n- [k]Aspirin:[/k] Low-dose aspirin is generally reasonable if bleeding risk is acceptable."}];
+    var patients = [{"name": "Patient A", "meta": "34F · non-smoker · clean prevention visit", "labs": [["A1c", "5.2 %"], ["LDL-C", "88 mg/dL"], ["ApoB", "70 mg/dL"], ["BP", "108/68"], ["eGFR · UACR", "105 · 4"], ["BMI", "22.0"]], "flags": [], "pos": 10, "label": "Level 1 · No signals found", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 0.2% (Low), 30y 1.3% (Low) | Total CVD: 10y 0.3%, 30y 2.1% | Model: full (UACR + HbA1c). Calculated with assumed inputs: BP medication (assumed untreated); confirm before use.\nCKM 0\nRisk Continuum summary: Level 1\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] No lipid-lowering medication indicated. LDL-C 88.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] No glycemic action. A1c 5.2%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient B", "meta": "52F · gestational diabetes hx · labs rising since 2024", "labs": [["A1c", "6.1 % ↑"], ["LDL-C", "122 mg/dL ↑"], ["ApoB", "92 mg/dL"], ["TG", "168 mg/dL ↑"], ["BP", "128/78 ↑"], ["BMI", "31.6"]], "flags": [0, 1, 3, 5], "pos": 50, "label": "Level 3B · Actionable drivers", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 2.1% (Low), 30y 12.2% (Elevated) | Total CVD: 10y 3.4%, 30y 20.3% | Model: full (UACR + HbA1c). Calculated with assumed inputs: BP medication (assumed untreated); confirm before use.\nCKM 2 | CAC Not Measured\nRisk Continuum summary: Level 3B | Actionable drivers\n\n[k]Assessment (ICD-10):[/k]\n- Prediabetes (R73.03)\n- Obesity, BMI 31.6 (E66.9, Z68.31)\n- Elevated triglycerides (no ICD-10 code)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin reasonable. LDL-C 122. If treatment is selected: LDL-C goal <100.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 31.6; A1c 6.1%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient C", "meta": "62F · treated hypertension · CAC 38 (82nd percentile)", "labs": [["A1c", "5.8 %"], ["LDL-C", "128 mg/dL"], ["ApoB", "95 mg/dL"], ["BP", "132/78 · treated"], ["Lp(a)", "82 nmol/L"], ["CAC", "38"]], "flags": [1, 4, 5], "pos": 70, "label": "Level 4 · Plaque present", "sub": "Plaque present (CAC 38)", "note": "[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 4.7% (Borderline) | Total CVD: 10y 8.3% | Model: full (UACR + HbA1c). Not used for lipid targets: plaque present (CAC 38)\nCKM 2 | CAC 38\nRisk Continuum summary: Level 4\n\n[k]Assessment (ICD-10):[/k]\n- Subclinical coronary atherosclerosis (CAC 38) (no ICD-10 code)\n- Primary hypertension (I10)\n- Prediabetes (R73.03)\n\n[k]Risk Drivers:[/k]\nCAC 38 (82nd percentile)\n\n[k]Context:[/k]\n- Lp(a) 82 nmol/L (intermediate)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] High-intensity statin recommended. LDL-C 128; target <70.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Confirm BP; treat if persistent. Current BP 132/78 mmHg.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29.5 with hypertension; A1c 5.8%.\n- [k]Aspirin:[/k] Not indicated.\n- [k]Data to clarify:[/k] hsCRP"}, {"name": "Patient D", "meta": "67M · on rosuvastatin 20 mg · CAC 420 · Lp(a) 210", "labs": [["LDL-C", "104 mg/dL on statin"], ["ApoB", "102 mg/dL"], ["Lp(a)", "210 nmol/L"], ["CAC", "420"], ["BP", "126/74 · treated"], ["A1c", "5.9 %"]], "flags": [0, 1, 2, 3], "pos": 90, "label": "Level 5 · Advanced plaque or disease", "sub": "CAC 420", "note": "[k]Risk Continuum™[/k]\n[k]PREVENT:[/k] Not applicable (CAC >=300 indicates severe subclinical cardiovascular disease; PREVENT is not reported in this context)\nCKM Stage 3 · Subclinical coronary atherosclerosis (CAC 420) | CAC 420\nRisk Continuum summary: Level 5\n\n[k]Assessment (ICD-10):[/k]\n- Severe subclinical coronary atherosclerosis (CAC 420) (no ICD-10 code)\n- Primary hypertension (I10)\n- Elevated lipoprotein(a) (E78.41)\n- Prediabetes (R73.03)\n- Elevated triglycerides (no ICD-10 code)\n\n[k]Risk Drivers:[/k]\nCAC 420 | ApoB 102 mg/dL | Lp(a) 210 nmol/L\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Currently receiving rosuvastatin 20 mg. LDL-C 104; target <70. Review current lipid-lowering regimen and residual target gap. Consider additional nonstatin LDL-lowering therapy. Continue statin despite rising A1c; benefit outweighs the small diabetes risk.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue current BP regimen.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29 with hypertension; A1c 5.9%.\n- [k]Aspirin:[/k] Low-dose aspirin may be considered if bleeding risk is low."}];
     var dTiles = document.querySelectorAll("#demo-cont .tile"), dWalker = document.getElementById("demo-walker");
     var dDefaults = Array.prototype.map.call(dTiles, function (t) { return [t.querySelector("b").textContent, t.querySelector("span").textContent]; });
     var pchips = document.querySelectorAll(".demo .pchip"), note = document.getElementById("note"), body = document.getElementById("note-body"), copy = document.getElementById("copy");
@@ -2435,24 +2729,203 @@ Management Considerations:
 
   (function () {
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* Hero: the plan path bends away from today's path, and back, slowly. */
-    if (!reduced) document.querySelectorAll(".hero-curve svg[data-g]").forEach(function (svg) {
-      var g = JSON.parse(svg.getAttribute("data-g")), plan = svg.querySelector(".hc-plan"), gap = svg.querySelector(".hc-gap"), pd = svg.querySelector(".hc-pd"), pl = svg.querySelector(".hc-pl");
-      var n = function (v) { return (+v).toFixed(1); };
-      var seg = function (y1, y2) {
-        var a1 = g.x0 + (g.xm - g.x0) * .4, a2 = g.x0 + (g.xm - g.x0) * .72, c = y1 + (g.base - y1) * .35, a3 = 2 * g.xm - a2, c3 = 2 * y1 - c, a4 = g.x1 - (g.x1 - g.xm) * .33, c4 = y2 + (y1 - y2) * .45;
-        return { f: "M" + g.x0 + " " + g.base + " C " + n(a1) + " " + g.base + ", " + n(a2) + " " + n(c) + ", " + g.xm + " " + n(y1) + " C " + n(a3) + " " + n(c3) + ", " + n(a4) + " " + n(c4) + ", " + g.x1 + " " + n(y2),
-                 r: "C " + n(a4) + " " + n(c4) + ", " + n(a3) + " " + n(c3) + ", " + g.xm + " " + n(y1) + " C " + n(a2) + " " + n(c) + ", " + n(a1) + " " + g.base + ", " + g.x0 + " " + g.base };
+    /* Hero: one visit, orchestrated once, then the visitor takes over. All figures from #hero-data. */
+    (function () {
+      var el = document.getElementById("hero-data"), stage = document.getElementById("hx-stage");
+      if (!el || !stage) return;
+      var D = JSON.parse(el.textContent), S = D.states, NS = "http://www.w3.org/2000/svg";
+      var mk = function (tag, attrs, parent, text) {
+        var e = document.createElementNS(NS, tag);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        if (text != null) e.textContent = text;
+        if (parent) parent.appendChild(e);
+        return e;
       };
-      var today = seg(g.t1, g.t2).f, t0 = performance.now();
-      (function f(t) {
-        var k = ((t - t0) / 9000) % 1, w = 0.5 - 0.5 * Math.cos(k * 2 * Math.PI), e = w < .5 ? 4 * w * w * w : 1 - Math.pow(-2 * w + 2, 3) / 2;
-        var y1 = g.t1 + (g.p1 - g.t1) * e, y2 = g.t2 + (g.p2 - g.t2) * e, p = seg(y1, y2);
-        plan.setAttribute("d", p.f); gap.setAttribute("d", today + " L" + g.x1 + " " + n(y2) + " " + p.r + " Z");
-        pd.setAttribute("cy", n(y2)); pl.setAttribute("transform", "translate(0 " + n(y2 - g.p2) + ")"); pl.style.opacity = Math.min(1, e * 1.6).toFixed(2);
-        requestAnimationFrame(f);
-      })(t0);
-    });
+      var n = function (v) { return (+v).toFixed(1); };
+      var timers = [], auto = true;
+      var later = function (ms, fn) { timers.push(setTimeout(fn, reduced ? 0 : ms)); };
+      var stop = function () { timers.forEach(clearTimeout); timers = []; };
+
+      /* What you get: facts read from the chart, then the guideline steps with their citations. */
+      var facts = document.getElementById("hx-facts"), steps = document.getElementById("hx-steps");
+      ["BP " + D.facts.bp, "UACR " + D.facts.uacr + " mg/g", "LDL-C " + D.facts.ldl + " mg/dL", "eGFR " + D.facts.egfr].forEach(function (t) {
+        var li = document.createElement("li"); li.textContent = t; facts.appendChild(li);
+      });
+      D.steps.forEach(function (st) {
+        var li = document.createElement("li");
+        li.innerHTML = "<i aria-hidden=\"true\"></i><b></b><span><em></em></span>";
+        li.querySelector("b").textContent = st.headline;
+        li.querySelector("em").textContent = st.cite;
+        li.querySelector("span").appendChild(document.createTextNode(", " + st.grade));
+        steps.appendChild(li);
+      });
+
+      /* The curve: today's path and the plan's, age today to age +30. */
+      var svg = document.getElementById("hx-curve");
+      var G = { x0: 56, x1: 590, base: 372, top: 76 }; G.xm = G.x0 + (G.x1 - G.x0) / 3;
+      var y = function (r) { return G.base - (G.base - G.top) * r / S.none.r30; };
+      var seg = function (y1, y2) {
+        var a1 = G.x0 + (G.xm - G.x0) * .4, a2 = G.x0 + (G.xm - G.x0) * .72, c = y1 + (G.base - y1) * .35, a3 = 2 * G.xm - a2, c3 = 2 * y1 - c, a4 = G.x1 - (G.x1 - G.xm) * .33, c4 = y2 + (y1 - y2) * .45;
+        return { f: "M" + G.x0 + " " + G.base + " C " + n(a1) + " " + G.base + ", " + n(a2) + " " + n(c) + ", " + n(G.xm) + " " + n(y1) + " C " + n(a3) + " " + n(c3) + ", " + n(a4) + " " + n(c4) + ", " + G.x1 + " " + n(y2),
+                 r: "C " + n(a4) + " " + n(c4) + ", " + n(a3) + " " + n(c3) + ", " + n(G.xm) + " " + n(y1) + " C " + n(a2) + " " + n(c) + ", " + n(a1) + " " + G.base + ", " + G.x0 + " " + G.base };
+      };
+      var defs = mk("defs", {}, svg), lg = mk("linearGradient", { id: "hx-gapfill", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      mk("stop", { offset: 0, "stop-color": "#1E7148", "stop-opacity": ".34" }, lg); mk("stop", { offset: 1, "stop-color": "#1E7148", "stop-opacity": ".06" }, lg);
+      mk("text", { class: "ax", x: G.x0, y: 30 }, svg, "Chance of a heart attack or stroke");
+      mk("line", { class: "grid", x1: G.x0, y1: G.top, x2: G.x1, y2: G.top }, svg);
+      mk("line", { class: "axis", x1: G.x0, y1: G.base, x2: G.x1, y2: G.base }, svg);
+      mk("text", { class: "tick", x: G.x0, y: G.base + 30 }, svg, "Age " + D.age + ", today");
+      mk("text", { class: "tick mid", x: n(G.xm), y: G.base + 30, "text-anchor": "middle" }, svg, "Age " + (D.age + 10));
+      mk("text", { class: "tick", x: G.x1, y: G.base + 30, "text-anchor": "end" }, svg, "Age " + (D.age + 30));
+      var T = { y1: y(S.none.r10), y2: y(S.none.r30) }, today = seg(T.y1, T.y2).f;
+      var gap = mk("path", { class: "gap", d: "", opacity: 0 }, svg);
+      var tp = mk("path", { class: "today", d: today }, svg);
+      var pp = mk("path", { class: "plan", d: today, opacity: 0 }, svg);
+      var tl = mk("g", { opacity: 0 }, svg);
+      mk("circle", { cx: G.x1, cy: n(T.y2), r: 9, fill: "#861327" }, tl);
+      mk("text", { class: "val r", x: G.x1 + 20, y: n(T.y2 + 15) }, tl, S.none.now100 + "%");
+      mk("text", { class: "lbl r", x: G.x1 + 22, y: n(T.y2 + 38) }, tl, "today’s path");
+      var pd = mk("circle", { cx: G.x1, cy: n(T.y2), r: 11, fill: "#1E7148", opacity: 0 }, svg);
+      var pl = mk("g", { opacity: 0 }, svg);
+      var pv = mk("text", { class: "val g", x: G.x1 + 20, y: 15 }, pl, "");
+      mk("text", { class: "lbl g", x: G.x1 + 22, y: 38 }, pl, "with the plan");
+      // The runner: the app's walking figure, riding the plan's end point down.
+      var run = mk("g", { class: "hx-run", opacity: 0 }, svg), body = mk("g", { class: "body" }, run);
+      var fig = mk("g", { transform: "scale(2.3)" }, body), lines = mk("g", { stroke: "#1E7148", "stroke-width": 3.2, "stroke-linecap": "round", fill: "none" }, fig);
+      [["limb arm-a", 12, 12, 12, 20], ["limb arm-b", 12, 12, 12, 20], ["", 12, 11, 12, 21], ["limb leg-a", 12, 21, 12, 32], ["limb leg-b", 12, 21, 12, 32]].forEach(function (l) {
+        mk("line", { class: l[0], x1: l[1], y1: l[2], x2: l[3], y2: l[4] }, lines);
+      });
+      mk("circle", { cx: 12, cy: 5, r: 4.4, fill: "#1E7148" }, fig);
+      var spark = mk("g", { class: "hx-spark" }, svg);
+      [[-34, -26, "#1E7148"], [32, -30, "#E0B92E"], [0, -44, "#1E7148"], [-42, 4, "#E0B92E"], [44, 2, "#1E7148"], [-18, -40, "#E0B92E"], [20, -12, "#E0B92E"]].forEach(function (d) {
+        var c = mk("circle", { cx: 0, cy: 0, r: 5, fill: d[2] }, spark); c.style.setProperty("--dx", d[0] + "px"); c.style.setProperty("--dy", d[1] + "px");
+      });
+
+      /* What he sees: 100 people like him. */
+      var ppl = document.getElementById("hx-people"), people = [];
+      for (var i = 0; i < 100; i++) {
+        var cx = 15 + (i % 10) * 30, cy = 6 + Math.floor(i / 10) * 33;
+        var g = mk("g", { class: "p" }, ppl);
+        mk("circle", { cx: cx, cy: cy + 5, r: 5 }, g);
+        mk("path", { d: "M" + (cx - 8) + " " + (cy + 27) + " v-8 a8 8 0 0 1 16 0 v8 z" }, g);
+        people.push(g);
+      }
+
+      /* State: which options are on, and where the plan curve sits. */
+      var on = { bp: false, statin: false }, cur = { y1: T.y1, y2: T.y2, v: S.none.now100 }, anim = null, lastKey = "none";
+      var keyOf = function () { return on.bp && on.statin ? "both" : on.bp ? "bp" : on.statin ? "statin" : "none"; };
+      var chips = document.getElementById("hx-chips"), chipEls = {};
+      D.options.forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "hx-chip"; b.setAttribute("aria-pressed", "false");
+        b.innerHTML = "<span class=\"box\" aria-hidden=\"true\"></span><span></span><small></small>";
+        b.children[1].textContent = o.clinician;
+        b.children[2].textContent = "−" + S[o.id].fewer + " in 100";
+        b.addEventListener("click", function () { if (auto) { auto = false; stop(); reveal(); } toggle(o.id); });
+        chips.appendChild(b); chipEls[o.id] = b;
+      });
+      var win = document.getElementById("hx-win"), count = document.getElementById("hx-count"), ten = document.getElementById("hx-ten");
+      var catName = function (c) { c = String(c || ""); return c.charAt(0).toUpperCase() + c.slice(1); };
+      var catPill = function (st) { return "<span class=\"cat " + st.cat10 + "\"><i></i>" + catName(st.cat10) + " " + st.r10.toFixed(1) + "%</span>"; };
+      var paint = function (st, key) {
+        people.forEach(function (p, idx) {
+          p.classList.toggle("saved", idx < st.fewer);
+          p.classList.toggle("risk", idx >= st.fewer && idx < st.now100);
+        });
+        ppl.setAttribute("aria-label", key === "none"
+          ? st.now100 + " of 100 people like him have a heart attack or stroke over 30 years on today's path."
+          : st.plan100 + " of 100 with the plan, " + st.fewer + " fewer than today's " + st.now100 + ".");
+        count.innerHTML = key === "none"
+          ? "<b class=\"r\">" + st.now100 + "</b> in 100 have a heart attack or stroke on today&rsquo;s path."
+          : "<b class=\"g\">" + st.fewer + "</b> fewer. <b class=\"r\">" + st.plan100 + "</b> in 100 with the plan, down from " + st.now100 + ".";
+        if (key === "none") { win.innerHTML = "<span class=\"idle\">Tap an option to see what it changes for him.</span>"; win.classList.remove("pop"); }
+        else {
+          win.innerHTML = "<span class=\"big\"></span><span class=\"rng\"></span>";
+          win.querySelector(".big").textContent = "About " + st.fewer + " fewer in 100";
+          win.querySelector(".rng").textContent = "people like him over 30 years (" + st.fewer_lo + " to " + st.fewer_hi + ")";
+          win.classList.remove("pop"); void win.offsetWidth; win.classList.add("pop");
+        }
+        stage.classList.toggle("won", key === "both");
+        ten.innerHTML = "<span class=\"lead\">10-year risk</span> " + catPill(S.none) + (key === "none" ? "" : " <span class=\"arrow\">\u2192</span> " + catPill(st));
+        svg.setAttribute("aria-label", "Age " + D.age + " to " + (D.age + 30) + ": " + st.now100 + "% on today's path" + (key === "none" ? "." : ", " + st.plan100 + "% with the plan."));
+      };
+      var go = function (key) {
+        var st = S[key], to = { y1: y(st.r10), y2: y(st.r30), v: st.plan100 }, from = { y1: cur.y1, y2: cur.y2, v: cur.v }, better = st.plan100 < S[lastKey].plan100;
+        var vis = key !== "none";
+        [pp, pd, pl, gap, run].forEach(function (e) { e.style.transition = "opacity .4s ease"; e.setAttribute("opacity", vis || e === pp ? 1 : 0); });
+        if (!vis) pp.setAttribute("opacity", 0);
+        run.classList.remove("running", "cheer"); void run.getBBox();
+        if (vis && !reduced) run.classList.add("running");
+        if (anim) cancelAnimationFrame(anim);
+        var t0 = performance.now(), dur = reduced ? 1 : 900;
+        (function f(t) {
+          var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          cur.y1 = from.y1 + (to.y1 - from.y1) * e; cur.y2 = from.y2 + (to.y2 - from.y2) * e; cur.v = from.v + (to.v - from.v) * e;
+          var p = seg(cur.y1, cur.y2);
+          pp.setAttribute("d", p.f); gap.setAttribute("d", today + " L" + G.x1 + " " + n(cur.y2) + " " + p.r + " Z");
+          pd.setAttribute("cy", n(cur.y2)); pl.setAttribute("transform", "translate(0 " + n(Math.max(cur.y2, T.y2 + 84)) + ")");
+          pv.textContent = Math.round(cur.v) + "%";
+          run.setAttribute("transform", "translate(" + (G.x1 - 74) + " " + n(cur.y2 - 84) + ")");
+          if (k < 1) anim = requestAnimationFrame(f);
+          else {
+            anim = null;
+            if (vis && better && !reduced) {
+              spark.setAttribute("transform", "translate(" + G.x1 + " " + n(cur.y2) + ")");
+              spark.classList.remove("go"); void spark.getBBox(); spark.classList.add("go");
+            }
+            if (key === "both") run.classList.add("cheer");
+          }
+        })(t0);
+        paint(st, key); lastKey = key;
+      };
+      var toggle = function (id) {
+        on[id] = !on[id]; chipEls[id].setAttribute("aria-pressed", on[id] ? "true" : "false");
+        chipEls[id].classList.remove("tap"); void chipEls[id].offsetWidth; chipEls[id].classList.add("tap");
+        go(keyOf());
+      };
+
+      /* The orchestration: read the chart, apply the guidelines, draw today, build the plan. */
+      var len = tp.getTotalLength();
+      var reset = function () {
+        stop(); auto = true; on.bp = on.statin = false;
+        Object.keys(chipEls).forEach(function (id) { chipEls[id].setAttribute("aria-pressed", "false"); });
+        [].forEach.call(facts.children, function (li) { li.classList.remove("hx-on"); });
+        [].forEach.call(steps.children, function (li) { li.classList.remove("hx-on", "lit"); });
+        people.forEach(function (p) { p.classList.remove("risk", "saved"); });
+        tp.style.transition = "none"; tp.style.strokeDasharray = len; tp.style.strokeDashoffset = reduced ? 0 : len;
+        tl.setAttribute("opacity", reduced ? 1 : 0);
+        cur = { y1: T.y1, y2: T.y2, v: S.none.now100 }; lastKey = "none";
+        [pp, pd, pl, gap, run].forEach(function (e) { e.setAttribute("opacity", 0); });
+        win.innerHTML = ""; count.innerHTML = ""; ten.innerHTML = ""; stage.classList.remove("won");
+      };
+      // A visitor who takes over mid-sequence gets the baseline at once: facts, steps, today's curve and people.
+      var reveal = function () {
+        [].forEach.call(facts.children, function (li) { li.classList.add("hx-on"); });
+        [].forEach.call(steps.children, function (li) { li.classList.add("hx-on"); li.classList.remove("lit"); });
+        tp.style.transition = "none"; tp.style.strokeDashoffset = 0;
+        tl.setAttribute("opacity", 1);
+        people.forEach(function (p, idx) { if (idx < S.none.now100) p.classList.add("risk"); });
+        if (lastKey === "none" && !on.bp && !on.statin) paint(S.none, "none");
+      };
+      var play = function () {
+        reset();
+        [].forEach.call(facts.children, function (li, k) { later(250 + k * 110, function () { li.classList.add("hx-on"); }); });
+        [].forEach.call(steps.children, function (li, k) {
+          later(800 + k * 230, function () { li.classList.add("hx-on", "lit"); });
+          later(1500 + k * 230, function () { li.classList.remove("lit"); });
+        });
+        later(1500, function () {
+          void tp.getBoundingClientRect(); tp.style.transition = "stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)"; tp.style.strokeDashoffset = 0;
+          people.forEach(function (p, idx) { if (idx < S.none.now100) later(idx * 26, function () { p.classList.add("risk"); }); });
+        });
+        later(2500, function () { tl.style.transition = "opacity .5s ease"; tl.setAttribute("opacity", 1); paint(S.none, "none"); });
+        later(3600, function () { if (auto) toggle("bp"); });
+        later(5400, function () { if (auto) toggle("statin"); });
+      };
+      document.getElementById("hx-replay").addEventListener("click", play);
+      play();
+    })();
+
     /* Checks: tags slide in on view. */
     var ckp = document.getElementById("ck-panel");
     if (ckp) { if (reduced) ckp.classList.add("in"); else new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { ckp.classList.add("in"); ob.disconnect(); } }, { threshold: 0.5 }).observe(ckp); }

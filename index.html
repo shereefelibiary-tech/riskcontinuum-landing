@@ -2753,6 +2753,8 @@ Management Considerations:
     (function () {
       var el = document.getElementById("hero-data"), stage = document.getElementById("hx-stage");
       if (!el || !stage) return;
+      // The plain-language summary is for visitors without JavaScript; the live demo says it here.
+      var nos = document.querySelector(".hx-noscript"); if (nos) nos.hidden = true;
       var D = JSON.parse(el.textContent), S = D.states, NS = "http://www.w3.org/2000/svg";
       var mk = function (tag, attrs, parent, text) {
         var e = document.createElementNS(NS, tag);

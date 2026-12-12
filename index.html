@@ -1208,6 +1208,7 @@
     .gp-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
     .gp-grid { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .gp-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 20px 58px; box-shadow: var(--shadow); }
+    .gp-card.gp-wide { grid-column: 1 / -1; }
     .gp-card b { display: block; font-size: 17px; line-height: 1.3; color: var(--ink); }
     .gp-card span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--muted); }
     .gp-chk { position: absolute; left: 20px; top: 20px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-2); background: #fff; transition: background .35s ease, border-color .35s ease; }
@@ -1382,6 +1383,7 @@
       <p class="lede">Risk Continuum applies the current guidelines to this patient&rsquo;s own numbers and puts the result on screen: which steps apply, why, and what each option would change. You and your patient decide with the guideline already in front of you.</p>
     </div>
     <ul class="gp-grid" id="gp-grid" aria-label="Guidelines Risk Continuum applies">
+      <li class="gp-card gp-wide"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2026 ACC/AHA multisociety primary prevention guideline</b><span>Which PREVENT estimate informs each decision, 30-year risk for younger adults, aspirin and risk enhancers.</span></li>
       <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2026 ACC/AHA multisociety dyslipidemia guideline</b><span>Statin decisions on 10- and 30-year PREVENT, LDL-C and ApoB goals, Lp(a), CAC.</span></li>
       <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2026 AHA/ACC/ADA/ASN CKM guideline</b><span>CKM stage 0 to 4, with the kidney, heart and metabolic findings behind it.</span></li>
       <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2025 AHA/ACC high blood pressure guideline</b><span>Blood pressure goals and treatment, and when to screen for primary aldosteronism.</span></li>
@@ -1391,7 +1393,7 @@
     </ul>
     <ul class="gp-proof reveal" aria-label="How guideline parity is checked">
       <li><b>Every step cites its source</b> on screen, down to the section and recommendation number.</li>
-      <li><b>Audited recommendation by recommendation</b> against the 2026 lipid guideline with synthetic patients, most recently December 8, 2026. None contradicted.</li>
+      <li><b>Audited recommendation by recommendation</b> against the 2026 lipid guideline with synthetic patients, most recently December 11, 2026. Every Class 1 recommendation in scope matches; none is contradicted.</li>
       <li><b>PREVENT matches the AHA&rsquo;s own code</b> exactly, on every change.</li>
     </ul>
     <p class="gp-more">Risk Continuum&rsquo;s own Levels and signal score are labeled apart from guideline recommendations. <a href="methods.html">Read the methods <span aria-hidden="true">&rarr;</span></a></p>

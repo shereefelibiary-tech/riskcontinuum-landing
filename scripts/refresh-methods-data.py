@@ -22,7 +22,7 @@ import subprocess
 from typing import Any, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE_REVISION = "074c94ebb1c3dbdba21773916d79d800267733e9"
+ENGINE_REVISION = "2f0b946c6232355d0c5bb198dd85f594436438e8"
 SOURCE_FILES = (
     "modules/levels/level_classifier.py", "modules/levels/definitions.py",
     "modules/levels/descriptors.py", "modules/rss/engine.py",

@@ -6,7 +6,8 @@
     "/methods": "methods", "/methods.html": "methods", "/faq": "faq", "/faq.html": "faq",
     "/lipid-guidelines": "lipid_guidelines", "/lipid-guidelines.html": "lipid_guidelines",
     "/ckm-stages": "ckm_stages", "/ckm-stages.html": "ckm_stages",
-    "/prevent-10-vs-30-year-risk": "prevent_risk", "/prevent-10-vs-30-year-risk.html": "prevent_risk" };
+    "/prevent-10-vs-30-year-risk": "prevent_risk", "/prevent-10-vs-30-year-risk.html": "prevent_risk",
+    "/demo": "demo", "/demo/": "demo", "/demo/index.html": "demo" };
   var page = paths[location.pathname];
   if (!page || !crypto.randomUUID) return;
   var enabled = false, queue = [], timer, source = {}, internal = false;
@@ -48,7 +49,10 @@
     var h = document.documentElement.scrollHeight - innerHeight;
     depth = Math.max(depth, h <= 0 ? 100 : Math.floor(Math.min(100, Math.max(0, scrollY / h * 100)) / 25) * 25);
   }, { passive: true });
-  var sections = ["hero","stats","guidelines","walkthrough","patient-view","trajectory","plan","decide","levels","report","demo","how","who","founder","cta","footer"];
+  var sections = ["hero","stats","guidelines","walkthrough","patient-view","trajectory","plan","decide","levels","report","demo","how","who","founder","cta","footer","demo_patient","demo_steps","demo_plan","demo_home","demo_note","demo_cta"];
+  // The demo page: time until its patient, plan and curve are on screen (a duration only).
+  function demoReady() { if (page === "demo" && typeof window.__rcckmDemoReady === "number") track("demo_ready", { page: page, duration_ms: Math.min(3600000, Math.round(window.__rcckmDemoReady / 10) * 10) }); }
+  if (page === "demo") { if (typeof window.__rcckmDemoReady === "number") demoReady(); else document.addEventListener("rcckm:demo-ready", demoReady, { once: true }); }
   if (typeof IntersectionObserver !== "undefined") {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) { if (!entry.isIntersecting) return; var section = entry.target.getAttribute("data-analytics-section"); if (sections.indexOf(section) >= 0) { track("landing_section_viewed", { section: section }); observer.unobserve(entry.target); } });

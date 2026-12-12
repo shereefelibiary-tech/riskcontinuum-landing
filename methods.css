@@ -88,6 +88,8 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
   th, td { padding: 10px 12px; }
   table { font-size: 13px; min-width: 540px; }
   .rss-table { min-width: 480px; }
+  .evidence-table { min-width: 0; }
+  .evidence-table th[scope="row"] { width: 34%; }
   .level-cell span { min-width: 90px; }
   .method-section h2 { font-size: 28px; }
 }

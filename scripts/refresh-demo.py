@@ -108,17 +108,9 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
   <dt>Kidneys</dt><dd>eGFR __EGFR__ &middot; urine albumin __UACR__ mg/g</dd>
  </dl></div>
 </section>
-<section data-analytics-section="demo_steps">
- <h2>Risk Continuum's starting point</h2>
- <p class="lede" style="margin:-4px 0 12px">10-year heart attack and stroke risk __R10__% (Intermediate); 30-year __R30__%. Tap "Why?" for the guideline behind each line.</p>
- <div class="trynow">
-  <a class="btn" href="https://app.riskcontinuum.health/try">Try this fictional case in the app</a>
-  <p>No account needed. It runs on your device.</p>
- </div>
- <ol class="steps" id="steps"></ol>
-</section>
 <section data-analytics-section="demo_plan" class="demo">
  <h2>What if&hellip;</h2>
+ <p class="lede" style="margin:-4px 0 14px">His chance of a heart attack or stroke: __R30__% over 30 years (__R10__% over 10, Intermediate). Tap a treatment to see what it could change.</p>
  <div class="chips" role="group" aria-label="Choose treatments">
   <button class="chip" type="button" data-k="bp" aria-pressed="false"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>__LBP__ <small>&minus;__FBP__ in 100</small></button>
   <button class="chip" type="button" data-k="statin" aria-pressed="false"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>__LST__ <small>&minus;__FST__ in 100</small></button>
@@ -128,6 +120,16 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
   <div class="count" aria-live="polite"><b id="count">Tap a treatment</b><span id="countsub">to see how many of 100 men like him it could spare over 30 years</span></div>
  </div>
  <p class="hint">PREVENT 30-year estimates, modeled, if treatment is kept up.</p>
+ <div style="height:18px"></div>
+ <div class="trynow">
+  <a class="btn" href="https://app.riskcontinuum.health/try">Try this fictional case in the app</a>
+  <p>No account needed. It runs on your device.</p>
+ </div>
+</section>
+<section data-analytics-section="demo_steps">
+ <h2>Risk Continuum's starting point</h2>
+ <p class="lede" style="margin:-4px 0 12px">The guideline-based plan for him, one line per area. Tap "Why?" for the guideline behind each line.</p>
+ <ol class="steps" id="steps"></ol>
 </section>
 <section data-analytics-section="demo_home">
  <h2>What he takes home</h2>

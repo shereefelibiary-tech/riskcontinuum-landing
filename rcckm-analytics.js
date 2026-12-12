@@ -19,7 +19,13 @@
     var value = query.get(key); if (value) { value = value.toLowerCase(); source[key] = (key === "utm_source" ? sourceNames : mediumNames).indexOf(value) >= 0 ? value : "other"; }
   });
   try { var ref = new URL(document.referrer); if (/^https?:$/.test(ref.protocol) && /^(?:[a-z0-9-]+\.)+[a-z]{2,63}$/i.test(ref.hostname)) source.referrer_domain = ref.hostname.toLowerCase(); } catch (_) {}
-  try { internal = localStorage.getItem("rcckm:analytics-internal-test") === "true"; } catch (_) {}
+  try {
+    // ?rcckm_internal=1 marks this browser as the team's own testing (0 clears it); kept on the device.
+    var mark = query.get("rcckm_internal");
+    if (mark === "1") localStorage.setItem("rcckm:analytics-internal-test", "true");
+    else if (mark === "0") localStorage.removeItem("rcckm:analytics-internal-test");
+    internal = localStorage.getItem("rcckm:analytics-internal-test") === "true";
+  } catch (_) {}
   function track(name, properties) {
     if (queue.length >= 40) return;
     queue.push({ event: "nextjs_" + name, properties: properties || {}, uuid: crypto.randomUUID() });

@@ -86,7 +86,9 @@ details.notebox summary{cursor:pointer;font-weight:600;color:var(--garnet);paddi
 .cta h2{color:#fff}.cta p{color:#e9dfe1;font-size:15.5px}
 .btn{display:inline-block;margin-top:14px;background:var(--garnet);color:#fff;text-decoration:none;font-weight:600;border-radius:99px;padding:14px 24px;min-height:48px}
 .cta a.alt{display:block;margin-top:12px;color:#e9dfe1;font-size:15px}
-footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}
+.cta .own{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:15px}.cta .own a{color:#fff;font-weight:600}
+.trynow{margin:0 0 18px;text-align:center}.trynow .btn{margin-top:0}.trynow p{font-size:14.5px;color:var(--muted);margin-top:8px}
+footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -109,6 +111,10 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}
 <section data-analytics-section="demo_steps">
  <h2>Risk Continuum's starting point</h2>
  <p class="lede" style="margin:-4px 0 12px">10-year heart attack and stroke risk __R10__% (Intermediate); 30-year __R30__%. Tap "Why?" for the guideline behind each line.</p>
+ <div class="trynow">
+  <a class="btn" href="https://app.riskcontinuum.health/try">Try this fictional case in the app</a>
+  <p>No account needed. It runs on your device.</p>
+ </div>
  <ol class="steps" id="steps"></ol>
 </section>
 <section data-analytics-section="demo_plan" class="demo">
@@ -132,11 +138,11 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}
  <details class="notebox"><summary>Show the EMR note</summary><pre class="note" id="note"></pre></details>
 </section>
 <section class="cta" data-analytics-section="demo_cta">
- <h2>Try it with your own patient.</h2>
- <p>Free. Sign in with an emailed code. Chart text is read on your device and never sent to our servers.</p>
- <a class="btn" href="https://app.riskcontinuum.health/sign-up">Use it with your patient</a>
- <a class="alt" href="https://app.riskcontinuum.health/try">Open him in the app, no account needed</a>
+ <h2>See him in the full app.</h2>
+ <p>No account needed for this fictional case. It runs on your device.</p>
+ <a class="btn" href="https://app.riskcontinuum.health/try">Try this fictional case in the app</a>
  <a class="alt" href="https://app.riskcontinuum.health/try?case=featured_silent_progression">See another patient</a>
+ <p class="own">Ready for your own patient? <a href="https://app.riskcontinuum.health/sign-up">Create a free account</a>. Sign in with an emailed code; chart text is read on your device and never sent to our servers.</p>
 </section>
 <footer>Synthetic patient: every number above is Risk Continuum engine output for this fictional man, generated __DATE__. Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
 </main>

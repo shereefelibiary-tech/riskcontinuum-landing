@@ -61,6 +61,16 @@
 
     /* WALKTHROUGH */
     .wt { padding: 120px 0 90px; }
+    /* One paste, everything: the film of one full chart through every output */
+    .op { padding: 110px 0 100px; background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .op-film { margin: 44px auto 0; max-width: 1120px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: var(--shadow-lift); border: 1px solid var(--line); }
+    .op-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #F8F5F3; }
+    .op-ch { list-style: none; margin: 22px auto 0; padding: 0; max-width: 1120px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .op-ch button { font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+    .op-ch button:hover, .op-ch button[aria-current="true"] { border-color: var(--accent); color: var(--accent); }
+    .op-ch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .op-ch time { color: var(--muted, #6F6064); margin-right: 6px; font-variant-numeric: tabular-nums; }
+    @media (max-width: 760px) { .op { padding: 72px 0; } .op-ch button { font-size: 14px; padding: 7px 12px; } }
     .wt-body { display: grid; grid-template-columns: 330px 1fr; gap: 34px; margin-top: 52px; align-items: start; }
     .wt-rail { list-style: none; display: grid; gap: 8px; }
     .wt-step { width: 100%; text-align: left; display: grid; grid-template-columns: 38px 1fr; gap: 4px 12px; padding: 16px 18px 14px; border-radius: 16px; border: 1px solid transparent; background: none; cursor: pointer; transition: background .25s, border-color .25s; }
@@ -1393,7 +1403,7 @@
     </ul>
     <ul class="gp-proof reveal" aria-label="How guideline parity is checked">
       <li><b>Every step cites its source</b> on screen, down to the section and recommendation number.</li>
-      <li><b>Audited recommendation by recommendation</b> against the 2026 lipid guideline with synthetic patients, most recently December 11, 2026. Every Class 1 recommendation in scope matches; none is contradicted.</li>
+      <li><b>Audited recommendation by recommendation</b> against the 2026 lipid guideline with test patients, most recently December 11, 2026. Every Class 1 recommendation in scope matches; none is contradicted.</li>
       <li><b>PREVENT matches the AHA&rsquo;s own code</b> exactly, on every change.</li>
     </ul>
     <p class="gp-more">Risk Continuum&rsquo;s own Levels and signal score are labeled apart from guideline recommendations. <a href="methods.html">Read the methods <span aria-hidden="true">&rarr;</span></a></p>
@@ -1513,6 +1523,39 @@ Management Considerations:
     </div>
     <p class="wt-src">Demo patient, 58M, Level 3C (Compounding drivers). The simulator further down uses a different patient, 57M, Level 3C (Compounding drivers), the same man as the curve at the top of the page. Each sample keeps its own engine-assigned Level. Modeled plan estimates are for clinician review, not treatment orders.</p>
   </div>
+</section>
+
+<!-- ONE PASTE, EVERYTHING: one full chart through every output, filmed in the app -->
+<section data-analytics-section="one-paste" class="op" id="one-paste" aria-labelledby="op-h2">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">One paste, everything</span>
+      <h2 class="h2" id="op-h2">The whole chart in. The whole visit out.</h2>
+      <p class="lede">Labs, medicines, problems, DEXA, echo, mammogram, colonoscopy and hepatitis C, pasted at once. Two minutes later: her risk and what would bend it, patient education, every next step with its order attached, today&rsquo;s orders assembled, the note and her roadmap.</p>
+    </div>
+    <figure class="op-film reveal">
+      <video id="op-video" controls playsinline preload="none" poster="/assets/landing/one-paste-demo.jpg" aria-describedby="op-h2">
+        <source src="/assets/landing/one-paste-demo.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <ol class="op-ch" aria-label="Jump to a part of the film"><li><button type="button" data-t="6"><time>0:06</time>Paste the chart</button></li><li><button type="button" data-t="16"><time>0:16</time>Every value read</button></li><li><button type="button" data-t="27"><time>0:27</time>Her risk</button></li><li><button type="button" data-t="30"><time>0:30</time>Bend the curve</button></li><li><button type="button" data-t="48"><time>0:48</time>Patient education</button></li><li><button type="button" data-t="62"><time>1:02</time>Action card</button></li><li><button type="button" data-t="75"><time>1:15</time>Checklist</button></li><li><button type="button" data-t="86"><time>1:26</time>One-click order</button></li><li><button type="button" data-t="95"><time>1:35</time>Today's orders</button></li><li><button type="button" data-t="105"><time>1:45</time>The note</button></li><li><button type="button" data-t="113"><time>1:53</time>Her roadmap</button></li></ol>
+  </div>
+  <script>
+    (() => {
+      const v = document.getElementById("op-video");
+      if (!v) return;
+      const buttons = [...document.querySelectorAll(".op-ch button")];
+      buttons.forEach((b) => b.addEventListener("click", () => {
+        v.currentTime = Number(b.dataset.t);
+        v.play().catch(() => {});
+      }));
+      v.addEventListener("timeupdate", () => {
+        let cur = null;
+        for (const b of buttons) if (v.currentTime >= Number(b.dataset.t) - 0.2) cur = b;
+        buttons.forEach((b) => b.setAttribute("aria-current", String(b === cur)));
+      });
+    })();
+  </script>
 </section>
 
 <!-- PATIENT VIEW: the app's "Show patient" screen, every figure engine output -->
@@ -1820,7 +1863,7 @@ Management Considerations:
       <div class="ck-line"><b>Metabolic:</b> <span class="dim">GLP-1 weight therapy: eligible.</span><span class="ck-tag">FIB-4 2.44 &rarr; elastography/ELF</span></div>
       <div class="ck-line"><b>Aspirin:</b> <span class="dim">Not indicated.</span><span class="ck-tag">AF, CHA2DS2-VASc 2 &rarr; eval for DOAC</span></div>
     </div>
-    <p class="ck-src">Synthetic patient, 66M: atrial fibrillation, CKD G3b/A3, hypertension and MASLD. Each line and tag is from his Risk Continuum note.</p>
+    <p class="ck-src">Demo patient, 66M: atrial fibrillation, CKD G3b/A3, hypertension and MASLD. Each line and tag is from his Risk Continuum note.</p>
     <p class="ck-names"><span>FIB-4</span><span>KFRE</span><span>CHA&#8322;DS&#8322;-VASc</span><span>Pre-heart failure</span><span>Primary aldosteronism</span></p>
   </div>
 </section>

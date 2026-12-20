@@ -22,9 +22,9 @@ TEMPLATE = r'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A 57-year-old in your clinic today · Risk Continuum</title>
-<meta name="description" content="57, BP 142/86, LDL-C 126, A1c 6.0%: what do today's guidelines say? A synthetic patient, run through Risk Continuum.">
+<meta name="description" content="57, BP 142/86, LDL-C 126, A1c 6.0%: what do today's guidelines say? A demo patient, run through Risk Continuum.">
 <meta property="og:title" content="57, BP 142/86, LDL-C 126, A1c 6.0%: what do today's guidelines say?">
-<meta property="og:description" content="Tap a treatment and watch his 30-year risk bend. Synthetic patient; every number is Risk Continuum engine output.">
+<meta property="og:description" content="Tap a treatment and watch his 30-year risk bend. Demo patient; every number is Risk Continuum engine output.">
 <link rel="canonical" href="https://riskcontinuum.health/demo/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riskcontinuum.health/demo/">
@@ -95,12 +95,12 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 <body>
 <header>
  <a class="brand" href="https://riskcontinuum.health/" aria-label="Risk Continuum home"><span class="dots" aria-hidden="true"><i style="width:5px;height:5px"></i><i style="width:7px;height:7px"></i><i style="width:9px;height:9px"></i><i style="width:11px;height:11px"></i></span>RISK CONTINUUM</a>
- <span class="tag">Synthetic patient</span>
+ <span class="tag">Demo patient</span>
 </header>
 <main class="wrap">
 <section data-analytics-section="demo_patient">
  <h1>A 57-year-old man in your clinic today.</h1>
- <p class="lede">What do today's guidelines say about him, and what would a plan change? Everything below is Risk Continuum's own output for this synthetic patient.</p>
+ <p class="lede">What do today's guidelines say about him, and what would a plan change? Everything below is Risk Continuum's own output for this patient.</p>
  <div class="card" style="margin-top:16px"><dl class="chart">
   <dt>Blood pressure</dt><dd>__SBP__/__DBP__ on __MEDS__</dd>
   <dt>Cholesterol</dt><dd>LDL-C __LDL__, HDL-C __HDL__, TG __TG__ mg/dL</dd>
@@ -122,7 +122,7 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
  <p class="hint">PREVENT 30-year estimates, modeled, if treatment is kept up.</p>
  <div style="height:18px"></div>
  <div class="trynow">
-  <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this fictional case in the app</a>
+  <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this case in the app</a>
   <p>No account needed. It runs on your device.</p>
  </div>
 </section>
@@ -141,12 +141,12 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 </section>
 <section class="cta" data-analytics-section="demo_cta">
  <h2>See him in the full app.</h2>
- <p>No account needed for this fictional case. It runs on your device.</p>
- <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this fictional case in the app</a>
+ <p>No account needed. It runs on your device.</p>
+ <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this case in the app</a>
  <a class="alt" href="https://app.riskcontinuum.health/try?case=featured_silent_progression">See another patient</a>
  <p class="own">Ready for your own patient? <a href="https://app.riskcontinuum.health/sign-up">Create a free account</a>. Sign in with an emailed code; chart text is read on your device and never sent to our servers.</p>
 </section>
-<footer>Synthetic patient: every number above is Risk Continuum engine output for this fictional man, generated __DATE__ from Risk Continuum app commit __APP__ (scenario date __SCENARIO__). Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
+<footer>Demo patient: every number above is Risk Continuum engine output for this man, generated __DATE__ from Risk Continuum app commit __APP__ (scenario date __SCENARIO__). Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
 </main>
 <script src="/rcckm-analytics.js" defer></script>
 <script type="application/json" id="demo-data">__DATA__</script>

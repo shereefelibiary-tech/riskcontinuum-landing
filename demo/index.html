@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A 57-year-old in your clinic today · Risk Continuum</title>
-<meta name="description" content="57, BP 142/86, LDL-C 126, A1c 6.0%: what do today's guidelines say? A synthetic patient, run through Risk Continuum.">
+<meta name="description" content="57, BP 142/86, LDL-C 126, A1c 6.0%: what do today's guidelines say? A demo patient, run through Risk Continuum.">
 <meta property="og:title" content="57, BP 142/86, LDL-C 126, A1c 6.0%: what do today's guidelines say?">
-<meta property="og:description" content="Tap a treatment and watch his 30-year risk bend. Synthetic patient; every number is Risk Continuum engine output.">
+<meta property="og:description" content="Tap a treatment and watch his 30-year risk bend. Demo patient; every number is Risk Continuum engine output.">
 <link rel="canonical" href="https://riskcontinuum.health/demo/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riskcontinuum.health/demo/">
@@ -77,12 +77,12 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 <body>
 <header>
  <a class="brand" href="https://riskcontinuum.health/" aria-label="Risk Continuum home"><span class="dots" aria-hidden="true"><i style="width:5px;height:5px"></i><i style="width:7px;height:7px"></i><i style="width:9px;height:9px"></i><i style="width:11px;height:11px"></i></span>RISK CONTINUUM</a>
- <span class="tag">Synthetic patient</span>
+ <span class="tag">Demo patient</span>
 </header>
 <main class="wrap">
 <section data-analytics-section="demo_patient">
  <h1>A 57-year-old man in your clinic today.</h1>
- <p class="lede">What do today's guidelines say about him, and what would a plan change? Everything below is Risk Continuum's own output for this synthetic patient.</p>
+ <p class="lede">What do today's guidelines say about him, and what would a plan change? Everything below is Risk Continuum's own output for this patient.</p>
  <div class="card" style="margin-top:16px"><dl class="chart">
   <dt>Blood pressure</dt><dd>142/86 on losartan 100 mg; chlorthalidone 12.5 mg</dd>
   <dt>Cholesterol</dt><dd>LDL-C 126, HDL-C 46, TG 150 mg/dL</dd>
@@ -104,7 +104,7 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
  <p class="hint">PREVENT 30-year estimates, modeled, if treatment is kept up.</p>
  <div style="height:18px"></div>
  <div class="trynow">
-  <a class="btn" href="https://app.riskcontinuum.health/try?case=ckd_albuminuria">Try this fictional case in the app</a>
+  <a class="btn" href="https://app.riskcontinuum.health/try?case=ckd_albuminuria">Try this case in the app</a>
   <p>No account needed. It runs on your device.</p>
  </div>
 </section>
@@ -123,12 +123,12 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 </section>
 <section class="cta" data-analytics-section="demo_cta">
  <h2>See him in the full app.</h2>
- <p>No account needed for this fictional case. It runs on your device.</p>
- <a class="btn" href="https://app.riskcontinuum.health/try?case=ckd_albuminuria">Try this fictional case in the app</a>
+ <p>No account needed. It runs on your device.</p>
+ <a class="btn" href="https://app.riskcontinuum.health/try?case=ckd_albuminuria">Try this case in the app</a>
  <a class="alt" href="https://app.riskcontinuum.health/try?case=featured_silent_progression">See another patient</a>
  <p class="own">Ready for your own patient? <a href="https://app.riskcontinuum.health/sign-up">Create a free account</a>. Sign in with an emailed code; chart text is read on your device and never sent to our servers.</p>
 </section>
-<footer>Synthetic patient: every number above is Risk Continuum engine output for this fictional man, generated December 12, 2026. Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
+<footer>Demo patient: every number above is Risk Continuum engine output for this man, generated December 12, 2026. Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
 </main>
 <script src="/rcckm-analytics.js" defer></script>
 <script type="application/json" id="demo-data">{"case": "ckd_albuminuria", "assessment_date": "2026-11-01", "chart": {"age": 57, "sex": "male", "bmi": 31.0, "sbp": 142, "dbp": 86, "medications_raw": "losartan 100 mg daily; chlorthalidone 12.5 mg daily", "ldl_c": 126, "hdl_c": 46, "tc": 202, "triglycerides": 150, "a1c": 6.0, "egfr": 64, "uacr": 48}, "actions": [{"domain": "lipid_lowering", "label": "Lipid lowering", "headline": "Moderate-intensity statin recommended", "supporting": "LDL-C 126; target <100.", "because": ["Albuminuria", "10-yr PREVENT 6.72%", "LDL-C 126 (goal <100)"], "recs": [{"short": "ACC/AHA 2026", "label": "§4.2.3.7 Rec 5", "grade": "COR 1, LOE A", "summary": "Intermediate 10-yr risk (5% to <10%): at least moderate-intensity statin; high intensity toward the upper end."}]}, {"domain": "blood_pressure", "label": "Blood pressure", "headline": "Intensify antihypertensive therapy if sustained", "supporting": "Current BP 142/86 mmHg.", "because": ["BP 142/86 (goal <130/80)", "On BP medication"], "recs": [{"short": "AHA/ACC 2025", "label": "§5.2.2 Rec 1", "grade": "COR 1, LOE A", "summary": "Hypertension with average SBP ≥140: start BP-lowering medication."}, {"short": "AHA/ACC 2025", "label": "§5.2.4 Rec 1", "grade": "COR 1, LOE B-R", "summary": "Stage 2 hypertension: start two first-line agents of different classes, ideally in one pill."}]}, {"domain": "kidney_protection", "label": "Kidney protection", "headline": "Continue ACEi/ARB", "supporting": "Repeat UACR to confirm persistence of albuminuria. A2 albuminuria.", "because": ["eGFR 64 (G2)", "UACR 48 (A2)"], "recs": [{"short": "KDIGO 2024", "label": "Rec 3.6.2", "grade": "Grade 2C", "summary": "CKD with moderately increased albuminuria (A2) without diabetes: ACEi or ARB is suggested."}, {"short": "KDIGO 2024", "label": "Practice Point 1.1.1.2", "grade": "Practice point", "summary": "After an incidental high ACR or low eGFR, repeat testing to confirm CKD."}]}, {"domain": "plaque_cac", "label": "Plaque", "headline": "Consider CAC", "supporting": "", "because": ["Age 57", "10-yr PREVENT 6.72%", "30-yr PREVENT 24.70%"], "recs": [{"short": "ACC/AHA 2026", "label": "§4.2.3.6 Rec 1", "grade": "COR 1, LOE B-R", "summary": "Intermediate or select borderline risk with an uncertain decision: use CAC to withhold, postpone or start therapy."}]}, {"domain": "glycemia_metabolic", "label": "Glycemia / metabolic", "headline": "GLP-1 weight therapy: eligible", "supporting": "BMI 31; A1c 6%.", "because": ["A1c 6.0%", "BMI 31"], "recs": [{"short": "AHA/ACC CKM 2026", "label": "§5.4.3 Rec 1", "grade": "COR 2a, LOE A", "summary": "BMI ≥27: GLP-1-based therapy with lifestyle can be beneficial. Written for CKM stage 1; applied here by owner decision."}]}, {"domain": "aspirin_antiplatelet", "label": "Aspirin", "headline": "Not indicated", "supporting": "", "because": ["Age 57"], "recs": [{"short": "ACC/AHA PP 2026", "label": "§7.5 Rec 1", "grade": "COR 2b, LOE A", "summary": "Select adults >40 whose expected benefit exceeds predicted bleeding risk: low-dose aspirin may be considered."}]}], "states": {"none": {"r10": 6.72, "r30": 24.7, "cat10": "intermediate", "now100": 25, "plan100": 25, "fewer": 0, "lo": null, "hi": null}, "bp": {"r10": 4.35, "r30": 16.6, "cat10": "borderline", "now100": 25, "plan100": 17, "fewer": 8, "lo": 7, "hi": 10}, "statin": {"r10": 5.11, "r30": 19.26, "cat10": "intermediate", "now100": 25, "plan100": 19, "fewer": 6, "lo": 5, "hi": 6}, "both": {"r10": 3.3, "r30": 12.79, "cat10": "borderline", "now100": 25, "plan100": 13, "fewer": 12, "lo": 11, "hi": 13}}, "levers": {"bp": "Systolic BP to 120", "statin": "Start a statin"}, "note": "Risk Continuum™\nPREVENT ASCVD: 10y 6.7% (Intermediate), 30y 24.7% (Elevated) | Total CVD: 10y 10.9%, 30y 38.7% | Model: full (UACR + HbA1c)\nCKM 2 | Measured G2A2 (date unknown) | CAC Not Measured\nRisk Continuum summary: Level 3C | Compounding drivers\n\nAssessment (ICD-10):\n- Moderately increased albuminuria on current measurement (no ICD-10 code)\n- Primary hypertension (I10)\n- Prediabetes (R73.03)\n- Obesity, BMI 31 (E66.9, Z68.31)\n- Elevated triglycerides (no ICD-10 code)\n\nRisk Drivers:\nUACR 48 mg/g\n\nManagement Considerations:\n- Lipids: Moderate-intensity statin recommended. LDL-C 126; target <100.\n- Plaque: Consider CAC.\n- Kidney: Continue ACEi/ARB. Repeat UACR to confirm persistence of albuminuria. A2 albuminuria.\n- BP: Intensify antihypertensive therapy if sustained. Current BP 142/86 mmHg.\n- Metabolic: GLP-1 weight therapy: eligible. BMI 31; A1c 6%.\n- Aspirin: Not indicated.\n\nRisk Continuum 0.1.0-beta | Build local | Rules 0.1.0-beta | Evidence a1f7972adc5d"}</script>

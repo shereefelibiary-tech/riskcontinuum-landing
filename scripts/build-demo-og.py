@@ -33,7 +33,7 @@ html = f"""<!DOCTYPE html><html><head><style>body{{margin:0;width:1200px;height:
 <text x="{x1 + 14}" y="{Y(now['r30']) + 14}" font-size="40" font-weight="700" fill="#861327">{round(now['r30'])}%</text>
 <text x="{x1 + 14}" y="{Y(both['r30']) + 14}" font-size="40" font-weight="700" fill="#1E7148">{round(both['r30'])}%</text>
 <text x="{x0}" y="{y0 + 40}" font-size="22" fill="#6F6064">Age 57, today</text><text x="{x1}" y="{y0 + 40}" font-size="22" fill="#6F6064" text-anchor="end">Age 87</text></svg>
-<div class="b">RISK CONTINUUM &middot; SYNTHETIC PATIENT</div></body></html>"""
+<div class="b">RISK CONTINUUM &middot; DEMO PATIENT</div></body></html>"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
     pg.set_content(html); pg.screenshot(path=str(ROOT / "demo" / "og.png")); b.close()

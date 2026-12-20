@@ -122,7 +122,7 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
  <p class="hint">PREVENT 30-year estimates, modeled, if treatment is kept up.</p>
  <div style="height:18px"></div>
  <div class="trynow">
-  <a class="btn" href="https://app.riskcontinuum.health/try">Try this fictional case in the app</a>
+  <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this fictional case in the app</a>
   <p>No account needed. It runs on your device.</p>
  </div>
 </section>
@@ -142,11 +142,11 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 <section class="cta" data-analytics-section="demo_cta">
  <h2>See him in the full app.</h2>
  <p>No account needed for this fictional case. It runs on your device.</p>
- <a class="btn" href="https://app.riskcontinuum.health/try">Try this fictional case in the app</a>
+ <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this fictional case in the app</a>
  <a class="alt" href="https://app.riskcontinuum.health/try?case=featured_silent_progression">See another patient</a>
  <p class="own">Ready for your own patient? <a href="https://app.riskcontinuum.health/sign-up">Create a free account</a>. Sign in with an emailed code; chart text is read on your device and never sent to our servers.</p>
 </section>
-<footer>Synthetic patient: every number above is Risk Continuum engine output for this fictional man, generated __DATE__. Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
+<footer>Synthetic patient: every number above is Risk Continuum engine output for this fictional man, generated __DATE__ from Risk Continuum app commit __APP__ (scenario date __SCENARIO__). Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
 </main>
 <script src="/rcckm-analytics.js" defer></script>
 <script type="application/json" id="demo-data">__DATA__</script>
@@ -258,7 +258,7 @@ def engine_data(app: Path) -> dict:
             "levers": {k: levers[k]["title"] for k in ("bp", "statin")}, "note": a["emr_note"]}
 
 
-def render(d: dict) -> str:
+def render(d: dict, app_commit: str = "unknown") -> str:
     c = d["chart"]
     meds = "; ".join(m.strip().split(" daily")[0] for m in c["medications_raw"].split(";"))
     rep = {"__SBP__": c["sbp"], "__DBP__": c["dbp"], "__MEDS__": html.escape(meds), "__LDL__": c["ldl_c"], "__HDL__": c["hdl_c"],
@@ -266,7 +266,7 @@ def render(d: dict) -> str:
            "__R10__": f"{d['states']['none']['r10']:.1f}", "__R30__": f"{d['states']['none']['r30']:.1f}",
            "__LBP__": html.escape(d["levers"]["bp"]), "__LST__": html.escape(d["levers"]["statin"]),
            "__FBP__": d["states"]["bp"]["fewer"], "__FST__": d["states"]["statin"]["fewer"],
-           "__DATE__": datetime.date.today().strftime("%B %-d, %Y"),
+           "__CASE__": CASE, "__APP__": html.escape(app_commit), "__SCENARIO__": DATE, "__DATE__": datetime.date.today().strftime("%B %-d, %Y"),
            "__DATA__": json.dumps(d, ensure_ascii=False).replace("</", "<\\/")}
     out = TEMPLATE
     for k, v in rep.items():
@@ -277,7 +277,13 @@ def render(d: dict) -> str:
 def main() -> None:
     app = Path(sys.argv[1]).resolve()
     (ROOT / "demo").mkdir(exist_ok=True)
-    (ROOT / "demo" / "index.html").write_text(render(engine_data(app)))
+    # Provenance: the exact app commit the numbers came from, so the page can be traced and re-checked.
+    import subprocess
+    commit = subprocess.run(["git", "-C", str(app), "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True).stdout.strip() or "unknown"
+    dirty = subprocess.run(["git", "-C", str(app), "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
+    if dirty:
+        raise SystemExit("The app checkout has uncommitted changes; refresh the demo from a committed, tested app revision.")
+    (ROOT / "demo" / "index.html").write_text(render(engine_data(app), commit))
     print("Wrote demo/index.html")
 
 

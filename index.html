@@ -65,6 +65,14 @@
     .op { padding: 110px 0 100px; background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .op-film { margin: 44px auto 0; max-width: 1120px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: var(--shadow-lift); border: 1px solid var(--line); }
     .op-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #F8F5F3; }
+    .op-in { margin: 56px auto 0; max-width: 1120px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 32px 36px; }
+    .op-in-h { font-size: 24px; margin: 0 0 6px; }
+    .op-in-sub { color: var(--body); margin: 0 0 22px; max-width: 70ch; }
+    .op-in-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 28px; }
+    .op-in-col h3 { font-size: 16px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+    .op-in-col ul { margin: 0; padding-left: 18px; color: var(--body); font-size: 16px; line-height: 1.55; }
+    .op-in-col:nth-child(2) ul { columns: 2; column-gap: 24px; }
+    @media (max-width: 900px) { .op-in-grid { grid-template-columns: 1fr; } .op-in { padding: 24px 20px; } }
     .op-ch { list-style: none; margin: 22px auto 0; padding: 0; max-width: 1120px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .op-ch button { font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
     .op-ch button:hover, .op-ch button[aria-current="true"] { border-color: var(--accent); color: var(--accent); }
@@ -1530,15 +1538,20 @@ Management Considerations:
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">One paste, everything</span>
-      <h2 class="h2" id="op-h2">The whole chart in. The whole visit out.</h2>
-      <p class="lede">Labs, medicines, problems, DEXA, echo, mammogram, colonoscopy and hepatitis C, pasted at once. Two minutes later: the care a busy visit misses, her 10- and 30-year risk and what would bend it, patient education, every next step with its order attached, today&rsquo;s plan assembled, the note and her roadmap.</p>
+      <h2 class="h2" id="op-h2">Paste what matters. Get the whole visit back.</h2>
+      <p class="lede">You choose what goes in: labs, medicines, problems, reports and imaging, pasted at once. Two minutes later: the care a busy visit misses, her 10- and 30-year risk and what would bend it, patient education, every next step with its order attached, today&rsquo;s plan assembled, the note and her roadmap.</p>
     </div>
     <figure class="op-film reveal">
       <video id="op-video" controls playsinline preload="none" poster="/assets/landing/one-paste-demo.jpg" aria-describedby="op-h2">
         <source src="/assets/landing/one-paste-demo.mp4" type="video/mp4">
       </video>
     </figure>
-    <ol class="op-ch" aria-label="Jump to a part of the film"><li><button type="button" data-t="6"><time>0:06</time>Paste the chart</button></li><li><button type="button" data-t="26"><time>0:26</time>What a visit misses</button></li><li><button type="button" data-t="38"><time>0:38</time>Her risk</button></li><li><button type="button" data-t="40"><time>0:40</time>30-year risk</button></li><li><button type="button" data-t="45"><time>0:45</time>Bend the curve</button></li><li><button type="button" data-t="63"><time>1:03</time>Patient education</button></li><li><button type="button" data-t="76"><time>1:16</time>Action card</button></li><li><button type="button" data-t="91"><time>1:31</time>One click to the plan</button></li><li><button type="button" data-t="96"><time>1:36</time>Today's orders</button></li><li><button type="button" data-t="106"><time>1:46</time>The note</button></li><li><button type="button" data-t="114"><time>1:54</time>Her roadmap</button></li></ol>
+    <ol class="op-ch" aria-label="Jump to a part of the film"><li><button type="button" data-t="6"><time>0:06</time>Paste what matters</button></li><li><button type="button" data-t="30"><time>0:30</time>What a visit misses</button></li><li><button type="button" data-t="43"><time>0:43</time>Her risk</button></li><li><button type="button" data-t="45"><time>0:45</time>30-year risk</button></li><li><button type="button" data-t="50"><time>0:50</time>Bend the curve</button></li><li><button type="button" data-t="69"><time>1:09</time>Patient education</button></li><li><button type="button" data-t="82"><time>1:22</time>Action card</button></li><li><button type="button" data-t="101"><time>1:41</time>One click to the plan</button></li><li><button type="button" data-t="106"><time>1:46</time>Today's orders</button></li><li><button type="button" data-t="115"><time>1:55</time>The note</button></li><li><button type="button" data-t="124"><time>2:04</time>Her roadmap</button></li></ol>
+    <div class="op-in reveal">
+      <h3 class="op-in-h">What to paste</h3>
+      <p class="op-in-sub">Any of these, as Epic SmartPhrase or copied chart text. Repeat results show the trend. Anything left out stays missing and is never read as normal.</p>
+      <div class="op-in-grid"><div class="op-in-col"><h3>Vitals and history</h3><ul><li>Age and sex</li><li>Blood pressure readings (the last few)</li><li>Height, weight, BMI, waist</li><li>Smoking status, pack-years, quit date</li><li>Problem list</li><li>Family history (early heart disease, hip fracture, colorectal cancer)</li><li>Current medications, with start and dose-change dates</li></ul></div><div class="op-in-col"><h3>Labs, with dates</h3><ul><li>Lipid panel</li><li>ApoB</li><li>Lp(a)</li><li>hsCRP</li><li>A1c, fasting glucose, CGM GMI</li><li>Creatinine and eGFR</li><li>Urine albumin/creatinine (UACR)</li><li>Urinalysis RBC</li><li>Potassium, CO2, hemoglobin</li><li>AST, ALT, platelets</li><li>TSH</li><li>NT-proBNP or BNP</li><li>Aldosterone and renin</li><li>25-OH vitamin D, calcium</li><li>Vitamin B12</li><li>Hepatitis C antibody and RNA</li></ul></div><div class="op-in-col"><h3>Reports and imaging</h3><ul><li>Coronary artery calcium (CAC) score</li><li>DEXA, with T-scores and FRAX</li><li>Echocardiogram</li><li>Mammogram (BI-RADS, density, Tyrer-Cuzick)</li><li>Colonoscopy, FIT, stool DNA, CT colonography, sigmoidoscopy</li><li>Aortic ultrasound (AAA)</li></ul></div></div>
+    </div>
   </div>
   <script>
     (() => {

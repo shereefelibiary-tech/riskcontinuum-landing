@@ -55,7 +55,7 @@
     var h = document.documentElement.scrollHeight - innerHeight;
     depth = Math.max(depth, h <= 0 ? 100 : Math.floor(Math.min(100, Math.max(0, scrollY / h * 100)) / 25) * 25);
   }, { passive: true });
-  var sections = ["hero","stats","guidelines","walkthrough","patient-view","trajectory","plan","decide","levels","report","demo","how","who","founder","cta","footer","demo_patient","demo_steps","demo_plan","demo_home","demo_note","demo_cta"];
+  var sections = ["hero","stats","guidelines","walkthrough","patient-view","trajectory","plan","decide","levels","report","demo","how","who","founder","cta","footer","demo_patient","demo_steps","demo_plan","demo_home","demo_note","demo_cta","checks"];
   // The demo page: time until its patient, plan and curve are on screen (a duration only).
   function demoReady() { if (page === "demo" && typeof window.__rcckmDemoReady === "number") track("demo_ready", { page: page, duration_ms: Math.min(3600000, Math.round(window.__rcckmDemoReady / 10) * 10) }); }
   if (page === "demo") { if (typeof window.__rcckmDemoReady === "number") demoReady(); else document.addEventListener("rcckm:demo-ready", demoReady, { once: true }); }
@@ -73,7 +73,7 @@
       try {
         var url = new URL(node.getAttribute("href") || "", location.origin);
         if (url.protocol === "mailto:") action = "contact";
-        else if (url.hostname === "app.riskcontinuum.health") action = url.pathname === "/sign-up" ? "sign_up" : url.pathname === "/sign-in" ? "sign_in" : "open_app";
+        else if (url.hostname === "app.riskcontinuum.health") action = url.pathname === "/sign-up" ? "sign_up" : url.pathname === "/sign-in" ? "sign_in" : url.pathname === "/try" ? "try_demo" : "open_app";
         else if (url.pathname === "/privacy.html") action = "privacy";
         else if (url.pathname === "/terms.html") action = "terms";
         else if (url.origin === location.origin && url.hash) action = "navigate";

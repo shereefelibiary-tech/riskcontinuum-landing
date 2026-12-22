@@ -143,7 +143,7 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
  <h2>See him in the full app.</h2>
  <p>No account needed. It runs on your device.</p>
  <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this case in the app</a>
- <a class="alt" href="https://app.riskcontinuum.health/try?case=featured_silent_progression">See another patient</a>
+ <a class="alt" href="https://app.riskcontinuum.health/try">See 40 more patients</a>
  <p class="own">Ready for your own patient? <a href="https://app.riskcontinuum.health/sign-up">Create a free account</a>. Sign in with an emailed code; chart text is read on your device and never sent to our servers.</p>
 </section>
 <footer>Demo patient: every number above is Risk Continuum engine output for this man, generated __DATE__ from Risk Continuum app commit __APP__ (scenario date __SCENARIO__). Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>

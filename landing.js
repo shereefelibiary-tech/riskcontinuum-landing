@@ -848,7 +848,6 @@ if (typeof document !== "undefined") (function () {
     };
     var defs = mk("defs", {}, svg), lg = mk("linearGradient", { id: "hx-gapfill", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     mk("stop", { offset: 0, "stop-color": "#1E7148", "stop-opacity": ".34" }, lg); mk("stop", { offset: 1, "stop-color": "#1E7148", "stop-opacity": ".06" }, lg);
-    mk("text", { class: "ax", x: G.x0, y: 30 }, svg, "Chance of a heart attack or stroke");
     mk("line", { class: "grid", x1: G.x0, y1: G.top, x2: G.x1, y2: G.top }, svg);
     mk("line", { class: "axis", x1: G.x0, y1: G.base, x2: G.x1, y2: G.base }, svg);
     mk("text", { class: "tick", x: G.x0, y: G.base + 30 }, svg, "Age " + D.age + ", today");

@@ -11,7 +11,7 @@ Writes the generated blocks (<!-- samples:name -->) of index.html and how-it-wor
   trends          a Showcase patient's dated results
   events          every event on one chart, for three Showcase patients
   added checks    one engine line from each of five Showcase patients
-Nothing is typed by hand. --check writes nothing and exits 1 when the site differs from the engine.
+Numbers and statuses are never typed by hand; EVENT_WORDS and LIBRARY_WORDS hold plain wording. --check writes nothing and exits 1 when the site differs from the engine.
 """
 from __future__ import annotations
 
@@ -42,7 +42,66 @@ LAB_NAMES = {"a1c": ("A1c", " %"), "ldl_c": ("LDL-C", " mg/dL"), "apob": ("ApoB"
              "egfr": ("eGFR", ""), "bmi": ("BMI", ""), "lp_a_value": ("Lp(a)", " nmol/L"), "cac": ("CAC", "")}
 SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_discussion", "67M")]
 EVENT_PATIENTS = ["ruth-abramson", "gary-novak", "george-whitaker"]
-LIGHTS = {"act": "Act today", "due": "Due", "info": "Ask", "ok": "Nothing due", "check": "To check", "est": "Estimate", "na": "Doesn't apply"}
+# Plain wording for the site. Each line sits beside the engine line it was written from; the script stops if that line changes.
+EVENT_WORDS = {
+    'ruth-abramson': ('On prednisone for polymyalgia rheumatica for a year. Glucose and BP are up, and bone density is down.', [
+        ('Moderate-intensity statin recommended. Start antihypertensive therapy; home average 137/82 confirms',
+         "Moderate-intensity statin recommended. Start BP medication; home BP averages 137/82."),
+        ('Lower blood pressure: about 3 fewer in 100',
+         'Lowering systolic BP to 120: about 3 fewer in 100.'),
+        ('Stable',
+         'eGFR and UACR stable.'),
+        ('Consider osteoporosis treatment. Osteoporosis, T -2.6 (Left Femoral Neck); FRAX major 22.4%, hip 4.1%',
+         'Osteoporosis on DEXA, T‑score −2.6. Consider treatment.'),
+        ('Breast up to date, next 8/2027; Colorectal up to date, next 1/2028. Dense breast tissue (category C)',
+         'Mammogram and colonoscopy up to date. Dense breast tissue.'),
+        ('No liver action',
+         'No action needed.'),
+        ('',
+         ''),
+    ]),
+    'gary-novak': ('Type 2 diabetes with CKD G3a. NT-proBNP is elevated, which raises concern for pre‑heart failure.', [
+        ('LDL-C 81; target <70. Confirm BP; optimize RAAS if persistent',
+         "LDL-C 81, goal under 70. Confirm BP and optimize treatment if it stays elevated."),
+        ('NT-proBNP elevated: possible pre-HF (stage B)',
+         'NT-proBNP elevated, possible stage B. Echocardiogram if asymptomatic.'),
+        ('SGLT2i recommended unless contraindicated',
+         "SGLT2 inhibitor recommended unless contraindicated."),
+        ('',
+         ''),
+        ('Repeat colonoscopy due. Last colonoscopy 10/2018; repeat was due 10/2025 (as the report recommends)',
+         'Repeat colonoscopy was due October 2025.'),
+        ('Check for liver fibrosis. FIB-4 1.57 → elastography/ELF',
+         'FIB-4 1.57, indeterminate. Elastography or ELF next.'),
+        ('',
+         ''),
+    ]),
+    'george-whitaker': ("Hip fracture two years ago. No DEXA on the chart.", [
+        ('Confirm BP; optimize current therapy if persistent',
+         "Confirm BP and optimize treatment if it stays elevated."),
+        ('Lower blood pressure: about 3 fewer in 100',
+         'Lowering systolic BP to 120: about 3 fewer in 100.'),
+        ('Stable',
+         'eGFR and UACR stable.'),
+        ('Hip or spine fracture on record: confirm, then discuss treatment. A fragility hip or spine fracture is an indication for treatment on its own',
+         "Confirm it was a fragility fracture, then discuss osteoporosis treatment."),
+        ('Colorectal up to date, next 6/2028. Lung screening not checked here (smoking history qualifies, USPSTF 2021)',
+         "Colonoscopy up to date, next June 2028. Smoking history qualifies for lung screening, which isn't assessed here."),
+        ('FIB-4 1.55: low risk of advanced fibrosis',
+         'FIB-4 1.55, low risk of advanced fibrosis.'),
+        ('No aortic ultrasound in this record; ask whether one was done',
+         "No AAA ultrasound on the chart. Ask whether one was done."),
+    ]),
+}
+LIBRARY_WORDS = {
+    'walter-beck': "On aspirin after a GI bleed, and A1c 5.9% on glipizide. Consider deprescribing.",
+    'luis-herrera': 'Prediabetes to type 2 diabetes with albuminuria over eight years.',
+    'denise-carter': 'Four BP medications and potassium 3.2. Not yet screened for primary aldosteronism.',
+    'harold-jennings': "eGFR 24, heavy albuminuria and potassium 5.4. Each kidney medication needs a safety check.",
+    'kevin-moriarty': "Normal liver enzymes, but an indeterminate FIB-4.",
+    'jerome-washington': "A1c 9.8% to 6.4% and UACR 186 to 24 in three years, with 52 lb of weight loss.",
+}
+LIGHTS = {"act": "Act today", "due": "Due", "info": "Ask", "ok": "Nothing due", "check": "To check", "est": "", "na": "Doesn't apply"}
 TREND_PATIENT = "luis-herrera"
 CHECKS = [("kevin-moriarty", "FIB-4"), ("harold-jennings", "→ nephrology"), ("denise-carter", "ldosterone/renin"),
           ("gary-novak", "possible pre-HF"), ("linda-kowalski", "CHA2DS2")]
@@ -200,7 +259,12 @@ def engine(app: Path) -> dict:
             text = ". ".join(x.rstrip(".") for x in parts if x)
             hip = mods[module]["surfaces"]["roadmap"].get("hip_per_100")
             rows.append((name, "check" if tile == "Finding to check" else tabs[key]["light"], "" if tabs[key]["light"] == "na" else text, hip, "10 years, hip"))
-        out["events"].append({"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"], "headline": catalog[pid]["headline"], "rows": rows})
+        headline, words = EVENT_WORDS[pid]
+        for row, (engine_line, _) in zip(rows, words, strict=True):
+            if esc(row[2]) != esc(engine_line):
+                raise SystemExit(f"{pid}, {row[0]}: the engine now says {row[2]!r}. Reword EVENT_WORDS.")
+        rows = [(n, light, said, number, span) for (n, light, _, number, span), (_, said) in zip(rows, words)]
+        out["events"].append({"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"], "headline": headline, "rows": rows})
 
     # Walkthrough
     session = WorksheetSession()
@@ -292,7 +356,7 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         rows_html = ""
         for name, light, text, number, span in p["rows"]:
             num = f'<span class="ev-n"><b>{round(number)}</b> in 100<small>{span}</small></span>' if number else ""
-            rows_html += f'<li class="{light}"><span class="ev-s">{LIGHTS[light]}</span><h3>{name}</h3><p>{esc(text)}</p>{num}</li>'
+            rows_html += f'<li class="{light}">{f'<span class="ev-s">{LIGHTS[light]}</span>' if LIGHTS[light] else ""}<h3>{name}</h3><p>{esc(text)}</p>{num}</li>'
         boards += (f'\n      <div class="ev-board" role="tabpanel" id="ev-p{i}" aria-labelledby="ev-t{i}"{"" if i == 0 else " hidden"}><p class="ev-who">{esc(p["headline"])}</p>'
                    f'<ul class="ev-list">{rows_html}</ul><a class="go" href="https://app.riskcontinuum.health/try?case={p["id"]}">Open {esc(p["name"].split()[0])}&rsquo;s chart</a></div>')
     lib = ""
@@ -301,7 +365,7 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         first, last = s["points"][0], s["points"][-1]
         lib += (f'\n      <li><a href="https://app.riskcontinuum.health/try?case={p["id"]}"><span class="lib-who">{esc(p["name"])}, {p["age"]}</span>'
                 f'<span class="lib-num">{s["label"]} <b>{first[1]:g}</b> to <b>{last[1]:g}</b> <small>{esc(s["unit"])}</small></span>'
-                f'<span class="lib-yrs">{first[0][:4]} to {last[0][:4]}</span><span class="lib-story">{esc(p["headline"])}</span></a></li>')
+                f'<span class="lib-yrs">{first[0][:4]} to {last[0][:4]}</span><span class="lib-story">{esc(LIBRARY_WORDS[p["id"]])}</span></a></li>')
     return {
         "index.html": {
             "events": f'<div class="ev-tabs" role="tablist" aria-label="Demo patients">{tabs_html}</div>{boards}\n      ',

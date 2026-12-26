@@ -360,7 +360,7 @@ button.lever:active { transform: scale(.97); }
 .rk-curve { width: 100%; max-width: 640px; display: block; margin: 6px 0 0; }
 .rk-cap { font-size: 13px; color: var(--muted); margin: 2px 0 14px; }
 .rk-list { border-top: 1px solid var(--line); }
-.rk-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 64px; gap: 12px; align-items: center; width: 100%; padding: 13px 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.rk-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 13px 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .rk-chk { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--muted); }
 .rk-row.on .rk-chk { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px #fff; }
 .rk-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }

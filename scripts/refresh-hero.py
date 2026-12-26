@@ -106,6 +106,19 @@ def noscript_summary(v: dict) -> str:
             f"and {both['plan100']} in 100 with blood pressure at goal and a statin, if treatment is kept up.")
 
 
+def today_curve(v: dict) -> str:
+    """Today's path as shipped in the HTML, so the graph is never blank. Same geometry as landing.js."""
+    s, x0, x1, base, top = v["states"]["none"], 56, 590, 372, 76
+    xm, y1, y2 = x0 + (x1 - x0) / 3, base - (base - top) * s["r10"] / s["r30"], top
+    a1, a2, c = x0 + (xm - x0) * .4, x0 + (xm - x0) * .72, y1 + (base - y1) * .35
+    a4, c4 = x1 - (x1 - xm) * .33, y2 + (y1 - y2) * .45
+    path = f"M{x0} {base} C {a1:.1f} {base}, {a2:.1f} {c:.1f}, {xm:.1f} {y1:.1f} C {2 * xm - a2:.1f} {2 * y1 - c:.1f}, {a4:.1f} {c4:.1f}, {x1} {y2}"
+    return (f'<line class="axis" x1="{x0}" y1="{base}" x2="{x1}" y2="{base}"/><text class="tick" x="{x0}" y="{base + 30}">Age {v["age"]}, today</text>'
+            f'<text class="tick" x="{x1}" y="{base + 30}" text-anchor="end">Age {v["age"] + 30}</text><path class="today" d="{path}"/>'
+            f'<circle cx="{x1}" cy="{y2}" r="9" fill="#861327"/><text class="val r" x="{x1 + 20}" y="{y2 + 15}">{s["now100"]}%</text>'
+            f'<text class="lbl r" x="{x1 + 22}" y="{y2 + 38}">today&rsquo;s path</text>')
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("app", type=Path, help="Path to a checkout of rcckm-nextjs-preview")
@@ -122,6 +135,9 @@ def main() -> None:
     text, count = re.subn(r'(<p class="hx-noscript">).*?(</p>)', lambda m: m.group(1) + noscript_summary(values) + m.group(2), text, flags=re.S)
     if count != 1:
         raise SystemExit("index.html must hold exactly one hx-noscript paragraph.")
+    text, count = re.subn(r'(<svg id="hx-curve"[^>]*>).*?(</svg>)', lambda m: m.group(1) + today_curve(values) + m.group(2), text, flags=re.S)
+    if count != 1:
+        raise SystemExit("index.html must hold exactly one hx-curve graph.")
     page.write_text(text, encoding="utf-8")
     print(json.dumps({k: values[k] for k in ("age", "facts")}), json.dumps(values["states"]["both"]))
 

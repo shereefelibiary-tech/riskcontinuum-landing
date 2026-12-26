@@ -838,7 +838,7 @@ if (typeof document !== "undefined") (function () {
     });
 
     /* The curve: today's path and the plan's, age today to age +30. */
-    var svg = document.getElementById("hx-curve");
+    var svg = document.getElementById("hx-curve"); svg.textContent = "";  // the page ships today's curve; redraw it live
     var G = { x0: 56, x1: 590, base: 372, top: 76 }; G.xm = G.x0 + (G.x1 - G.x0) / 3;
     var y = function (r) { return G.base - (G.base - G.top) * r / S.none.r30; };
     var seg = function (y1, y2) {
@@ -857,7 +857,7 @@ if (typeof document !== "undefined") (function () {
     var gap = mk("path", { class: "gap", d: "", opacity: 0 }, svg);
     var tp = mk("path", { class: "today", d: today }, svg);
     var pp = mk("path", { class: "plan", d: today, opacity: 0 }, svg);
-    var tl = mk("g", { opacity: 0 }, svg);
+    var tl = mk("g", {}, svg);
     mk("circle", { cx: G.x1, cy: n(T.y2), r: 9, fill: "#861327" }, tl);
     mk("text", { class: "val r", x: G.x1 + 20, y: n(T.y2 + 15) }, tl, S.none.now100 + "%");
     mk("text", { class: "lbl r", x: G.x1 + 22, y: n(T.y2 + 38) }, tl, "today’s path");
@@ -960,16 +960,13 @@ if (typeof document !== "undefined") (function () {
       go(keyOf());
     };
 
-    /* The orchestration: read the chart, apply the guidelines, draw today, build the plan. */
-    var len = tp.getTotalLength();
+    /* The orchestration: show today, then build the plan. */
     var reset = function () {
       stop(); auto = true; on.bp = on.statin = false;
       Object.keys(chipEls).forEach(function (id) { chipEls[id].setAttribute("aria-pressed", "false"); });
       [].forEach.call(facts.children, function (li) { li.classList.remove("hx-on"); });
-      [].forEach.call(steps.children, function (li) { li.classList.remove("hx-on", "lit"); });
+      [].forEach.call(steps.children, function (li) { li.classList.remove("hx-on"); });
       people.forEach(function (p) { p.classList.remove("risk", "saved"); });
-      tp.style.transition = "none"; tp.style.strokeDasharray = len; tp.style.strokeDashoffset = reduced ? 0 : len;
-      tl.setAttribute("opacity", reduced ? 1 : 0);
       cur = { y1: T.y1, y2: T.y2, v: S.none.now100 }; lastKey = "none";
       [pp, pd, pl, gap, run].forEach(function (e) { e.setAttribute("opacity", 0); });
       win.innerHTML = ""; count.innerHTML = ""; ten.innerHTML = ""; stage.classList.remove("won");
@@ -977,26 +974,15 @@ if (typeof document !== "undefined") (function () {
     // A visitor who takes over mid-sequence gets the baseline at once: facts, steps, today's curve and people.
     var reveal = function () {
       [].forEach.call(facts.children, function (li) { li.classList.add("hx-on"); });
-      [].forEach.call(steps.children, function (li) { li.classList.add("hx-on"); li.classList.remove("lit"); });
-      tp.style.transition = "none"; tp.style.strokeDashoffset = 0;
-      tl.setAttribute("opacity", 1);
+      [].forEach.call(steps.children, function (li) { li.classList.add("hx-on"); });
       people.forEach(function (p, idx) { if (idx < S.none.now100) p.classList.add("risk"); });
       if (lastKey === "none" && !on.bp && !on.statin) paint(S.none, "none");
     };
+    // Today's picture is on screen from the start; only the plan is animated.
     var play = function () {
-      reset();
-      [].forEach.call(facts.children, function (li, k) { later(250 + k * 110, function () { li.classList.add("hx-on"); }); });
-      [].forEach.call(steps.children, function (li, k) {
-        later(800 + k * 230, function () { li.classList.add("hx-on", "lit"); });
-        later(1500 + k * 230, function () { li.classList.remove("lit"); });
-      });
-      later(1500, function () {
-        void tp.getBoundingClientRect(); tp.style.transition = "stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)"; tp.style.strokeDashoffset = 0;
-        people.forEach(function (p, idx) { if (idx < S.none.now100) later(idx * 26, function () { p.classList.add("risk"); }); });
-      });
-      later(2500, function () { tl.style.transition = "opacity .5s ease"; tl.setAttribute("opacity", 1); paint(S.none, "none"); });
-      later(3600, function () { if (auto) toggle("bp"); });
-      later(5400, function () { if (auto) toggle("statin"); });
+      reset(); reveal();
+      later(1300, function () { if (auto) toggle("bp"); });
+      later(3100, function () { if (auto) toggle("statin"); });
     };
     document.getElementById("hx-replay").addEventListener("click", play);
     play();

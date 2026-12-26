@@ -101,8 +101,8 @@ def engine_values(app: Path) -> dict:
 
 def noscript_summary(v: dict) -> str:
     now, both = v["states"]["none"], v["states"]["both"]
-    return (f"A {v['age']}-year-old with treated high blood pressure and protein in his urine: in the model, "
-            f"{now['now100']} in 100 people like him have a heart attack or stroke over 30 years on today&rsquo;s path, "
+    return (f"A {v['age']}-year-old with treated high blood pressure and protein in the urine: in the model, "
+            f"{now['now100']} in 100 similar people have a heart attack or stroke over 30 years on today&rsquo;s path, "
             f"and {both['plan100']} in 100 with blood pressure at goal and a statin, if treatment is kept up.")
 
 

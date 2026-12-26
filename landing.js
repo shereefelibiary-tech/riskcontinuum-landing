@@ -878,7 +878,7 @@ if (typeof document !== "undefined") (function () {
       var c = mk("circle", { cx: 0, cy: 0, r: 5, fill: d[2] }, spark); c.style.setProperty("--dx", d[0] + "px"); c.style.setProperty("--dy", d[1] + "px");
     });
 
-    /* What he sees: 100 people like him. */
+    /* What he sees: 100 similar people. */
     var ppl = document.getElementById("hx-people"), people = [];
     for (var i = 0; i < 100; i++) {
       var cx = 15 + (i % 10) * 30, cy = 6 + Math.floor(i / 10) * 33;
@@ -910,16 +910,16 @@ if (typeof document !== "undefined") (function () {
         p.classList.toggle("risk", idx >= st.fewer && idx < st.now100);
       });
       ppl.setAttribute("aria-label", key === "none"
-        ? st.now100 + " of 100 people like him have a heart attack or stroke over 30 years on today's path."
+        ? st.now100 + " of 100 similar people have a heart attack or stroke over 30 years on today's path."
         : st.plan100 + " of 100 with the plan, " + st.fewer + " fewer than today's " + st.now100 + ".");
       count.innerHTML = key === "none"
         ? "<b class=\"r\">" + st.now100 + "</b> in 100 have a heart attack or stroke on today&rsquo;s path."
         : "<b class=\"g\">" + st.fewer + "</b> fewer. <b class=\"r\">" + st.plan100 + "</b> in 100 with the plan, down from " + st.now100 + ".";
-      if (key === "none") { win.innerHTML = "<span class=\"idle\">Tap an option to see what it changes for him.</span>"; win.classList.remove("pop"); }
+      if (key === "none") { win.innerHTML = "<span class=\"idle\">Tap an option to see what it changes for the patient.</span>"; win.classList.remove("pop"); }
       else {
         win.innerHTML = "<span class=\"big\"></span><span class=\"rng\"></span>";
         win.querySelector(".big").textContent = "About " + st.fewer + " fewer in 100";
-        win.querySelector(".rng").textContent = "people like him over 30 years (" + st.fewer_lo + " to " + st.fewer_hi + ")";
+        win.querySelector(".rng").textContent = "similar people over 30 years (" + st.fewer_lo + " to " + st.fewer_hi + ")";
         win.classList.remove("pop"); void win.offsetWidth; win.classList.add("pop");
       }
       stage.classList.toggle("won", key === "both");

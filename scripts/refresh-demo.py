@@ -24,7 +24,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <title>A 57-year-old in your clinic today · Risk Continuum</title>
 <meta name="description" content="57, BP 142/86, LDL-C 126, A1c 6.0%: what do today's guidelines say? A demo patient, run through Risk Continuum.">
 <meta property="og:title" content="57, BP 142/86, LDL-C 126, A1c 6.0%: what do today's guidelines say?">
-<meta property="og:description" content="Tap a treatment and watch his 30-year risk bend. Demo patient; every number is Risk Continuum engine output.">
+<meta property="og:description" content="Tap a treatment and watch the 30-year risk bend. Demo patient; every number is Risk Continuum engine output.">
 <link rel="canonical" href="https://riskcontinuum.health/demo/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riskcontinuum.health/demo/">
@@ -100,7 +100,7 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 <main class="wrap">
 <section data-analytics-section="demo_patient">
  <h1>A 57-year-old man in your clinic today.</h1>
- <p class="lede">What do today's guidelines say about him, and what would a plan change? Everything below is Risk Continuum's own output for this patient.</p>
+ <p class="lede">What do today's guidelines say about this patient, and what would a plan change? Everything below is Risk Continuum's own output for this patient.</p>
  <div class="card" style="margin-top:16px"><dl class="chart">
   <dt>Blood pressure</dt><dd>__SBP__/__DBP__ on __MEDS__</dd>
   <dt>Cholesterol</dt><dd>LDL-C __LDL__, HDL-C __HDL__, TG __TG__ mg/dL</dd>
@@ -110,14 +110,14 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 </section>
 <section data-analytics-section="demo_plan" class="demo">
  <h2>What if&hellip;</h2>
- <p class="lede" style="margin:-4px 0 14px">His chance of a heart attack or stroke: __R30__% over 30 years (__R10__% over 10, Intermediate). Tap a treatment to see what it could change.</p>
+ <p class="lede" style="margin:-4px 0 14px">Chance of a heart attack or stroke: __R30__% over 30 years (__R10__% over 10, Intermediate). Tap a treatment to see what it could change.</p>
  <div class="chips" role="group" aria-label="Choose treatments">
   <button class="chip" type="button" data-k="bp" aria-pressed="false"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>__LBP__ <small>&minus;__FBP__ in 100</small></button>
   <button class="chip" type="button" data-k="statin" aria-pressed="false"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>__LST__ <small>&minus;__FST__ in 100</small></button>
  </div>
  <div class="card" style="padding:14px 10px 12px">
   <svg class="curve" id="curve" viewBox="0 0 360 230" role="img" aria-label="30-year chance of a heart attack or stroke, today's path and with the plan"></svg>
-  <div class="count" aria-live="polite"><b id="count">Tap a treatment</b><span id="countsub">to see how many of 100 men like him it could spare over 30 years</span></div>
+  <div class="count" aria-live="polite"><b id="count">Tap a treatment</b><span id="countsub">to see how many of 100 similar men it could spare over 30 years</span></div>
  </div>
  <p class="hint">PREVENT 30-year estimates, modeled, if treatment is kept up.</p>
  <div style="height:18px"></div>
@@ -128,11 +128,11 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 </section>
 <section data-analytics-section="demo_steps">
  <h2>Risk Continuum's starting point</h2>
- <p class="lede" style="margin:-4px 0 12px">The guideline-based plan for him, one line per area. Tap "Why?" for the guideline behind each line.</p>
+ <p class="lede" style="margin:-4px 0 12px">The guideline-based plan for this patient, one line per area. Tap "Why?" for the guideline behind each line.</p>
  <ol class="steps" id="steps"></ol>
 </section>
 <section data-analytics-section="demo_home">
- <h2>What he takes home</h2>
+ <h2>What the patient takes home</h2>
  <div class="home"><p class="big" id="home1"></p><div class="people" id="people" aria-hidden="true"></div><p style="font-size:15px;color:var(--muted)" id="home2"></p></div>
 </section>
 <section data-analytics-section="demo_note">
@@ -140,13 +140,13 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
  <details class="notebox"><summary>Show the EMR note</summary><pre class="note" id="note"></pre></details>
 </section>
 <section class="cta" data-analytics-section="demo_cta">
- <h2>See him in the full app.</h2>
+ <h2>See this patient in the full app.</h2>
  <p>No account needed. It runs on your device.</p>
  <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this case in the app</a>
  <a class="alt" href="https://app.riskcontinuum.health/try">See 40 more patients</a>
  <p class="own">Ready for your own patient? <a href="https://app.riskcontinuum.health/sign-up">Create a free account</a>. Sign in with an emailed code; chart text is read on your device and never sent to our servers.</p>
 </section>
-<footer>Demo patient: every number above is Risk Continuum engine output for this man, generated __DATE__ from Risk Continuum app commit __APP__ (scenario date __SCENARIO__). Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
+<footer>Demo patient: every number above is Risk Continuum engine output for this patient, generated __DATE__ from Risk Continuum app commit __APP__ (scenario date __SCENARIO__). Decision support for clinicians; it does not replace clinical judgment. <a href="/methods.html">Methods &amp; evidence</a></footer>
 </main>
 <script src="/rcckm-analytics.js" defer></script>
 <script type="application/json" id="demo-data">__DATA__</script>
@@ -195,8 +195,8 @@ function draw(key){
   '<text x="'+(X(30)+8)+'" y="'+(Math.max(Y(pl.r30),Y(now.r30)+44)+22)+'" font-size="11.5" fill="#1E7148" font-weight="600">with the plan</text>'; }
  svg.innerHTML=t;
  var c=document.getElementById('count'), cs=document.getElementById('countsub');
- if(on){c.textContent='About '+pl.fewer+' fewer in 100'; cs.textContent='men like him over 30 years ('+pl.lo+' to '+pl.hi+')';}
- else {c.textContent='Tap a treatment'; cs.textContent='to see how many of 100 men like him it could spare over 30 years';}
+ if(on){c.textContent='About '+pl.fewer+' fewer in 100'; cs.textContent='similar men over 30 years ('+pl.lo+' to '+pl.hi+')';}
+ else {c.textContent='Tap a treatment'; cs.textContent='to see how many of 100 similar men it could spare over 30 years';}
  var h1=document.getElementById('home1'), h2=document.getElementById('home2'), ppl=document.getElementById('people');
  var saved=on?pl.fewer:0, hit=now.now100;
  h1.textContent=on?('Out of 100 men like you, about '+now.now100+' have a heart attack or stroke in the next 30 years. With your plan, about '+pl.plan100+'.'):('Out of 100 men like you, about '+now.now100+' have a heart attack or stroke in the next 30 years.');

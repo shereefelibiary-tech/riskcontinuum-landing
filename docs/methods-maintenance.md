@@ -1,6 +1,18 @@
 # Methods and evidence: maintenance
 
-Version 1.8 describes application revision
+Version 2.0 describes application revision
+`3f14b8f348088bc847e78999eeb488df1fbe1bd6` (production, December 26, 2026).
+Tests: 15,697 passed, 8 expected failures (known chart-reading misses); 1,260
+clinical output cases. Full checks are now recorded on each application pull
+request rather than in a GitHub run. It adds the single-actionable-signal rule
+(Level 2A), incomplete Level wording, kidney medicines shown alone, the
+prevention checklist and diagnosis confirmation. RSS weights are unchanged.
+
+To refresh: set `ENGINE_REVISION` in `scripts/refresh-methods-data.py`, run it,
+edit the prose, update the evidence register, then run
+`scripts/build-methods-pdf.py`.
+
+Version 1.8 described application revision
 `074c94ebb1c3dbdba21773916d79d800267733e9` (production, November 30, 2026),
 tested in CI run `46347651373`: 7,139 tests passed, 185 skipped on each
 platform; snapshots unchanged; on-device parity 116 journeys, 1,624 responses,

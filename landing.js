@@ -42,103 +42,90 @@
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 
-  /* 2. Trajectory: the engine's dated results for this demo patient (Feb 2024, Jun 2025, Sep 2026). */
+  /* 2. Trajectory: one Showcase patient's dated results, from the engine. */
   (function () {
     if (!document.getElementById("sparks")) return;
-  var XS = [0, 483 / 946, 1];
-  var TRENDS = [
-    { label: "LDL-C", unit: "mg/dL", pts: [91, 105, 122], delta: "+31 mg/dL over 31 months", badge: "Worsening" },
-    { label: "Triglycerides", unit: "mg/dL", pts: [107, 135, 168], delta: "+61 mg/dL over 31 months", badge: "Worsening" },
-    { label: "Systolic BP", unit: "mmHg", pts: [112, 120, 128], delta: "+16 mmHg over 31 months", badge: "Worsening" },
-    { label: "Weight", unit: "lb", pts: [152, 169, 184], delta: "+32 lb over 31 months", badge: "Rising", neutral: true },
-    { label: "eGFR", unit: "mL/min/1.73m\u00b2", pts: [104, 96, 88], delta: "\u221216 over 31 months", badge: "Worsening" },
-    { label: "UACR", unit: "mg/g", pts: [4, 8, 12], delta: "+8 mg/g over 31 months", badge: "Worsening" }
-  ];
-  var sparks = document.getElementById("sparks"), sparkEls = [];
-  TRENDS.forEach(function (t, idx) {
-    var d = document.createElement("div");
-    d.className = "spark reveal" + (t.neutral ? " up-good" : "");
-    var lo = Math.min.apply(null, t.pts), hi = Math.max.apply(null, t.pts), pad = (hi - lo) * 0.18 || 1;
-    var pts = t.pts.map(function (v, i) { return [6 + XS[i] * 188, 50 - ((v - lo + pad) / (hi - lo + 2 * pad)) * 44]; });
-    var dPath = "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L");
-    var col = t.neutral ? "#9C8D90" : "#861327", gid = "sg" + idx;
-    d.innerHTML = '<div class="spark-top"><span>' + t.label + '</span><i class="badge' + (t.neutral ? " neutral" : "") + '">' + t.badge + '</i></div>' +
-      '<div class="spark-val"><span class="num">' + t.pts[0] + '</span><small>' + t.unit + '</small></div>' +
-      '<svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".28"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>' +
-      '<path class="ar" fill="url(#' + gid + ')" d="' + dPath + ' L194,56 L6,56 Z" opacity="0"/>' +
-      '<path class="ln" d="' + dPath + '"/></svg>' +
-      '<div class="delta">' + t.delta + '</div>';
-    sparks.appendChild(d);
-    io.observe(d);
-    sparkEls.push({ el: d, t: t });
-  });
-  function drawSpark(s, delay) {
-    var ln = s.el.querySelector("path.ln"), ar = s.el.querySelector("path.ar"), num = s.el.querySelector(".num");
-    var L = ln.getTotalLength();
-    ln.style.strokeDasharray = L; ln.style.strokeDashoffset = reduced ? 0 : L;
-    if (reduced) { ar.setAttribute("opacity", 1); num.textContent = s.t.pts[2]; return; }
-    setTimeout(function () {
-      ln.style.transition = "stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)"; ln.style.strokeDashoffset = 0;
-      setTimeout(function () { ar.style.transition = "opacity .8s"; ar.setAttribute("opacity", 1); }, 900);
-      tween(s.t.pts[0], s.t.pts[2], 1600, function (v) { num.textContent = Math.round(v); });
-    }, delay);
-  }
-  var a1c = document.getElementById("a1c-chart");
-  function buildA1c() {
-    var W = Math.max(300, Math.round(a1c.getBoundingClientRect().width) || 520), H = W < 420 ? 230 : 250, L = 46, R = 12, T = 30, B = 40, lo = 5.0, hi = 6.7;
-    a1c.setAttribute("viewBox", "0 0 " + W + " " + H);
-    function x(f) { return L + f * (W - L - R); }
-    function y(v) { return H - B - ((v - lo) / (hi - lo)) * (H - T - B); }
-    var vals = [5.2, 5.7, 6.1], dates = ["Feb 2024", "Jun 2025", "Sep 2026"], h = "";
-    [[5.7, "Prediabetes 5.7%"], [6.5, "Diabetes 6.5%"]].forEach(function (r) {
-      h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(r[0]) + '" y2="' + y(r[0]) + '" stroke="#861327" stroke-opacity=".45" stroke-dasharray="4 5"/>';
-      h += '<text x="' + (W - R) + '" y="' + (y(r[0]) - 7) + '" font-size="13" text-anchor="end" fill="#861327" fill-opacity=".85">' + r[1] + '</text>';
+    var TREND = JSON.parse(document.getElementById("trend-data").textContent), MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var DIR = { worsening: "Worsening", improving: "Improving", stable: "Stable", mixed: "Variable", increasing: "Rising", decreasing: "Falling" };
+    var bySeries = {}; TREND.series.forEach(function (t) { bySeries[t.key] = t; });
+    function when(d) { return MON[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
+    function xs(t) { var a = Date.parse(t.points[0].date), z = Date.parse(t.points[t.points.length - 1].date); return t.points.map(function (p) { return (Date.parse(p.date) - a) / (z - a); }); }
+    function signed(v) { return (v < 0 ? "\u2212" : "+") + Math.abs(+v.toFixed(1)); }
+    var sparks = document.getElementById("sparks"), sparkEls = [];
+    ["egfr", "a1c", "triglycerides", "ldl_c", "sbp", "weight"].forEach(function (k, idx) {
+      var t = bySeries[k]; if (!t) return;
+      var vals = t.points.map(function (p) { return p.value; }), X = xs(t), last = vals[vals.length - 1], quiet = t.direction !== "worsening" && t.direction !== "mixed";
+      var d = document.createElement("div");
+      d.className = "spark reveal" + (quiet ? " up-good" : "");
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.18 || 1;
+      var pts = vals.map(function (v, i) { return [6 + X[i] * 188, 50 - ((v - lo + pad) / (hi - lo + 2 * pad)) * 44]; });
+      var dPath = "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L");
+      var col = quiet ? "#9C8D90" : "#861327", gid = "sg" + idx;
+      d.innerHTML = '<div class="spark-top"><span>' + t.label + '</span><i class="badge' + (quiet ? " neutral" : "") + '">' + (DIR[t.direction] || "") + '</i></div>' +
+        '<div class="spark-val"><span class="num">' + last + '</span><small>' + t.unit + '</small></div>' +
+        '<svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".28"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>' +
+        '<path class="ar" fill="url(#' + gid + ')" d="' + dPath + ' L194,56 L6,56 Z" opacity="0"/><path class="ln" d="' + dPath + '"/></svg>' +
+        '<div class="delta">' + signed(t.absolute_change) + " since " + when(t.points[0].date) + '</div>';
+      sparks.appendChild(d); io.observe(d);
+      sparkEls.push({ el: d, first: vals[0], last: last, dp: last % 1 ? 1 : 0 });
     });
-    [5.2, 5.8, 6.4].forEach(function (v) { h += '<text x="' + (L - 10) + '" y="' + (y(v) + 4) + '" font-size="13" text-anchor="end" fill="#6F6064">' + v.toFixed(1) + '%</text>'; });
-    var p = vals.map(function (v, i) { return [x(XS[i]), y(v)]; });
-    var d = "M" + p.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" L");
-    h += '<defs><linearGradient id="a1cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#861327" stop-opacity=".3"/><stop offset="1" stop-color="#861327" stop-opacity="0"/></linearGradient></defs>';
-    h += '<path class="ar" d="' + d + ' L' + p[2][0] + ',' + (H - B) + ' L' + p[0][0] + ',' + (H - B) + ' Z" fill="url(#a1cg)" opacity="0"/>';
-    h += '<path class="ln" d="' + d + '" fill="none" stroke="#861327" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-    p.forEach(function (q, i) {
-      var anchor = i === 0 ? "start" : i === 2 ? "end" : "middle";
-      h += '<g class="pt" opacity="0"><circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (i === 2 ? 6 : 4.5) + '" fill="#861327"/>' +
-        '<text x="' + q[0] + '" y="' + (q[1] - 14) + '" font-size="16" font-weight="700" text-anchor="' + anchor + '" fill="#1D1416">' + vals[i].toFixed(1) + '%</text>' +
-        '<text x="' + q[0] + '" y="' + (H - 12) + '" font-size="13" text-anchor="' + anchor + '" fill="#6F6064">' + dates[i] + '</text></g>';
+    function drawSpark(s, delay) {
+      var ln = s.el.querySelector("path.ln"), ar = s.el.querySelector("path.ar"), num = s.el.querySelector(".num"), L = ln.getTotalLength();
+      ln.style.strokeDasharray = L; ln.style.strokeDashoffset = reduced ? 0 : L;
+      if (reduced) { ar.setAttribute("opacity", 1); return; }
+      setTimeout(function () {
+        ln.style.transition = "stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)"; ln.style.strokeDashoffset = 0;
+        setTimeout(function () { ar.style.transition = "opacity .8s"; ar.setAttribute("opacity", 1); }, 900);
+        tween(s.first, s.last, 1600, function (v) { num.textContent = v.toFixed(s.dp); });
+      }, delay);
+    }
+    var big = document.getElementById("big-chart"), BIG = bySeries.uacr, BX = xs(BIG), drawn = false;
+    function build() {
+      var W = Math.max(280, Math.round(big.getBoundingClientRect().width) || 520), H = W < 420 ? 230 : 250, L = 46, R = 20, T = 34, B = 40, hi = 180;
+      big.setAttribute("viewBox", "0 0 " + W + " " + H);
+      function x(f) { return L + f * (W - L - R); }
+      function y(v) { return H - B - (v / hi) * (H - T - B); }
+      var h = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(30) + '" y2="' + y(30) + '" stroke="#861327" stroke-opacity=".5" stroke-dasharray="4 5"/>' +
+        '<text x="' + (W - R) + '" y="' + (y(30) + 18) + '" font-size="13" text-anchor="end" fill="#861327">Albuminuria: 30 and up</text>';
+      [0, 60, 120, 180].forEach(function (v) { h += '<text x="' + (L - 10) + '" y="' + (y(v) + 4) + '" font-size="13" text-anchor="end" fill="#6F6064">' + v + '</text>'; });
+      var p = BIG.points.map(function (q, i) { return [x(BX[i]), y(q.value)]; }), n = p.length - 1;
+      var d = "M" + p.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" L");
+      h += '<path class="ar" d="' + d + ' L' + p[n][0] + ',' + (H - B) + ' L' + p[0][0] + ',' + (H - B) + ' Z" fill="#861327" fill-opacity=".1" opacity="0"/>' +
+        '<path class="ln" d="' + d + '" fill="none" stroke="#861327" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+      p.forEach(function (q, i) {
+        var anchor = i === 0 ? "start" : i === n ? "end" : "middle";
+        h += '<g class="pt" opacity="0"><circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (i === n ? 6 : 4.5) + '" fill="#861327"/>' +
+          '<text x="' + q[0] + '" y="' + (q[1] - 14) + '" font-size="16" font-weight="700" text-anchor="' + anchor + '" fill="#1D1416">' + BIG.points[i].value + '</text>' +
+          (i === 0 || i === n || (i === 2 && W > 420) ? '<text x="' + q[0] + '" y="' + (H - 12) + '" font-size="13" text-anchor="' + anchor + '" fill="#6F6064">' + when(BIG.points[i].date) + '</text>' : "") + '</g>';
+      });
+      big.innerHTML = h;
+      if (drawn) { big.querySelector("path.ar").setAttribute("opacity", 1); big.querySelectorAll("g.pt").forEach(function (g) { g.setAttribute("opacity", 1); }); }
+    }
+    build();
+    onView(sparks, function (v) {
+      if (!v || drawn) return;
+      drawn = true;
+      var ln = big.querySelector("path.ln"), ar = big.querySelector("path.ar"), pts = big.querySelectorAll("g.pt"), L = ln.getTotalLength();
+      sparkEls.forEach(function (s, i) { drawSpark(s, 300 + i * 160); });
+      if (reduced) { ar.setAttribute("opacity", 1); pts.forEach(function (g) { g.setAttribute("opacity", 1); }); return; }
+      ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L;
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        ln.style.transition = "stroke-dashoffset 2s cubic-bezier(.4,0,.2,1)"; ln.style.strokeDashoffset = 0;
+        pts.forEach(function (g, i) { setTimeout(function () { g.style.transition = "opacity .4s"; g.setAttribute("opacity", 1); }, BX[i] * 1900); });
+        setTimeout(function () { ar.style.transition = "opacity 1s"; ar.setAttribute("opacity", 1); }, 1200);
+      }); });
+    }, 0.2);
+    var lastW = window.innerWidth, rsz = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(rsz);
+      rsz = setTimeout(function () { if (Math.abs(window.innerWidth - lastW) < 40) return; lastW = window.innerWidth; build(); }, 200);
     });
-    a1c.innerHTML = h;
-  }
-  buildA1c();
-  function drawA1c() {
-    var ln = a1c.querySelector("path.ln"), ar = a1c.querySelector("path.ar"), pts = a1c.querySelectorAll("g.pt");
-    var L = ln.getTotalLength();
-    ln.style.strokeDasharray = L; ln.style.strokeDashoffset = reduced ? 0 : L;
-    if (reduced) { ar.setAttribute("opacity", 1); pts.forEach(function (g) { g.setAttribute("opacity", 1); }); return; }
-    requestAnimationFrame(function () { requestAnimationFrame(function () {
-      ln.style.transition = "stroke-dashoffset 2s cubic-bezier(.4,0,.2,1)"; ln.style.strokeDashoffset = 0;
-      pts.forEach(function (g, i) { setTimeout(function () { g.style.transition = "opacity .4s"; g.setAttribute("opacity", 1); }, XS[i] * 1900); });
-      setTimeout(function () { ar.style.transition = "opacity 1s"; ar.setAttribute("opacity", 1); }, 1200);
-    }); });
-  }
-  var trajDone = false;
-  onView(sparks, function (v) {
-    if (v && !trajDone) { trajDone = true; drawA1c(); sparkEls.forEach(function (s, i) { drawSpark(s, 300 + i * 160); }); }
-  }, 0.2);
-  var lastW = window.innerWidth, rsz = null;
-  window.addEventListener("resize", function () {
-    clearTimeout(rsz);
-    rsz = setTimeout(function () {
-      if (Math.abs(window.innerWidth - lastW) < 40) return;
-      lastW = window.innerWidth;
-      buildA1c(); if (trajDone) { var ln = a1c.querySelector("path.ln"), ar = a1c.querySelector("path.ar"); ln.style.strokeDasharray = "none"; ar.setAttribute("opacity", 1); a1c.querySelectorAll("g.pt").forEach(function (g) { g.setAttribute("opacity", 1); }); }
-    }, 200);
-  });
   })();
 
   /* 2b. Risk Signal Score tower: engine contributors; each block falls in from the top and lands on the stack. */
   (function () {
     if (!document.getElementById("tower")) return;
-  var RSS = [{"name": "52F · Level 3B", "score": 12, "label": "Low", "items": [{"label": "A1c 6.1%", "sub": "", "tag": "A1c 6.1%", "pts": 2, "color": "#7C3AED"}, {"label": "Reproductive history", "sub": "", "tag": "Reproductive history", "pts": 2, "color": "#C2410C"}, {"label": "Triglycerides 168 mg/dL", "sub": "", "tag": "TG 168 mg/dL", "pts": 4, "color": "#2F5F8F"}, {"label": "ApoB 92 mg/dL", "sub": "", "tag": "ApoB 92 mg/dL", "pts": 4, "color": "#D97706"}]}, {"name": "67M · Level 5", "score": 55, "label": "High", "items": [{"label": "A1c 5.9%", "sub": "", "tag": "A1c 5.9%", "pts": 2, "color": "#7C3AED"}, {"label": "Triglycerides 190 mg/dL", "sub": "", "tag": "TG 190 mg/dL", "pts": 4, "color": "#2F5F8F"}, {"label": "Blood pressure, 126/74 mmHg; treated", "sub": "", "tag": "126/74 mmHg; treated", "pts": 3, "color": "#2563EB"}, {"label": "Lp(a) 210.0 nmol/L", "sub": "", "tag": "Lp(a) 210.0 nmol/L", "pts": 8, "color": "#4F46E5"}, {"label": "ApoB 102 mg/dL", "sub": "", "tag": "ApoB 102 mg/dL", "pts": 8, "color": "#D97706"}, {"label": "Coronary calcium 420", "sub": "", "tag": "CAC 420", "pts": 30, "color": "#7A1530"}]}];
+  var RSS = JSON.parse(document.getElementById("samples-data").textContent).rss;
   var CANVAS = 100, FALL_MS = 380, LABEL_MIN_PX = 24;
   var towerEl = document.getElementById("tower"), contribEl = document.getElementById("contribs");
   var rssNum = document.getElementById("rss-num"), rssPill = document.getElementById("rss-pill"), rssChips = document.getElementById("rss-chips");
@@ -359,7 +346,7 @@
   /* 4. Live demo: demo cases; each note is Risk Continuum engine output. */
   (function () {
     if (!document.getElementById("note-body")) return;
-  var patients = [{"name": "Patient A", "meta": "34F · non-smoker · clean prevention visit", "labs": [["A1c", "5.2 %"], ["LDL-C", "88 mg/dL"], ["ApoB", "70 mg/dL"], ["BP", "108/68"], ["eGFR · UACR", "105 · 4"], ["BMI", "22.0"]], "flags": [], "pos": 10, "label": "Level 1 · No signals found", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 0.2% (Low), 30y 1.3% (Low) | Total CVD: 10y 0.3%, 30y 2.1% | Model: full (UACR + HbA1c). Calculated with assumed inputs: BP medication (assumed untreated); confirm before use.\nCKM 0\nRisk Continuum summary: Level 1\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] No lipid-lowering medication indicated. LDL-C 88.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] No glycemic action. A1c 5.2%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient B", "meta": "52F · gestational diabetes hx · labs rising since 2024", "labs": [["A1c", "6.1 % ↑"], ["LDL-C", "122 mg/dL ↑"], ["ApoB", "92 mg/dL"], ["TG", "168 mg/dL ↑"], ["BP", "128/78 ↑"], ["BMI", "31.6"]], "flags": [0, 1, 3, 5], "pos": 50, "label": "Level 3B · Actionable drivers", "sub": "Plaque unmeasured", "note": "[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 2.1% (Low), 30y 12.2% (Elevated) | Total CVD: 10y 3.4%, 30y 20.3% | Model: full (UACR + HbA1c). Calculated with assumed inputs: BP medication (assumed untreated); confirm before use.\nCKM 2 | CAC Not Measured\nRisk Continuum summary: Level 3B | Actionable drivers\n\n[k]Assessment (ICD-10):[/k]\n- Prediabetes (R73.03)\n- Obesity, BMI 31.6 (E66.9, Z68.31)\n- Elevated triglycerides (no ICD-10 code)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin reasonable. LDL-C 122. If treatment is selected: LDL-C goal <100.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 31.6; A1c 6.1%.\n- [k]Aspirin:[/k] Not indicated."}, {"name": "Patient C", "meta": "62F · treated hypertension · CAC 38 (82nd percentile)", "labs": [["A1c", "5.8 %"], ["LDL-C", "128 mg/dL"], ["ApoB", "95 mg/dL"], ["BP", "132/78 · treated"], ["Lp(a)", "82 nmol/L"], ["CAC", "38"]], "flags": [1, 4, 5], "pos": 70, "label": "Level 4 · Plaque present", "sub": "Plaque present (CAC 38)", "note": "[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 4.7% (Borderline) | Total CVD: 10y 8.3% | Model: full (UACR + HbA1c). Not used for lipid targets: plaque present (CAC 38)\nCKM 2 | CAC 38\nRisk Continuum summary: Level 4\n\n[k]Assessment (ICD-10):[/k]\n- Subclinical coronary atherosclerosis (CAC 38) (no ICD-10 code)\n- Primary hypertension (I10)\n- Prediabetes (R73.03)\n\n[k]Risk Drivers:[/k]\nCAC 38 (82nd percentile)\n\n[k]Context:[/k]\n- Lp(a) 82 nmol/L (intermediate)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] High-intensity statin recommended. LDL-C 128; target <70.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Confirm BP; treat if persistent. Current BP 132/78 mmHg.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29.5 with hypertension; A1c 5.8%.\n- [k]Aspirin:[/k] Not indicated.\n- [k]Data to clarify:[/k] hsCRP"}, {"name": "Patient D", "meta": "67M · on rosuvastatin 20 mg · CAC 420 · Lp(a) 210", "labs": [["LDL-C", "104 mg/dL on statin"], ["ApoB", "102 mg/dL"], ["Lp(a)", "210 nmol/L"], ["CAC", "420"], ["BP", "126/74 · treated"], ["A1c", "5.9 %"]], "flags": [0, 1, 2, 3], "pos": 90, "label": "Level 5 · Advanced plaque or disease", "sub": "CAC 420", "note": "[k]Risk Continuum™[/k]\n[k]PREVENT:[/k] Not applicable (CAC >=300 indicates severe subclinical cardiovascular disease; PREVENT is not reported in this context)\nCKM Stage 3 · Subclinical coronary atherosclerosis (CAC 420) | CAC 420\nRisk Continuum summary: Level 5\n\n[k]Assessment (ICD-10):[/k]\n- Severe subclinical coronary atherosclerosis (CAC 420) (no ICD-10 code)\n- Primary hypertension (I10)\n- Elevated lipoprotein(a) (E78.41)\n- Prediabetes (R73.03)\n- Elevated triglycerides (no ICD-10 code)\n\n[k]Risk Drivers:[/k]\nCAC 420 | ApoB 102 mg/dL | Lp(a) 210 nmol/L\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Currently receiving rosuvastatin 20 mg. LDL-C 104; target <70. Review current lipid-lowering regimen and residual target gap. Consider additional nonstatin LDL-lowering therapy. Continue statin despite rising A1c; benefit outweighs the small diabetes risk.\n- [k]Plaque:[/k] Known plaque.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue current BP regimen.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29 with hypertension; A1c 5.9%.\n- [k]Aspirin:[/k] Low-dose aspirin may be considered if bleeding risk is low."}];
+  var patients = JSON.parse(document.getElementById("samples-data").textContent).patients;
   var dTiles = document.querySelectorAll("#demo-cont .tile"), dWalker = document.getElementById("demo-walker");
   var dDefaults = Array.prototype.map.call(dTiles, function (t) { return [t.querySelector("b").textContent, t.querySelector("span").textContent]; });
   var pchips = document.querySelectorAll(".demo .pchip"), note = document.getElementById("note"), body = document.getElementById("note-body"), copy = document.getElementById("copy");
@@ -389,8 +376,10 @@
     document.getElementById("pt-name").textContent = p.name;
     document.getElementById("pt-meta").textContent = p.meta;
     document.getElementById("pt-labs").innerHTML = p.labs.map(function (kv, j) {
-      return "<div><span>" + esc(kv[0]) + "</span><b" + (p.flags.indexOf(j) !== -1 ? ' class="flag"' : "") + ">" + esc(kv[1]) + "</b></div>";
+      return "<div><span>" + esc(kv[0]) + "</span><b>" + esc(kv[1]) + "</b></div>";
     }).join("");
+      var wait = document.getElementById("pt-review");
+      wait.innerHTML = p.review.length ? "<b>Waiting for your Confirm</b>" + p.review.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") : "";
     note.classList.add("loading");
     noteTimer = setTimeout(function () {
       body.innerHTML = esc(p.note).replace(/\[k\]/g, '<span class="k">').replace(/\[\/k\]/g, "</span>");
@@ -470,10 +459,10 @@
   var simPanel = panels[panels.length - 1];
   function renderCombo() {
     var on = combo.order.filter(function (id) { return simPanel.querySelector('.wt-lever[data-id="' + id + '"]').classList.contains("pick"); });
-    var r = combo.combos[on.join(",")];
-    simPanel.querySelector(".wt-t10").textContent = r ? r.t10 : "—";
-    simPanel.querySelector(".wt-t30").textContent = r ? r.t30 : "—";
-    simPanel.querySelector(".wt-plan-line").textContent = r ? r.note : "Tap a lever to model a plan.";
+    var r = combo.combos[on.join("+")], pct = function (v) { return v.toFixed(1) + "%"; };
+    simPanel.querySelector(".wt-t10").textContent = pct(r ? r.r10 : combo.now.r10);
+    simPanel.querySelector(".wt-thf").textContent = pct(r ? r.hf : combo.now.hf);
+    simPanel.querySelector(".wt-plan-line").textContent = r ? r.note : "Tap an option to model a plan.";
   }
   if (combo) simPanel.querySelectorAll(".wt-lever").forEach(function (b) {
     b.addEventListener("click", function () {

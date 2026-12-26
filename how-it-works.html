@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How Risk Continuum works | Notes, next steps and patient roadmap</title>
-  <meta name="description" content="See a Risk Continuum assessment up close: the clinical note, guideline-cited next steps, prevention checklist, Risk Signal Score, guidelines applied and the patient roadmap." />
+  <meta name="description" content="See a Risk Continuum assessment up close: the clinical note, guideline-cited next steps, diagnoses to confirm, prevention checklist, Risk Signal Score, guidelines applied and the patient roadmap." />
   <meta name="theme-color" content="#F8F5F3" />
   <link rel="canonical" href="https://riskcontinuum.health/how-it-works" />
   <meta property="og:type" content="website" />
@@ -88,7 +88,7 @@
     <h1>One chart in. A plan you can both follow.</h1>
     <p class="lede">Paste a chart and confirm what was read. Here is everything that comes back, shown on demo patients.</p>
     <div class="hero-ctas"><a href="https://app.riskcontinuum.health/try" class="btn btn-primary">Explore the Clinical Showcase</a><a href="/#walkthrough" class="btn btn-ghost">Watch it run</a></div>
-    <nav class="page-jump" aria-label="On this page"><a class="go" href="#demo">The note</a><a class="go" href="#next-steps">Next steps</a><a class="go" href="#checks">Added checks</a><a class="go" href="#checklist">Prevention checklist</a><a class="go" href="#signal-score">Signal score</a><a class="go" href="#guidelines">Guidelines</a><a class="go" href="#decide">Patient roadmap</a></nav>
+    <nav class="page-jump" aria-label="On this page"><a class="go" href="#demo">The note</a><a class="go" href="#next-steps">Next steps</a><a class="go" href="#checks">Added checks</a><a class="go" href="#diagnoses">Diagnoses</a><a class="go" href="#checklist">Prevention checklist</a><a class="go" href="#more">More</a><a class="go" href="#signal-score">Signal score</a><a class="go" href="#guidelines">Guidelines</a><a class="go" href="#decide">Patient roadmap</a></nav>
   </div>
 </section>
 <section data-analytics-section="demo" class="demo" id="demo" aria-labelledby="demo-h2">
@@ -96,12 +96,12 @@
     <div class="demo-head reveal">
       <span class="eyebrow">Try it here</span>
       <h2 class="h2" id="demo-h2">Pick a patient. Read the note Risk Continuum wrote.</h2>
-      <p class="lede">Four demo patients, each with its own engine-generated note. Risk Continuum Levels describe the clinical pattern; PREVENT supplies the probability. <a href="/faq.html#rcckm-categories">Read the Level guide</a>.</p>
+      <p class="lede">Four demo patients, each with its own engine-generated note. Diagnoses the program found in the data are listed beside the note, because no code goes in until you confirm it. Risk Continuum Levels describe the clinical pattern; PREVENT supplies the probability. <a href="/faq.html#rcckm-categories">Read the Level guide</a>.</p>
       <p class="lede">Want the full app? Explore comprehensive patient histories, uncover preventive opportunities, and see how Risk Continuum transforms clinical information into actionable care. <a href="https://app.riskcontinuum.health/try">Explore the Clinical Showcase: 40 patients, no account needed</a>.</p>
     </div>
     <div class="chips" role="tablist" aria-label="Demo patients">
       <button class="pchip is-on" data-p="0" role="tab" type="button">🌱 34F &middot; clean visit</button>
-      <button class="pchip" data-p="1" role="tab" type="button">📈 52F &middot; labs rising</button>
+      <button class="pchip" data-p="1" role="tab" type="button">📈 52F &middot; 30-year risk</button>
       <button class="pchip" data-p="2" role="tab" type="button">🫀 62F &middot; CAC 38</button>
       <button class="pchip" data-p="3" role="tab" type="button">🔬 67M &middot; on statin, CAC 420</button>
     </div>
@@ -121,6 +121,7 @@
         <h3 id="pt-name">Patient</h3>
         <p class="pt-meta" id="pt-meta"></p>
         <div class="labs" id="pt-labs"></div>
+        <div class="pt-review" id="pt-review"></div>
       </aside>
       <div class="note" id="note">
         <div class="note-top"><span>Clinical report &middot; ready to paste</span><button class="copy" id="copy" type="button">Copy</button></div>
@@ -145,14 +146,13 @@
           <div><div class="card-eyebrow">Next steps</div><div class="card-title">Action</div></div>
           <button class="btn btn-ghost btn-sm" id="ap-replay" type="button">&#8635; Replay</button>
         </div>
-        <ol class="ap-list">
-          <li class="ap-row" id="ap-focus"><span class="ap-n">1</span><span class="ap-dom">Lipid lowering</span><span class="ap-act"><b>Moderate-intensity statin reasonable</b><span>Despite low 10-year risk, elevated 30-year risk supports discussing a moderate-intensity statin to reduce cumulative LDL exposure. LDL-C 122. If treatment is selected: LDL-C goal &lt;100.</span></span>
-            <div class="ap-pop" id="ap-pop" role="note"><small>Why this step</small>TG &ge;150 + Prediabetes-range A1c &middot; 10-yr PREVENT 2.12% &middot; LDL-C 122 (goal &lt;100)<div class="src"><span>ACC/AHA 2026 &sect;4.2.3.7 Rec 3</span><span>Audit trail</span></div></div></li>
+        <ol class="ap-list"><!-- samples:actions -->
+          <li class="ap-row" id="ap-focus"><span class="ap-n">1</span><span class="ap-dom">Lipid lowering</span><span class="ap-act"><b>Moderate-intensity statin reasonable</b><span>LDL-C 122. If treatment is selected: LDL-C goal &lt;100.</span></span><div class="ap-pop" id="ap-pop" role="note"><small>Why this step</small>TG ≥150 + Prediabetes-range A1c · 10-yr PREVENT 2.12% · LDL-C 122 (goal &lt;100)<div class="src"><span>ACC/AHA 2026 §4.2.3.7 Rec 3</span></div></div></li>
           <li class="ap-row"><span class="ap-n">2</span><span class="ap-dom">Plaque</span><span class="ap-act"><b>CAC not indicated</b></span></li>
           <li class="ap-row"><span class="ap-n">3</span><span class="ap-dom">Kidney protection</span><span class="ap-act"><b>Stable</b></span></li>
           <li class="ap-row"><span class="ap-n">4</span><span class="ap-dom">Blood pressure</span><span class="ap-act"><b>Continue routine BP surveillance</b></span></li>
-          <li class="ap-row"><span class="ap-n">5</span><span class="ap-dom">Glycemia / metabolic</span><span class="ap-act"><b>BMI &ge;30: consider GLP-1 RA for weight and cardiometabolic risk</b><span>A1c 6.1%.</span></span></li>
-          <li class="ap-row"><span class="ap-n">6</span><span class="ap-dom">Aspirin</span><span class="ap-act"><b>Not indicated</b></span></li>
+          <li class="ap-row"><span class="ap-n">5</span><span class="ap-dom">Glycemia / metabolic</span><span class="ap-act"><b>GLP-1 weight therapy: eligible</b><span>BMI 31.6; A1c 6.1%.</span></span></li>
+          <li class="ap-row"><span class="ap-n">6</span><span class="ap-dom">Aspirin</span><span class="ap-act"><b>Not indicated</b></span></li><!-- /samples:actions -->
         </ol>
       </div>
     </div>
@@ -164,38 +164,71 @@
     <div class="ck-head reveal">
       <div>
         <span class="eyebrow">Beyond PREVENT</span>
-        <h2 class="h2" id="ck-h2">Five more checks. No new lines.</h2>
+        <h2 class="h2" id="ck-h2">Five more checks, only when they matter.</h2>
       </div>
-      <p class="lede">They stay quiet until they matter.</p>
+      <p class="lede">They stay quiet until they matter, then add one short line to the note.</p>
     </div>
     <div class="ck-panel" id="ck-panel">
-      <small>From the note</small>
-      <div class="ck-line"><b>Kidney:</b> <span class="dim">Review kidney-protective therapy.</span><span class="ck-tag">KFRE 5y 12.2% &rarr; nephrology</span></div>
-      <div class="ck-line"><b>BP:</b> <span class="dim">Intensify antihypertensive therapy if sustained.</span><span class="ck-tag">Screen for primary aldosteronism (indication: low K 3.3)</span></div>
-      <div class="ck-line"><b>Metabolic:</b> <span class="dim">GLP-1 weight therapy: eligible.</span><span class="ck-tag">FIB-4 2.44 &rarr; elastography/ELF</span></div>
-      <div class="ck-line"><b>Aspirin:</b> <span class="dim">Not indicated.</span><span class="ck-tag">AF, CHA2DS2-VASc 2 &rarr; eval for DOAC</span></div>
+      <small>From their notes</small><!-- samples:checks -->
+      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case=kevin-moriarty">Kevin Moriarty, 56</a><b>Metabolic:</b> <span class="ck-tag">FIB-4 1.95 → elastography/ELF</span></div>
+      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case=harold-jennings">Harold Jennings, 71</a><b>Kidney:</b> <span class="ck-tag">eGFR 24 → nephrology</span></div>
+      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case=denise-carter">Denise Carter, 57</a><b>BP:</b> <span class="ck-tag">Aldosterone/renin for primary aldosteronism (indications: resistant hypertension, low K 3.2, obstructive sleep apnea)</span></div>
+      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case=gary-novak">Gary Novak, 63</a><b>Heart failure:</b> <span class="ck-tag">NT-proBNP elevated: possible pre-HF (stage B)</span></div>
+      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case=linda-kowalski">Linda Kowalski, 68</a><b>Aspirin:</b> <span class="ck-tag">AF, CHA2DS2-VASc 3 → eval for DOAC; aspirin does not replace anticoagulation</span></div><!-- /samples:checks -->
     </div>
-    <p class="ck-src">Demo patient, 66M: atrial fibrillation, CKD G3b/A3, hypertension and MASLD. Each line and tag is from his Risk Continuum note.</p>
+    <p class="ck-src">Five patients from the Clinical Showcase. Each line is from that patient&rsquo;s Risk Continuum note; tap a name to open the chart.</p>
     <p class="ck-names"><span>FIB-4</span><span>KFRE</span><span>CHA&#8322;DS&#8322;-VASc</span><span>Pre-heart failure</span><span>Primary aldosteronism</span></p>
   </div>
 </section>
 
-<section class="band" id="checklist" aria-labelledby="cl-h2">
+<section class="band" id="diagnoses" aria-labelledby="dx-h2">
+  <div class="wrap shot-grid">
+    <div>
+      <h2 class="h2" id="dx-h2">Diagnoses you confirm.</h2>
+      <p class="lede">The labs often support a diagnosis nobody has written down. Risk Continuum points it out, with the values behind it, and waits for you.</p>
+      <ul class="plain">
+        <li><b>Accepted.</b> Already documented in the chart, with ICD-10 codes and HCC categories where they apply.</li>
+        <li><b>Needs review.</b> Supported by the data. Nothing is coded or copied until you tap Confirm.</li>
+        <li><b>No code invented.</b> Where a finding has no ICD-10 code of its own, it says so.</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="/assets/app/diagnoses.webp" width="1140" height="1054" loading="lazy" decoding="async" alt="Data-derived diagnoses for a demo patient. Type 2 diabetes and hypertension are accepted as documented. Diabetic kidney disease, hypertension with CKD, elevated triglycerides, class 2 obesity and CKD need review, each with a Confirm button." /></figure>
+  </div>
+</section>
+<section class="band tint" id="checklist" aria-labelledby="cl-h2">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2" id="cl-h2">Prevention beyond heart, stroke and kidney.</h2>
-      <p class="lede">The same pasted chart also fills a prevention checklist: what needs doing today, what is due, and what the record can&rsquo;t settle.</p>
+    <div class="shot-grid flip">
+      <div>
+        <h2 class="h2" id="cl-h2">Prevention beyond heart, stroke and kidney.</h2>
+        <p class="lede">The same pasted chart fills a prevention checklist. Every item is one of five things: act today, due, ask, up to date, or not applicable.</p>
+        <p style="margin-top:18px">When the record can&rsquo;t settle a question, the checklist asks it. A test it can&rsquo;t find is never counted as done.</p>
+      </div>
+      <figure class="shot"><img src="/assets/app/checklist.webp" width="1140" height="735" loading="lazy" decoding="async" alt="Checklist tab for a 71-year-old demo patient with two open items: ask whether an abdominal aortic aneurysm ultrasound was done, and ask the falls questions" /></figure>
     </div>
     <div class="two">
-      <div><h3>Fracture</h3><p>Reads the DEXA report and its FRAX, shows who is due for a scan, and asks about treatment when the numbers call for it.</p></div>
+      <div><h3>Fracture</h3><p>Reads the DEXA report and its FRAX, asks about falls, shows who is due for a scan, and raises treatment when the findings call for it.</p></div>
       <div><h3>Cancer screening</h3><p>Breast and colorectal: the last test, what it showed and when the next is due.</p></div>
-      <div><h3>Aortic aneurysm</h3><p>Men 65 to 75 who have ever smoked and have no aortic ultrasound on record.</p></div>
-      <div><h3>Liver and hepatitis C</h3><p>FIB-4 for fibrosis risk, and whether hepatitis C screening is on record.</p></div>
+      <div><h3>Aortic aneurysm</h3><p>A one-time ultrasound for men 65 to 75 who have ever smoked, and a review if one was already found.</p></div>
+      <div><h3>Hepatitis C</h3><p>One-time screening for adults 18 to 79, follow-up of a positive antibody, and recognition of a cure.</p></div>
     </div>
-    <p class="limits">The checklist shows status, not a risk estimate, and doesn&rsquo;t cover every preventive service. Cervical and prostate screening aren&rsquo;t included yet, and lung screening is pointed out for eligible smokers but not assessed.</p>
+    <p class="limits">The checklist shows status, not a risk estimate, and doesn&rsquo;t cover every preventive service. Cervical and prostate screening aren&rsquo;t included yet. Lung screening is pointed out when the smoking history qualifies, but not assessed.</p>
   </div>
 </section>
 
+
+<section class="band" id="more" aria-labelledby="mo-h2">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="mo-h2">Also on the screen.</h2></div>
+    <div class="two">
+      <div><h3>Would this test change anything?</h3><p>For a missing test such as CAC, ApoB or Lp(a), the program tries each possible result and shows whether the plan would change.</p></div>
+      <div><h3>Why, down to the chart line</h3><p>Open Why on a step to see the values behind it, the guideline section, and the line of the chart each fact came from.</p></div>
+      <div><h3>A Level that admits what it doesn&rsquo;t know</h3><p>If a risk input is missing, it reads &ldquo;at least 2A&rdquo; and names what&rsquo;s missing. After age 79, it says that PREVENT no longer applies.</p></div>
+      <div><h3>Old readings don&rsquo;t decide</h3><p>A blood pressure more than a year old is flagged to be rechecked before it drives treatment.</p></div>
+      <div><h3>Names caught before they matter</h3><p>If you paste a name, birth date or record number by mistake, it is flagged, and one tap removes it.</p></div>
+      <div><h3>Safety named, not assumed</h3><p>Potassium, kidney function, pregnancy, bleeding risk and frailty can each hold back or reshape a recommendation, and the note says why.</p></div>
+    </div>
+  </div>
+</section>
 <section data-analytics-section="report" class="report" id="signal-score" aria-label="Risk Signal Score">
   <div class="wrap">
 
@@ -306,12 +339,12 @@
             <div class="rm-goals">
               <div><span class="rm-gl">LDL-C</span><b>below 100 <small>mg/dL</small></b><span>if treatment is selected</span><span class="rm-now">Current 122 mg/dL</span></div>
               <div><span class="rm-gl">ApoB</span><b>below 90 <small>mg/dL</small></b><span>if treatment is selected</span><span class="rm-now">Current 92 mg/dL</span></div>
-              <div><span class="rm-gl">A1c</span><b>below 5.7%</b><span>Prediabetes-range; lifestyle focus</span><span class="rm-now">Current 6.1%</span></div>
+              <div><span class="rm-gl">A1c</span><b>lifestyle focus</b><span>Prediabetes-range</span><span class="rm-now">Current 6.1%</span></div>
             </div>
           </li>
           <li class="rm-step"><span class="rm-mark" aria-hidden="true"></span>
             <h4><span class="rm-k">Step 4</span>Your next steps</h4>
-            <ol class="rm-next"><li><b>Cholesterol:</b> Discuss cholesterol-lowering medicine with your clinician.</li><li><b>Weight:</b> Discuss GLP-1 or GLP-1/GIP treatment as an option for weight benefit.</li></ol>
+            <ol class="rm-next"><li><b>Cholesterol:</b> Discuss cholesterol-lowering medicine with your clinician.</li><li><b>Weight:</b> You meet criteria to discuss GLP-1 or GLP-1/GIP treatment for weight benefit.</li></ol>
           </li>
         </ol>
       </div>
@@ -369,6 +402,7 @@
   </div>
 </footer>
 
+<!-- samples:samples-data --><script type="application/json" id="samples-data">{"patients":[{"name":"Patient A","meta":"34F · non-smoker · clean prevention visit","labs":[["A1c","5.2 %"],["LDL-C","88 mg/dL"],["ApoB","70 mg/dL"],["BP","108/68"],["eGFR","105"],["BMI","22"]],"label":"Level 1 · No signals found","sub":"Plaque unmeasured","note":"[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 0.2% (Low), 30y 1.3% (Low) | Total CVD: 10y 0.3%, 30y 2.1% | Model: full (UACR + HbA1c). Calculated with assumed inputs: BP medication (assumed untreated); confirm before use.\nCKM 0\nRisk Continuum summary: Level 1\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] No lipid-lowering medication indicated. LDL-C 88.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] No glycemic action. A1c 5.2%.\n- [k]Aspirin:[/k] Not indicated.","review":[]},{"name":"Patient B","meta":"52F · gestational diabetes history","labs":[["A1c","6.1 %"],["LDL-C","122 mg/dL"],["ApoB","92 mg/dL"],["TG","168 mg/dL"],["BP","128/78"],["BMI","31.6"]],"label":"Level 3B · Actionable drivers","sub":"Plaque unmeasured","note":"[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 2.1% (Low), 30y 12.2% (Elevated) | Total CVD: 10y 3.4%, 30y 20.3% | Model: full (UACR + HbA1c). Calculated with assumed inputs: BP medication (assumed untreated); confirm before use.\nCKM 2 | CAC Not Measured\nRisk Continuum summary: Level 3B | Actionable drivers\n\n[k]Risk Drivers:[/k]\nPregnancy history: gestational diabetes\n\n[k]Context:[/k]\n- Metabolic syndrome (3 of 5 criteria: TG, HDL, glucose)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Moderate-intensity statin reasonable. LDL-C 122. If treatment is selected: LDL-C goal <100.\n- [k]Plaque:[/k] CAC not indicated.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue routine BP surveillance.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 31.6; A1c 6.1%.\n- [k]Aspirin:[/k] Not indicated.","review":["Elevated triglycerides","Obesity, class 1, BMI 31.0-31.9","Prediabetes"]},{"name":"Patient C","meta":"62F · treated hypertension · CAC 38 (82nd percentile)","labs":[["A1c","5.8 %"],["LDL-C","128 mg/dL"],["ApoB","95 mg/dL"],["BP","132/78 · treated"],["Lp(a)","82 nmol/L"],["CAC","38"]],"label":"Level 4 · Plaque present","sub":"Plaque present (CAC 38)","note":"[k]Risk Continuum™[/k]\n[k]PREVENT ASCVD:[/k] 10y 4.7% (Borderline) | Total CVD: 10y 8.3% | Model: full (UACR + HbA1c). Not used for lipid targets: plaque present (CAC 38)\nCKM 2 | CAC 38\nRisk Continuum summary: Level 4\n\n[k]Risk Drivers:[/k]\nCAC 38 (82nd percentile)\n\n[k]Context:[/k]\n- Lp(a) 82 nmol/L (intermediate)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] High-intensity statin recommended. LDL-C 128; target <70.\n- [k]Plaque:[/k] Known plaque. Statin first, LDL-C goal <70.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Confirm BP; optimize current therapy if persistent. Current BP 132/78 mmHg.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29.5 with hypertension; A1c 5.8%.\n- [k]Aspirin:[/k] Not indicated.\n- [k]Data to clarify:[/k] hsCRP","review":["Subclinical coronary atherosclerosis","Essential hypertension","Prediabetes"]},{"name":"Patient D","meta":"67M · on rosuvastatin 20 mg · CAC 420 · Lp(a) 210","labs":[["LDL-C","104 mg/dL"],["ApoB","102 mg/dL"],["Lp(a)","210 nmol/L"],["CAC","420"],["BP","126/74 · treated"],["A1c","5.9 %"]],"label":"Level 5 · Advanced plaque or disease","sub":"CAC 420","note":"[k]Risk Continuum™[/k]\n[k]PREVENT:[/k] Not applicable (CAC >=300 indicates severe subclinical cardiovascular disease; PREVENT is not reported in this context)\nCKM Stage 3 · Subclinical coronary atherosclerosis (CAC 420) | CAC 420\nRisk Continuum summary: Level 5\n\n[k]Risk Drivers:[/k]\nCAC 420 | ApoB 102 mg/dL | Lp(a) 210 nmol/L\n\n[k]Context:[/k]\n- Metabolic syndrome (3 of 5 criteria: TG, BP, glucose)\n\n[k]Management Considerations:[/k]\n- [k]Lipids:[/k] Currently receiving rosuvastatin 20 mg. LDL-C 104; target <70. Review current lipid-lowering regimen and residual target gap. Consider additional nonstatin LDL-lowering therapy. Continue statin despite prediabetes-range A1c; benefit outweighs the small diabetes risk.\n- [k]Plaque:[/k] Known plaque. Statin first, LDL-C goal <70.\n- [k]Kidney:[/k] Stable.\n- [k]BP:[/k] Continue current BP regimen.\n- [k]Metabolic:[/k] GLP-1 weight therapy: eligible. BMI 29 with hypertension; A1c 5.9%.\n- [k]Aspirin:[/k] Low-dose aspirin may be considered if bleeding risk is low.\n- [k]Family:[/k] Lp(a) 210 nmol/L is inherited: offer first-degree relatives a one-time Lp(a) test.","review":["Severe subclinical coronary atherosclerosis / high CAC burden","Essential hypertension","Elevated triglycerides","Prediabetes","Elevated lipoprotein(a)"]}],"rss":[{"name":"52F · Level 3B","score":12,"label":"Low","items":[{"label":"A1c 6.1%","tag":"A1c 6.1%","pts":2,"color":"#7C3AED"},{"label":"Reproductive history","tag":"Reproductive history","pts":2,"color":"#C2410C"},{"label":"Triglycerides 168 mg/dL","tag":"TG 168 mg/dL","pts":4,"color":"#2F5F8F"},{"label":"ApoB 92 mg/dL","tag":"ApoB 92 mg/dL","pts":4,"color":"#D97706"}]},{"name":"67M · Level 5","score":55,"label":"High","items":[{"label":"A1c 5.9%","tag":"A1c 5.9%","pts":2,"color":"#7C3AED"},{"label":"Triglycerides 190 mg/dL","tag":"TG 190 mg/dL","pts":4,"color":"#2F5F8F"},{"label":"Blood pressure, 126/74 mmHg; treated","tag":"126/74 mmHg; treated","pts":3,"color":"#2563EB"},{"label":"Lp(a) 210.0 nmol/L","tag":"Lp(a) 210.0 nmol/L","pts":8,"color":"#4F46E5"},{"label":"ApoB 102 mg/dL","tag":"ApoB 102 mg/dL","pts":8,"color":"#D97706"},{"label":"Coronary calcium 420","tag":"CAC 420","pts":30,"color":"#7A1530"}]}]}</script><!-- /samples:samples-data -->
 <script src="/landing.js"></script>
 <script src="/contact.js" defer></script>
 <script src="/forms.js" defer></script>

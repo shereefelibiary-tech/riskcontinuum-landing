@@ -227,16 +227,15 @@
   })();
 
   /* 3. Try a plan: the engine's simulate output for this demo patient (ckd_albuminuria, the hero's 57-year-old;
-     assessment date 2026-11-01), per combination. f30 is the engine's whole-person count of people in 100 spared
-     over 30 years; cat is the engine's 10-year PREVENT category. */
+     assessment date 2026-11-01), per combination. cat is the engine's 10-year PREVENT category. */
   (function () {
     if (!document.getElementById("rk-curve")) return;
   var AGE = 57;
   var SCEN = {
-    none:        { r10: 6.72, r30: 24.7,  f30: 0,  cat: "Intermediate" },
-    statin:      { r10: 5.11, r30: 19.26, f30: 6,  cat: "Intermediate" },
-    bp:          { r10: 4.35, r30: 16.6,  f30: 8,  cat: "Borderline" },
-    "statin+bp": { r10: 3.3,  r30: 12.79, f30: 12, cat: "Borderline" }
+    none:        { r10: 6.72, r30: 24.7, cat: "Intermediate" },
+    statin:      { r10: 5.11, r30: 19.26, cat: "Intermediate" },
+    bp:          { r10: 4.35, r30: 16.6, cat: "Borderline" },
+    "statin+bp": { r10: 3.3,  r30: 12.79, cat: "Borderline" }
   };
   var ORDER = ["statin", "bp"];
   var NOW = SCEN.none;
@@ -266,8 +265,8 @@
     var k = key(), s = SCEN[k], moved = k !== "none";
     rows.forEach(function (b) { var o = on[b.dataset.lever]; b.classList.toggle("on", o); b.setAttribute("aria-pressed", o ? "true" : "false"); });
     document.getElementById("rk-nums").innerHTML = moved ? "<s>" + NOW.r30.toFixed(1) + "%</s><b>" + s.r30.toFixed(1) + "%</b>" : "<b>" + NOW.r30.toFixed(1) + "%</b>";
-    document.getElementById("rk-line").innerHTML = moved && s.f30 >= 1
-      ? "Your plan: <b>" + s.f30 + " fewer in 100</b>"
+    document.getElementById("rk-line").innerHTML = moved
+      ? "Risk drops from <b>" + Math.round(NOW.r30) + "%</b> to <b>" + Math.round(s.r30) + "%</b>"
       : "Today. Tap a treatment to build the plan.";
     drawCurve(s, moved);
     runTo(s, moved);
@@ -877,7 +876,7 @@ if (typeof document !== "undefined") (function () {
       var c = mk("circle", { cx: 0, cy: 0, r: 5, fill: d[2] }, spark); c.style.setProperty("--dx", d[0] + "px"); c.style.setProperty("--dy", d[1] + "px");
     });
 
-    /* What he sees: 100 similar people. */
+    /* What the patient sees: the risk as 100 figures. */
     var ppl = document.getElementById("hx-people"), people = [];
     for (var i = 0; i < 100; i++) {
       var cx = 15 + (i % 10) * 30, cy = 6 + Math.floor(i / 10) * 33;
@@ -896,7 +895,7 @@ if (typeof document !== "undefined") (function () {
       b.type = "button"; b.className = "hx-chip"; b.setAttribute("aria-pressed", "false");
       b.innerHTML = "<span class=\"box\" aria-hidden=\"true\"></span><span></span><small></small>";
       b.children[1].textContent = o.clinician;
-      b.children[2].textContent = "−" + S[o.id].fewer + " in 100";
+      b.children[2].textContent = S.none.now100 + "% → " + S[o.id].plan100 + "%";
       b.addEventListener("click", function () { if (auto) { auto = false; stop(); reveal(); } toggle(o.id); });
       chips.appendChild(b); chipEls[o.id] = b;
     });
@@ -909,16 +908,16 @@ if (typeof document !== "undefined") (function () {
         p.classList.toggle("risk", idx >= st.fewer && idx < st.now100);
       });
       ppl.setAttribute("aria-label", key === "none"
-        ? st.now100 + " of 100 similar people have a heart attack or stroke over 30 years on today's path."
-        : st.plan100 + " of 100 with the plan, " + st.fewer + " fewer than today's " + st.now100 + ".");
+        ? st.now100 + "% risk of a heart attack or stroke over 30 years on today's path."
+        : "With the plan, risk goes from " + st.now100 + "% to " + st.plan100 + "%.");
       count.innerHTML = key === "none"
-        ? "<b class=\"r\">" + st.now100 + "</b> in 100 have a heart attack or stroke on today&rsquo;s path."
-        : "<b class=\"g\">" + st.fewer + "</b> fewer. <b class=\"r\">" + st.plan100 + "</b> in 100 with the plan, down from " + st.now100 + ".";
+        ? "<b class=\"r\">" + st.now100 + "%</b> risk today."
+        : "<b class=\"r\">" + st.now100 + "%</b> today. <b class=\"g\">" + st.plan100 + "%</b> with the plan.";
       if (key === "none") { win.innerHTML = "<span class=\"idle\">Tap an option to see what it changes for the patient.</span>"; win.classList.remove("pop"); }
       else {
         win.innerHTML = "<span class=\"big\"></span><span class=\"rng\"></span>";
-        win.querySelector(".big").textContent = "About " + st.fewer + " fewer in 100";
-        win.querySelector(".rng").textContent = "similar people over 30 years (" + st.fewer_lo + " to " + st.fewer_hi + ")";
+        win.querySelector(".big").textContent = "Risk drops from " + st.now100 + "% to " + st.plan100 + "%";
+        win.querySelector(".rng").textContent = "heart attack or stroke, over 30 years";
         win.classList.remove("pop"); void win.offsetWidth; win.classList.add("pop");
       }
       stage.classList.toggle("won", key === "both");

@@ -371,7 +371,7 @@ button.lever:active { transform: scale(.97); }
 .rk-bar i { display: block; height: 100%; border-radius: 5px; background: color-mix(in srgb, var(--accent) 35%, #fff); transition: background .25s; }
 .rk-row.on .rk-bar i { background: var(--accent); }
 .rk-out { font-size: 14px; color: var(--muted); }
-.rk-num { display: flex; flex-direction: column; align-items: flex-end; font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1.05; }
+.rk-num { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; font-size: clamp(17px, 2.2vw, 22px); font-weight: 700; color: var(--accent); line-height: 1.05; }
 .rk-num small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
 .rk-plain .rk-num { font-size: 18px; color: var(--good); }
 .sentence { font-family: var(--display); font-size: 26px; line-height: 1.25; color: var(--ink); min-height: 66px; max-width: 760px; }
@@ -1231,7 +1231,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible,
 .ev-list .na h3 { color: var(--muted); font-weight: 400; }
 .ev-n { font-size: 15px; color: var(--ink); text-align: right; line-height: 1.3; }
 .ev-n b { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1; color: var(--accent); }
-.ev-n small { display: block; font-size: 13.5px; color: var(--muted); }
+.ev-n small { white-space: nowrap; display: block; font-size: 13.5px; color: var(--muted); }
 .ev-next { margin-top: 18px; max-width: 86ch; }
 
 /* Bend the Curve closes on the reason for it */

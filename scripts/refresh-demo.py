@@ -112,12 +112,12 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
  <h2>What if&hellip;</h2>
  <p class="lede" style="margin:-4px 0 14px">Chance of a heart attack or stroke: __R30__% over 30 years (__R10__% over 10, Intermediate). Tap a treatment to see what it could change.</p>
  <div class="chips" role="group" aria-label="Choose treatments">
-  <button class="chip" type="button" data-k="bp" aria-pressed="false"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>__LBP__ <small>&minus;__FBP__ in 100</small></button>
-  <button class="chip" type="button" data-k="statin" aria-pressed="false"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>__LST__ <small>&minus;__FST__ in 100</small></button>
+  <button class="chip" type="button" data-k="bp" aria-pressed="false"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>__LBP__ <small>__N100__% &rarr; __FBP__%</small></button>
+  <button class="chip" type="button" data-k="statin" aria-pressed="false"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>__LST__ <small>__N100__% &rarr; __FST__%</small></button>
  </div>
  <div class="card" style="padding:14px 10px 12px">
   <svg class="curve" id="curve" viewBox="0 0 360 230" role="img" aria-label="30-year chance of a heart attack or stroke, today's path and with the plan"></svg>
-  <div class="count" aria-live="polite"><b id="count">Tap a treatment</b><span id="countsub">to see how many of 100 similar men it could spare over 30 years</span></div>
+  <div class="count" aria-live="polite"><b id="count">Tap a treatment</b><span id="countsub">to see how much it could lower the 30-year risk</span></div>
  </div>
  <p class="hint">PREVENT 30-year estimates, modeled, if treatment is kept up.</p>
  <div style="height:18px"></div>
@@ -195,12 +195,12 @@ function draw(key){
   '<text x="'+(X(30)+8)+'" y="'+(Math.max(Y(pl.r30),Y(now.r30)+44)+22)+'" font-size="11.5" fill="#1E7148" font-weight="600">with the plan</text>'; }
  svg.innerHTML=t;
  var c=document.getElementById('count'), cs=document.getElementById('countsub');
- if(on){c.textContent='About '+pl.fewer+' fewer in 100'; cs.textContent='similar men over 30 years ('+pl.lo+' to '+pl.hi+')';}
- else {c.textContent='Tap a treatment'; cs.textContent='to see how many of 100 similar men it could spare over 30 years';}
+ if(on){c.textContent='Risk drops from '+now.now100+'% to '+pl.plan100+'%'; cs.textContent='heart attack or stroke, over 30 years';}
+ else {c.textContent='Tap a treatment'; cs.textContent='to see how much it could lower the 30-year risk';}
  var h1=document.getElementById('home1'), h2=document.getElementById('home2'), ppl=document.getElementById('people');
  var saved=on?pl.fewer:0, hit=now.now100;
- h1.textContent=on?('Out of 100 men like you, about '+now.now100+' have a heart attack or stroke in the next 30 years. With your plan, about '+pl.plan100+'.'):('Out of 100 men like you, about '+now.now100+' have a heart attack or stroke in the next 30 years.');
- h2.textContent=on?('Green: the '+saved+' your plan could spare.'):'Choose a treatment above to see what your plan could change.';
+ h1.textContent='Your 30-year risk of a heart attack or stroke is about '+now.now100+'%.'+(on?' With your plan, about '+pl.plan100+'%.':'');
+ h2.textContent=on?'Red is a heart attack or stroke. Green is prevented by the plan.':'Choose a treatment above to see what your plan could change.';
  var dots=''; for(var i=0;i<100;i++){dots+='<i class="'+(i<hit-saved?'hit':(i<hit?'saved':''))+'"></i>';} ppl.innerHTML=dots;
 }
 var sel={bp:false,statin:false};
@@ -265,7 +265,7 @@ def render(d: dict, app_commit: str = "unknown") -> str:
            "__TG__": c["triglycerides"], "__A1C__": c["a1c"], "__BMI__": f"{c['bmi']:g}", "__EGFR__": c["egfr"], "__UACR__": c["uacr"],
            "__R10__": f"{d['states']['none']['r10']:.1f}", "__R30__": f"{d['states']['none']['r30']:.1f}",
            "__LBP__": html.escape(d["levers"]["bp"]), "__LST__": html.escape(d["levers"]["statin"]),
-           "__FBP__": d["states"]["bp"]["fewer"], "__FST__": d["states"]["statin"]["fewer"],
+           "__N100__": d["states"]["none"]["now100"], "__FBP__": d["states"]["bp"]["plan100"], "__FST__": d["states"]["statin"]["plan100"],
            "__CASE__": CASE, "__APP__": html.escape(app_commit), "__SCENARIO__": DATE, "__DATE__": datetime.date.today().strftime("%B %-d, %Y"),
            "__DATA__": json.dumps(d, ensure_ascii=False).replace("</", "<\\/")}
     out = TEMPLATE

@@ -47,8 +47,8 @@ EVENT_WORDS = {
     'ruth-abramson': ('On prednisone for polymyalgia rheumatica for a year. Glucose and BP are up, and bone density is down.', [
         ('Moderate-intensity statin recommended. Start antihypertensive therapy; home average 137/82 confirms',
          "Moderate-intensity statin recommended. Start BP medication; home BP averages 137/82."),
-        ('Lower blood pressure: about 3 fewer in 100',
-         'Lowering systolic BP to 120: about 3 fewer in 100.'),
+        ('Lower blood pressure: 6% to 3%',
+         'Lowering systolic BP to 120 brings this down to about 3%.'),
         ('Stable',
          'eGFR and UACR stable.'),
         ('Consider osteoporosis treatment. Osteoporosis, T -2.6 (Left Femoral Neck); FRAX major 22.4%, hip 4.1%',
@@ -79,8 +79,8 @@ EVENT_WORDS = {
     'george-whitaker': ("Hip fracture two years ago. No DEXA on the chart.", [
         ('Confirm BP; optimize current therapy if persistent',
          "Confirm BP and optimize treatment if it stays elevated."),
-        ('Lower blood pressure: about 3 fewer in 100',
-         'Lowering systolic BP to 120: about 3 fewer in 100.'),
+        ('Lower blood pressure: 13% to 9%',
+         'Lowering systolic BP to 120 brings this down to about 9%.'),
         ('Stable',
          'eGFR and UACR stable.'),
         ('Hip or spine fracture on record: confirm, then discuss treatment. A fragility hip or spine fracture is an indication for treatment on its own',
@@ -235,16 +235,16 @@ def engine(app: Path) -> dict:
             heart.append(first(a["supporting"]) if a["headline"].startswith("Currently receiving") else a["headline"])
             lit = lit or a["state"] == "action"
         prevent = report["prevent"]
-        rows = [("Heart attack and stroke", "act" if lit else "ok", ". ".join(heart), prevent["ascvd_10y"], "10 years")]
+        rows = [("Heart attack and stroke", "act" if lit else "ok", ". ".join(heart), prevent["ascvd_10y"], "10-year risk")]
         if "heart_failure" in act:
-            rows.append(("Heart failure", "act", act["heart_failure"]["headline"], prevent["hf_10y"], "10 years"))
+            rows.append(("Heart failure", "act", act["heart_failure"]["headline"], prevent["hf_10y"], "10-year risk"))
         else:
             o = next(o for o in sim["options"] if o["id"] == "bp_hf")
-            rows.append(("Heart failure", "est", f"{o['name']}: about {round(o['fewer_per_100'])} fewer in 100", prevent["hf_10y"], "10 years"))
+            rows.append(("Heart failure", "est", f"{o['name']}: {round(prevent['hf_10y'])}% to {round(o['risk_after'])}%", prevent["hf_10y"], "10-year risk"))
         k = act["kidney_protection"]
         kfre = sim["now"].get("kfre_5y") if k["state"] != "complete" else None
         kidney_text = k["headline"] if k["state"] == "complete" else first(re.sub(r" \([^)]*\)", "", k["supporting"]))
-        rows.append(("Kidney failure", "ok" if k["state"] == "complete" else "act", kidney_text, kfre, "5 years"))
+        rows.append(("Kidney failure", "ok" if k["state"] == "complete" else "act", kidney_text, kfre, "5-year risk"))
         for key, module, name in (("fracture", "bone", "Fracture and falls"), ("cancer", "cancer", "Cancer"), ("liver", "liver", "Liver disease"), ("aorta", "aorta", "Aortic aneurysm")):
             a = mods[module]["surfaces"]["actions"][0]
             parts = [a["headline"], a["supporting"]]
@@ -258,7 +258,7 @@ def engine(app: Path) -> dict:
                 parts = [a["supporting"]]
             text = ". ".join(x.rstrip(".") for x in parts if x)
             hip = mods[module]["surfaces"]["roadmap"].get("hip_per_100")
-            rows.append((name, "check" if tile == "Finding to check" else tabs[key]["light"], "" if tabs[key]["light"] == "na" else text, hip, "10 years, hip"))
+            rows.append((name, "check" if tile == "Finding to check" else tabs[key]["light"], "" if tabs[key]["light"] == "na" else text, hip, "10-year risk, hip"))
         headline, words = EVENT_WORDS[pid]
         for row, (engine_line, _) in zip(rows, words, strict=True):
             if esc(row[2]) != esc(engine_line):
@@ -327,11 +327,16 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
     start = w["combos"]["+".join(default)]
     levers = ""
     i = 0
+
+    def alone(o: dict) -> str:
+        key = "r10" if o["lane"] == "ascvd" else "hf"
+        return f"{pct(now[key])} &rarr; {pct(w['combos'][o['id']][key])}"
+
     for lane, head in (("ascvd", "Heart attack or stroke &middot; next 10 years"), ("hf", "Heart failure &middot; next 10 years")):
         rows = ""
         for o in (o for o in w["options"] if o["lane"] == lane):
             rows += (f'<button type="button" class="wt-lever pick" style="--i:{i}" data-id="{o["id"]}" aria-pressed="true"><span class="wt-box" aria-hidden="true"></span>'
-                     f'<span class="wt-lt"><b>{esc(o["title"])}</b><span>About {o["fewer"]} fewer in 100</span></span></button>')
+                     f'<span class="wt-lt"><b>{esc(o["title"])}</b><span>{alone(o)}</span></span></button>')
             i += 1
         levers += f'<p class="wt-lane">{head}</p><div class="wt-levers">{rows}</div>'
     kidney = " ".join(f'{esc(o["title"])}: {o["lower"]}% lower.' for o in w["options"] if o["lane"] == "kidney")
@@ -355,7 +360,7 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         tabs_html += f'<button type="button" role="tab" id="ev-t{i}" aria-controls="ev-p{i}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{esc(p["name"])}, {p["age"]}</button>'
         rows_html = ""
         for name, light, text, number, span in p["rows"]:
-            num = f'<span class="ev-n"><b>{round(number)}</b> in 100<small>{span}</small></span>' if number else ""
+            num = f'<span class="ev-n"><b>{round(number)}%</b><small>{span}</small></span>' if number else ""
             rows_html += f'<li class="{light}">{f'<span class="ev-s">{LIGHTS[light]}</span>' if LIGHTS[light] else ""}<h3>{name}</h3><p>{esc(text)}</p>{num}</li>'
         boards += (f'\n      <div class="ev-board" role="tabpanel" id="ev-p{i}" aria-labelledby="ev-t{i}"{"" if i == 0 else " hidden"}><p class="ev-who">{esc(p["headline"])}</p>'
                    f'<ul class="ev-list">{rows_html}</ul><a class="go" href="https://app.riskcontinuum.health/try?case={p["id"]}">Open {esc(p["name"].split()[0])}&rsquo;s chart</a></div>')

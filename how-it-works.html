@@ -86,9 +86,9 @@
 <section class="page-top">
   <div class="wrap">
     <h1>One chart in. A plan you can both follow.</h1>
-    <p class="lede">Paste a chart and confirm what was read. Here is everything that comes back, shown on demo patients.</p>
+    <p class="lede">Paste a chart and confirm what was read. Risk Continuum checks it for the events worth preventing, from heart attack and stroke to fracture and cancer. Here is what comes back, shown on demo patients.</p>
     <div class="hero-ctas"><a href="https://app.riskcontinuum.health/try" class="btn btn-primary">Explore the Clinical Showcase</a><a href="/#walkthrough" class="btn btn-ghost">Watch it run</a></div>
-    <nav class="page-jump" aria-label="On this page"><a class="go" href="#demo">The note</a><a class="go" href="#next-steps">Next steps</a><a class="go" href="#checks">Added checks</a><a class="go" href="#diagnoses">Diagnoses</a><a class="go" href="#checklist">Prevention checklist</a><a class="go" href="#more">More</a><a class="go" href="#signal-score">Signal score</a><a class="go" href="#guidelines">Guidelines</a><a class="go" href="#decide">Patient roadmap</a></nav>
+    <nav class="page-jump" aria-label="On this page"><a class="go" href="#demo">The note</a><a class="go" href="#next-steps">Next steps</a><a class="go" href="#checklist">Every other event</a><a class="go" href="#checks">Added checks</a><a class="go" href="#diagnoses">Diagnoses</a><a class="go" href="#more">More</a><a class="go" href="#signal-score">Signal score</a><a class="go" href="#guidelines">Guidelines</a><a class="go" href="#decide">Patient roadmap</a></nav>
   </div>
 </section>
 <section data-analytics-section="demo" class="demo" id="demo" aria-labelledby="demo-h2">
@@ -159,12 +159,31 @@
   </div>
 </section>
 
+<section class="band" id="checklist" aria-labelledby="cl-h2">
+  <div class="wrap">
+    <div class="shot-grid flip">
+      <div>
+        <h2 class="h2" id="cl-h2">The same chart, every other event.</h2>
+        <p class="lede">A broken hip, a late cancer, a ruptured aneurysm and liver failure are worth preventing too. One paste checks for them all, and each gets one line: act today, due, ask, up to date, or not applicable.</p>
+        <p style="margin-top:18px">When the record can&rsquo;t settle a question, the checklist asks it. A test it can&rsquo;t find is never counted as done.</p>
+      </div>
+      <figure class="shot"><img src="/assets/app/checklist.webp" width="1140" height="735" loading="lazy" decoding="async" alt="Checklist tab for a 71-year-old demo patient with two open items: ask whether an abdominal aortic aneurysm ultrasound was done, and ask the falls questions" /></figure>
+    </div>
+    <div class="two">
+      <div><h3>Fracture and falls</h3><p>Reads the DEXA report and its FRAX, asks about falls, shows who is due for a scan, and raises treatment when the findings call for it.</p></div>
+      <div><h3>Cancer screening</h3><p>Breast and colorectal: the last test, what it showed and when the next is due.</p></div>
+      <div><h3>Aortic aneurysm</h3><p>A one-time ultrasound for men 65 to 75 who have ever smoked, and a review if one was already found.</p></div>
+      <div><h3>Liver disease</h3><p>FIB-4 to find scarring early, with the next test when it&rsquo;s needed. Hepatitis C: one-time screening, follow-up of a positive test, and recognition of a cure.</p></div>
+    </div>
+    <p class="limits">The checklist shows status, not a risk estimate, and doesn&rsquo;t cover every preventive service. Cervical and prostate screening aren&rsquo;t included yet. Lung screening is pointed out when the smoking history qualifies, but not assessed.</p>
+  </div>
+</section>
 <section data-analytics-section="checks" class="ck" id="checks" aria-labelledby="ck-h2">
   <div class="wrap">
     <div class="ck-head reveal">
       <div>
         <span class="eyebrow">Beyond PREVENT</span>
-        <h2 class="h2" id="ck-h2">Five more checks, only when they matter.</h2>
+        <h2 class="h2" id="ck-h2">Five quiet checks, only when they matter.</h2>
       </div>
       <p class="lede">They stay quiet until they matter, then add one short line to the note.</p>
     </div>
@@ -181,7 +200,7 @@
   </div>
 </section>
 
-<section class="band" id="diagnoses" aria-labelledby="dx-h2">
+<section class="band tint" id="diagnoses" aria-labelledby="dx-h2">
   <div class="wrap shot-grid">
     <div>
       <h2 class="h2" id="dx-h2">Diagnoses you confirm.</h2>
@@ -193,25 +212,6 @@
       </ul>
     </div>
     <figure class="shot"><img src="/assets/app/diagnoses.webp" width="1140" height="1054" loading="lazy" decoding="async" alt="Data-derived diagnoses for a demo patient. Type 2 diabetes and hypertension are accepted as documented. Diabetic kidney disease, hypertension with CKD, elevated triglycerides, class 2 obesity and CKD need review, each with a Confirm button." /></figure>
-  </div>
-</section>
-<section class="band tint" id="checklist" aria-labelledby="cl-h2">
-  <div class="wrap">
-    <div class="shot-grid flip">
-      <div>
-        <h2 class="h2" id="cl-h2">Prevention beyond heart, stroke and kidney.</h2>
-        <p class="lede">The same pasted chart fills a prevention checklist. Every item is one of five things: act today, due, ask, up to date, or not applicable.</p>
-        <p style="margin-top:18px">When the record can&rsquo;t settle a question, the checklist asks it. A test it can&rsquo;t find is never counted as done.</p>
-      </div>
-      <figure class="shot"><img src="/assets/app/checklist.webp" width="1140" height="735" loading="lazy" decoding="async" alt="Checklist tab for a 71-year-old demo patient with two open items: ask whether an abdominal aortic aneurysm ultrasound was done, and ask the falls questions" /></figure>
-    </div>
-    <div class="two">
-      <div><h3>Fracture</h3><p>Reads the DEXA report and its FRAX, asks about falls, shows who is due for a scan, and raises treatment when the findings call for it.</p></div>
-      <div><h3>Cancer screening</h3><p>Breast and colorectal: the last test, what it showed and when the next is due.</p></div>
-      <div><h3>Aortic aneurysm</h3><p>A one-time ultrasound for men 65 to 75 who have ever smoked, and a review if one was already found.</p></div>
-      <div><h3>Hepatitis C</h3><p>One-time screening for adults 18 to 79, follow-up of a positive antibody, and recognition of a cure.</p></div>
-    </div>
-    <p class="limits">The checklist shows status, not a risk estimate, and doesn&rsquo;t cover every preventive service. Cervical and prostate screening aren&rsquo;t included yet. Lung screening is pointed out when the smoking history qualifies, but not assessed.</p>
   </div>
 </section>
 
@@ -276,9 +276,12 @@
       <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>KDIGO 2024 CKD guideline</b><span>G and A staging, kidney protection, potassium safety, KFRE and referral.</span></li>
       <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>ADA Standards of Care</b><span>Diabetes and prediabetes from A1c or fasting glucose, and the therapies that follow.</span></li>
       <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>2023 AF and chronic coronary disease guidelines</b><span>CHA&#8322;DS&#8322;-VASc anticoagulation, and antiplatelet therapy after an event.</span></li>
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>USPSTF recommendations</b><span>Breast and colorectal cancer screening, aortic aneurysm, hepatitis C and osteoporosis.</span></li>
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>Bone Health and Osteoporosis Foundation guide</b><span>Who needs treatment, from the DEXA, FRAX and fracture history.</span></li>
+      <li class="gp-card"><span class="gp-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span><b>AASLD liver guidance</b><span>FIB-4 first, then elastography or a blood test for scarring.</span></li>
     </ul>
     <ul class="gp-proof reveal" aria-label="How guideline parity is checked">
-      <li><b>Every step cites its source</b> on screen, down to the section and recommendation number.</li>
+      <li><b>Every step cites its source</b> on screen, down to the section where the guideline numbers it.</li>
       <li><b>Audited recommendation by recommendation</b> against the 2026 lipid guideline with synthetic patients, most recently December 11, 2026. Every Class 1 recommendation in scope matches; none is contradicted.</li>
       <li><b>PREVENT matches the AHA&rsquo;s own code</b> exactly, on every change.</li>
     </ul>
@@ -359,7 +362,7 @@
     <span class="eyebrow">Who it's for</span>
     <h2 class="h2" id="who-h2">For everyone who shares the patient.</h2>
     <div class="who-grid">
-      <div class="who-card reveal"><h3>Internal Medicine</h3><p>Sort out which intervention to prioritize in complex patients.</p></div>
+      <div class="who-card reveal"><h3>Internal Medicine</h3><p>One view of heart, kidney, bone, liver and cancer prevention in complex patients.</p></div>
       <div class="who-card reveal"><h3>Family Medicine</h3><p>Follow each patient's trajectory visit after visit.</p></div>
       <div class="who-card reveal"><h3>Cardiology</h3><p>See the metabolic, kidney, lipid and plaque drivers upstream.</p></div>
       <div class="who-card reveal"><h3>Nephrology</h3><p>Kidney function, albuminuria and CV risk in one frame.</p></div>

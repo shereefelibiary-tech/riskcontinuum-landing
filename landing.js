@@ -1019,18 +1019,21 @@ if (typeof document !== "undefined") (function () {
   });
 })();
 
-/* One clinical picture: the ring follows the capability being read. */
+/* Every event on one chart: pick a patient. */
 (function () {
-  var ring = document.querySelector(".eco-ring"); if (!ring) return;
-  var items = document.querySelectorAll(".eco-list li"), nodes = ring.querySelectorAll("g[data-n]");
-  function light(i) { nodes.forEach(function (n, k) { n.classList.toggle("on", k === i); }); }
-  items.forEach(function (li, i) {
-    li.addEventListener("mouseenter", function () { light(i); });
-    li.addEventListener("focusin", function () { light(i); });
+  var tabs = [].slice.call(document.querySelectorAll(".ev-tabs [role=tab]"));
+  function show(i, focus) {
+    tabs.forEach(function (t, k) {
+      t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = k !== i;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(i); });
+    t.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) { e.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+    });
   });
-  var eco = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) light([].indexOf.call(items, e.target)); });
-  }, { rootMargin: "-45% 0px -45% 0px" });
-  items.forEach(function (li) { eco.observe(li); });
-  light(0);
 })();

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Risk Continuum | Clinical intelligence for proactive care</title>
-  <meta name="description" content="Risk Continuum turns chart data and current evidence into one clear picture of a patient&rsquo;s cardiovascular, kidney and metabolic health: PREVENT risk, guideline-cited next steps, treatment simulation and shared decisions." />
+  <meta name="description" content="Risk Continuum reads one chart and shows what is due to help prevent a heart attack, stroke, kidney failure, fracture and more: risk you can see, next steps with their guidelines, and a plan to share with the patient." />
   <meta name="theme-color" content="#F8F5F3" />
   <link rel="canonical" href="https://riskcontinuum.health/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Risk Continuum" />
   <meta property="og:title" content="Risk Continuum | Clinical intelligence for proactive care" />
-  <meta property="og:description" content="Risk Continuum turns chart data and current evidence into one clear picture of a patient&rsquo;s cardiovascular, kidney and metabolic health: PREVENT risk, guideline-cited next steps, treatment simulation and shared decisions." />
+  <meta property="og:description" content="Risk Continuum reads one chart and shows what is due to help prevent a heart attack, stroke, kidney failure, fracture and more: risk you can see, next steps with their guidelines, and a plan to share with the patient." />
   <meta property="og:url" content="https://riskcontinuum.health/" />
   <meta property="og:image" content="https://riskcontinuum.health/demo/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -151,12 +151,27 @@
 </section>
 
 <!-- 2. SEE IT RUN -->
+<section data-analytics-section="how" class="band tint" id="ecosystem" aria-labelledby="eco-h2">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="eco-h2">What are we trying to prevent?</h2>
+      <p class="lede">A heart attack. A stroke. Dialysis. A broken hip. A cancer found too late. Risk Continuum starts with the events your patient wants to avoid, and checks one chart for all of them.</p>
+    </div>
+    <!-- samples:events --><div class="ev-tabs" role="tablist" aria-label="Demo patients"><button type="button" role="tab" id="ev-t0" aria-controls="ev-p0" aria-selected="true">Ruth Abramson, 69</button><button type="button" role="tab" id="ev-t1" aria-controls="ev-p1" aria-selected="false" tabindex="-1">Gary Novak, 63</button><button type="button" role="tab" id="ev-t2" aria-controls="ev-p2" aria-selected="false" tabindex="-1">George Whitaker, 73</button></div>
+      <div class="ev-board" role="tabpanel" id="ev-p0" aria-labelledby="ev-t0"><p class="ev-who">Prednisone for polymyalgia since last winter. Sugar, pressure and bone are all paying for it.</p><ul class="ev-list"><li class="act"><span class="ev-s">Act today</span><h3>Heart attack and stroke</h3><p>Moderate-intensity statin recommended. Start antihypertensive therapy; home average 137/82 confirms</p><span class="ev-n"><b>7</b> in 100<small>10 years</small></span></li><li class="est"><span class="ev-s">Estimate</span><h3>Heart failure</h3><p>Lower blood pressure: about 3 fewer in 100</p><span class="ev-n"><b>6</b> in 100<small>10 years</small></span></li><li class="ok"><span class="ev-s">Nothing due</span><h3>Kidney failure</h3><p>Stable</p></li><li class="act"><span class="ev-s">Act today</span><h3>Fracture and falls</h3><p>Consider osteoporosis treatment. Osteoporosis, T -2.6 (Left Femoral Neck); FRAX major 22.4%, hip 4.1%</p><span class="ev-n"><b>4</b> in 100<small>10 years, hip</small></span></li><li class="check"><span class="ev-s">To check</span><h3>Cancer</h3><p>Breast up to date, next 8/2027; Colorectal up to date, next 1/2028. Dense breast tissue (category C)</p></li><li class="ok"><span class="ev-s">Nothing due</span><h3>Liver disease</h3><p>No liver action</p></li><li class="na"><span class="ev-s">Doesn't apply</span><h3>Aortic aneurysm</h3><p></p></li></ul><a class="go" href="https://app.riskcontinuum.health/try?case=ruth-abramson">Open Ruth&rsquo;s chart</a></div>
+      <div class="ev-board" role="tabpanel" id="ev-p1" aria-labelledby="ev-t1" hidden><p class="ev-who">Diabetes and early kidney disease, with a natriuretic peptide that hints the heart is next.</p><ul class="ev-list"><li class="act"><span class="ev-s">Act today</span><h3>Heart attack and stroke</h3><p>LDL-C 81; target &lt;70. Confirm BP; optimize RAAS if persistent</p><span class="ev-n"><b>15</b> in 100<small>10 years</small></span></li><li class="act"><span class="ev-s">Act today</span><h3>Heart failure</h3><p>NT-proBNP elevated: possible pre-HF (stage B)</p><span class="ev-n"><b>25</b> in 100<small>10 years</small></span></li><li class="act"><span class="ev-s">Act today</span><h3>Kidney failure</h3><p>SGLT2i recommended unless contraindicated</p><span class="ev-n"><b>2</b> in 100<small>5 years</small></span></li><li class="na"><span class="ev-s">Doesn't apply</span><h3>Fracture and falls</h3><p></p></li><li class="due"><span class="ev-s">Due</span><h3>Cancer</h3><p>Repeat colonoscopy due. Last colonoscopy 10/2018; repeat was due 10/2025 (as the report recommends)</p></li><li class="due"><span class="ev-s">Due</span><h3>Liver disease</h3><p>Check for liver fibrosis. FIB-4 1.57 → elastography/ELF</p></li><li class="na"><span class="ev-s">Doesn't apply</span><h3>Aortic aneurysm</h3><p></p></li></ul><a class="go" href="https://app.riskcontinuum.health/try?case=gary-novak">Open Gary&rsquo;s chart</a></div>
+      <div class="ev-board" role="tabpanel" id="ev-p2" aria-labelledby="ev-t2" hidden><p class="ev-who">A hip fracture at 71 that was fixed and never explained. Men get osteoporosis too.</p><ul class="ev-list"><li class="act"><span class="ev-s">Act today</span><h3>Heart attack and stroke</h3><p>Confirm BP; optimize current therapy if persistent</p><span class="ev-n"><b>10</b> in 100<small>10 years</small></span></li><li class="est"><span class="ev-s">Estimate</span><h3>Heart failure</h3><p>Lower blood pressure: about 3 fewer in 100</p><span class="ev-n"><b>13</b> in 100<small>10 years</small></span></li><li class="ok"><span class="ev-s">Nothing due</span><h3>Kidney failure</h3><p>Stable</p></li><li class="act"><span class="ev-s">Act today</span><h3>Fracture and falls</h3><p>Hip or spine fracture on record: confirm, then discuss treatment. A fragility hip or spine fracture is an indication for treatment on its own</p></li><li class="info"><span class="ev-s">Ask</span><h3>Cancer</h3><p>Colorectal up to date, next 6/2028. Lung screening not checked here (smoking history qualifies, USPSTF 2021)</p></li><li class="ok"><span class="ev-s">Nothing due</span><h3>Liver disease</h3><p>FIB-4 1.55: low risk of advanced fibrosis</p></li><li class="due"><span class="ev-s">Due</span><h3>Aortic aneurysm</h3><p>No aortic ultrasound in this record; ask whether one was done</p></li></ul><a class="go" href="https://app.riskcontinuum.health/try?case=george-whitaker">Open George&rsquo;s chart</a></div>
+      <!-- /samples:events -->
+    <p class="limits">You see a number only where a validated model gives one. For everything else, you see what&rsquo;s due. The hip fracture number is the FRAX result printed on the DEXA report. Lung screening is pointed out, not assessed. Cervical and prostate screening aren&rsquo;t included yet.</p>
+    <p class="ev-next">Heart, stroke, heart failure and kidney go deepest today, with a simulator for each. New events are added one at a time. <a class="go" href="/how-it-works#checklist">How each event works</a></p>
+  </div>
+</section>
 <section data-analytics-section="walkthrough" class="wt" id="walkthrough" aria-labelledby="wt-h2">
   <div class="wrap">
     <div class="wt-head center reveal">
       <span class="eyebrow">See it run</span>
       <h2 class="h2" id="wt-h2">From chart text to a plan in about a minute.</h2>
-      <p class="lede">One demo patient, the way a visit actually goes: paste, apply, assess, review, and try a plan when there&rsquo;s a decision to make.</p>
+      <p class="lede">One paste fills every event. Here is the heart and kidney side of a visit: paste, apply, assess, review, and try a plan when there&rsquo;s a decision to make.</p>
     </div>
     <div class="wt-body reveal">
       <ol class="wt-rail"><li><button type="button" class="wt-step" data-i="0" aria-controls="wt-panel-0"><span class="wt-n">01</span><span class="wt-t"><b>Copy from the EMR</b><i class="wt-short">Paste</i><span>Paste de-identified chart text or your SmartPhrase.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="1" aria-controls="wt-panel-1"><span class="wt-n">02</span><span class="wt-t"><b>Parse and apply</b><i class="wt-short">Apply</i><span>A rule-based parser fills the worksheet and shows each value it found, and what is missing.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="2" aria-controls="wt-panel-2"><span class="wt-n">03</span><span class="wt-t"><b>Start Assessment</b><i class="wt-short">Assess</i><span>Level, PREVENT and staging, back in seconds from a deterministic engine.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="3" aria-controls="wt-panel-3"><span class="wt-n">04</span><span class="wt-t"><b>Check it against your read</b><i class="wt-short">Review</i><span>The note is ready to paste.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="4" aria-controls="wt-panel-4"><span class="wt-n">05</span><span class="wt-t"><b>Try a plan, if there&#x27;s a decision</b><i class="wt-short">Try a plan</i><span>Run the simulator, tap Show patient to hand them the screen, and add the plan you agree on to the note.</span></span><span class="wt-bar"><i></i></span></button></li></ol>
@@ -265,6 +280,7 @@ Management Considerations:
       <ul class="plain">
         <li><b>Urgent things first.</b> A red dot marks what can&rsquo;t wait, such as metformin with an eGFR below 30.</li>
         <li><b>Heart, heart failure and kidney.</b> Each outcome has its own picture, and they are never blended.</li>
+        <li><b>Everything else that&rsquo;s due.</b> Fracture, cancer screening, aneurysm and liver items sit on the same screen.</li>
         <li><b>What a test could change.</b> See whether an ApoB or calcium score would alter the plan before you order it.</li>
         <li><b>Something to take home.</b> A QR code opens the plan on the patient&rsquo;s phone.</li>
       </ul>
@@ -275,26 +291,6 @@ Management Considerations:
 </section>
 
 <!-- 3. ONE CLINICAL PICTURE -->
-<section data-analytics-section="how" class="band tint" id="ecosystem" aria-labelledby="eco-h2">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2" id="eco-h2">See the whole patient.</h2>
-      <p class="lede">Risk Continuum is clinical intelligence for proactive care. It turns scattered chart data and changing evidence into one picture of this patient, and keeps every part of it connected.</p>
-    </div>
-    <div class="eco-grid">
-      <div class="eco-ring"><svg viewBox="-10 20 540 500" aria-hidden="true"><circle class="ring" cx="260" cy="260" r="186"/><line class="spoke" x1="260" y1="260" x2="260.0" y2="74.0"/><line class="spoke" x1="260" y1="260" x2="405.4" y2="144.0"/><line class="spoke" x1="260" y1="260" x2="441.3" y2="301.4"/><line class="spoke" x1="260" y1="260" x2="340.7" y2="427.6"/><line class="spoke" x1="260" y1="260" x2="179.3" y2="427.6"/><line class="spoke" x1="260" y1="260" x2="78.7" y2="301.4"/><line class="spoke" x1="260" y1="260" x2="114.6" y2="144.0"/><g data-n="0"><circle class="node" cx="260.0" cy="74.0" r="15"/><text x="260.0" y="46.0">Understand</text></g><g data-n="1"><circle class="node" cx="405.4" cy="144.0" r="15"/><text x="405.4" y="116.0">Anticipate</text></g><g data-n="2"><circle class="node" cx="441.3" cy="301.4" r="15"/><text x="441.3" y="343.4">Prioritize</text></g><g data-n="3"><circle class="node" cx="340.7" cy="427.6" r="15"/><text x="340.7" y="469.6">Simulate</text></g><g data-n="4"><circle class="node" cx="179.3" cy="427.6" r="15"/><text x="179.3" y="469.6">Act</text></g><g data-n="5"><circle class="node" cx="78.7" cy="301.4" r="15"/><text x="78.7" y="343.4">Engage</text></g><g data-n="6"><circle class="node" cx="114.6" cy="144.0" r="15"/><text x="114.6" y="116.0">Monitor</text></g><circle class="core" cx="260" cy="260" r="78"/><g class="who-i" transform="translate(238.4 208) scale(1.8)"><circle cx="12" cy="5" r="4.2"/><path d="M7 11h10a3 3 0 0 1 3 3v8h-3v12h-4v-9h-2v9H7V22H4v-8a3 3 0 0 1 3-3z"/></g><text class="core-t" x="260" y="298">The patient</text></svg></div>
-      <ol class="eco-list">
-        <li><h3>Understand</h3><div><p>Reads the chart, shows every value it found and what is missing, then names the CKM stage, the kidney stage and the Level. If a missing test could raise the Level, it says so.</p><a class="go" href="#walkthrough">See a chart read</a></div></li>
-        <li><h3>Anticipate</h3><div><p>Heart attack and stroke risk at 10 and 30 years, heart failure risk, kidney failure risk in established CKD, and which way the labs are moving.</p><a class="go" href="#trajectory">See the trends</a></div></li>
-        <li><h3>Prioritize</h3><div><p>Next steps in order, each with the recommendation behind it. A separate checklist covers fractures, cancer screening, aortic aneurysm and hepatitis C.</p><a class="go" href="/how-it-works#next-steps">See the next steps</a></div></li>
-        <li><h3>Simulate</h3><div><p>What each treatment could change for this patient&rsquo;s heart, heart failure or kidney risk, from trial evidence. Where the evidence is unclear, it shows no number.</p><a class="go" href="#plan">Bend the curve</a></div></li>
-        <li><h3>Act</h3><div><p>A note ready to paste, and a plan to review. Diagnoses found in the labs wait for you to confirm them. You decide, order and sign.</p><a class="go" href="/how-it-works#demo">Read a note</a></div></li>
-        <li><h3>Engage</h3><div><p>The patient sees their own number, tries options with you, and leaves with a roadmap in plain language.</p><a class="go" href="#patient-view">See the patient view</a></div></li>
-        <li><h3>Monitor</h3><div><p>Dated results in the chart show what changed and how treatment is working. Risk Continuum keeps no patient record between visits.</p><a class="go" href="#population">See the long view</a></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
 
 <!-- 4. BEND THE CURVE -->
 <section data-analytics-section="plan" class="plan" id="plan" aria-labelledby="plan-h2">
@@ -408,7 +404,7 @@ Management Considerations:
       <p class="lede">Good prevention asks the same three questions of everyone. Risk Continuum answers them for the patient in front of you, the same way every time.</p>
     </div>
     <ul class="views">
-      <li><h3>Where are they now?</h3><p>Stage, Level and risk today, with missing information named so that it never reads as normal.</p></li>
+      <li><h3>Where are they now?</h3><p>Risk and status for each event today, with missing information named so that it never reads as normal.</p></li>
       <li><h3>What could help?</h3><p>The preventive and treatment options that fit this patient, with the evidence for each.</p></li>
       <li><h3>Where are they heading?</h3><p>Dated results, read together, so a slow drift is seen while there is still time to change it.</p></li>
     </ul>
@@ -461,7 +457,7 @@ Management Considerations:
     <table class="facts">
       <thead><tr><th scope="col">What you see</th><th scope="col">Where it comes from</th><th scope="col">How to read it</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Recommendations</th><td>Current ACC/AHA, ADA and KDIGO guidelines, applied by fixed rules</td><td>Each cites its section, with class and level of evidence where the guideline gives them</td></tr>
+        <tr><th scope="row">Recommendations</th><td>Current ACC/AHA, ADA, KDIGO, USPSTF and bone health guidelines, applied by fixed rules</td><td>Each cites its section, with class and level of evidence where the guideline gives them</td></tr>
         <tr><th scope="row">Risk estimates</th><td>Published models: PREVENT for heart and stroke, KFRE for kidney failure</td><td>A probability for people like this patient, not a prediction for one person</td></tr>
         <tr><th scope="row">Treatment effects</th><td>Clinical trials, matched to the patient and to the outcome each one measured</td><td>Modeled, with the trial&rsquo;s range. No number where the benefit is unclear. Kidney medicines are shown one by one, never added together</td></tr>
         <tr><th scope="row">Diagnoses</th><td>What the chart documents, and what the labs and measurements support</td><td>Documented ones are ready. Most of those found in the data wait for your Confirm before any code reaches the note</td></tr>

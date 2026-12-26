@@ -9,6 +9,7 @@ Writes the generated blocks (<!-- samples:name -->) of index.html and how-it-wor
   next steps      the 52-year-old's action list
   signal score    two demo patients
   trends          a Showcase patient's dated results
+  events          every event on one chart, for three Showcase patients
   added checks    one engine line from each of five Showcase patients
 Nothing is typed by hand. --check writes nothing and exits 1 when the site differs from the engine.
 """
@@ -40,6 +41,8 @@ LABS = {"healthy_low_risk_prevention": ["a1c", "ldl_c", "apob", "bp", "egfr", "b
 LAB_NAMES = {"a1c": ("A1c", " %"), "ldl_c": ("LDL-C", " mg/dL"), "apob": ("ApoB", " mg/dL"), "triglycerides": ("TG", " mg/dL"),
              "egfr": ("eGFR", ""), "bmi": ("BMI", ""), "lp_a_value": ("Lp(a)", " nmol/L"), "cac": ("CAC", "")}
 SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_discussion", "67M")]
+EVENT_PATIENTS = ["ruth-abramson", "gary-novak", "george-whitaker"]
+LIGHTS = {"act": "Act today", "due": "Due", "info": "Ask", "ok": "Nothing due", "check": "To check", "est": "Estimate", "na": "Doesn't apply"}
 TREND_PATIENT = "luis-herrera"
 CHECKS = [("kevin-moriarty", "FIB-4"), ("harold-jennings", "→ nephrology"), ("denise-carter", "ldosterone/renin"),
           ("gary-novak", "possible pre-HF"), ("linda-kowalski", "CHA2DS2")]
@@ -150,6 +153,55 @@ def engine(app: Path) -> dict:
         out["checks"].append({"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"], "sex": catalog[pid]["sex"],
                               "domain": domain, "tag": part.rstrip(".")})
 
+    # Every event on one chart
+    out["events"] = []
+    for pid in EVENT_PATIENTS:
+        record, on, _ = visit(pid)
+        session = WorksheetSession()
+        res = showcase.run_visit(record, on, session)
+        report, mods = res["report"], res["modules"]
+        act = {a["domain_id"]: a for a in report["actions"]}
+        sim = simulate(session, {})
+        tabs = {t["id"]: t for t in mods["tabs"]}
+
+        def first(text: str) -> str:
+            return re.split(r"(?<=\.) (?=[A-Z])", text)[0].rstrip(".")
+
+        heart, lit = [], False
+        for key in ("lipid_lowering", "blood_pressure"):
+            a = act[key]
+            m = re.match(r"LDL-C (\d+); target <(\d+)", a["supporting"])
+            if a["headline"].startswith("Currently receiving") and m and int(m[1]) < int(m[2]):
+                continue  # on treatment and at target
+            heart.append(first(a["supporting"]) if a["headline"].startswith("Currently receiving") else a["headline"])
+            lit = lit or a["state"] == "action"
+        prevent = report["prevent"]
+        rows = [("Heart attack and stroke", "act" if lit else "ok", ". ".join(heart), prevent["ascvd_10y"], "10 years")]
+        if "heart_failure" in act:
+            rows.append(("Heart failure", "act", act["heart_failure"]["headline"], prevent["hf_10y"], "10 years"))
+        else:
+            o = next(o for o in sim["options"] if o["id"] == "bp_hf")
+            rows.append(("Heart failure", "est", f"{o['name']}: about {round(o['fewer_per_100'])} fewer in 100", prevent["hf_10y"], "10 years"))
+        k = act["kidney_protection"]
+        kfre = sim["now"].get("kfre_5y") if k["state"] != "complete" else None
+        kidney_text = k["headline"] if k["state"] == "complete" else first(re.sub(r" \([^)]*\)", "", k["supporting"]))
+        rows.append(("Kidney failure", "ok" if k["state"] == "complete" else "act", kidney_text, kfre, "5 years"))
+        for key, module, name in (("fracture", "bone", "Fracture and falls"), ("cancer", "cancer", "Cancer"), ("liver", "liver", "Liver disease"), ("aorta", "aorta", "Aortic aneurysm")):
+            a = mods[module]["surfaces"]["actions"][0]
+            parts = [a["headline"], a["supporting"]]
+            tile = tabs[key]["status"]
+            if tile == "Finding to check":  # nothing due, one finding to read
+                parts = [re.sub(r" \d+ findings? to check in Why\.?", "", a["supporting"]), a["why"]["because"][-1]["text"]]
+            elif key == "liver" and tabs[key]["light"] == "ok":
+                fib4 = [x.split(" (")[0] for x in (report.get("status_lines") or {}).get("liver", []) if x.startswith("FIB-4 ")]
+                parts = [fib4[0].split(". ")[0] if fib4 else a["headline"]]
+            elif "?" in a["headline"] or a["supporting"].startswith(a["headline"].split()[0]):
+                parts = [a["supporting"]]
+            text = ". ".join(x.rstrip(".") for x in parts if x)
+            hip = mods[module]["surfaces"]["roadmap"].get("hip_per_100")
+            rows.append((name, "check" if tile == "Finding to check" else tabs[key]["light"], "" if tabs[key]["light"] == "na" else text, hip, "10 years, hip"))
+        out["events"].append({"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"], "headline": catalog[pid]["headline"], "rows": rows})
+
     # Walkthrough
     session = WorksheetSession()
     session.state["input_assessment_date"] = WALK_DATE
@@ -234,6 +286,15 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         acts += (f'\n          <li class="ap-row"{" id=" + chr(34) + "ap-focus" + chr(34) if n == 1 else ""}><span class="ap-n">{n}</span><span class="ap-dom">{esc(a["label"])}</span>'
                  f'<span class="ap-act"><b>{esc(a["headline"])}</b>{sup}</span>{pop}</li>')
     checks = "".join(f'\n      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case={c["id"]}">{esc(c["name"])}, {c["age"]}</a><b>{esc(c["domain"])}:</b> <span class="ck-tag">{esc(c["tag"])}</span></div>' for c in d["checks"])
+    tabs_html, boards = "", ""
+    for i, p in enumerate(d["events"]):
+        tabs_html += f'<button type="button" role="tab" id="ev-t{i}" aria-controls="ev-p{i}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{esc(p["name"])}, {p["age"]}</button>'
+        rows_html = ""
+        for name, light, text, number, span in p["rows"]:
+            num = f'<span class="ev-n"><b>{round(number)}</b> in 100<small>{span}</small></span>' if number else ""
+            rows_html += f'<li class="{light}"><span class="ev-s">{LIGHTS[light]}</span><h3>{name}</h3><p>{esc(text)}</p>{num}</li>'
+        boards += (f'\n      <div class="ev-board" role="tabpanel" id="ev-p{i}" aria-labelledby="ev-t{i}"{"" if i == 0 else " hidden"}><p class="ev-who">{esc(p["headline"])}</p>'
+                   f'<ul class="ev-list">{rows_html}</ul><a class="go" href="https://app.riskcontinuum.health/try?case={p["id"]}">Open {esc(p["name"].split()[0])}&rsquo;s chart</a></div>')
     lib = ""
     for p in d["library"]:
         s = p["series"]
@@ -243,6 +304,7 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
                 f'<span class="lib-yrs">{first[0][:4]} to {last[0][:4]}</span><span class="lib-story">{esc(p["headline"])}</span></a></li>')
     return {
         "index.html": {
+            "events": f'<div class="ev-tabs" role="tablist" aria-label="Demo patients">{tabs_html}</div>{boards}\n      ',
             "walk-drivers": "".join(f"<li>{esc(x)}</li>" for x in drivers),
             "walk-note": note, "walk-plan": plan, "library": lib,
             "trend-data": f'<script type="application/json" id="trend-data">{compact(d["trend"])}</script>',

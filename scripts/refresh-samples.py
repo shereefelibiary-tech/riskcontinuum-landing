@@ -345,7 +345,7 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
             '<div class="wt-sim-out">'
             f'<div><small>Heart attack or stroke, 10 yr</small><b><s>{pct(now["r10"])}</s> &rarr; <span class="wt-t10">{pct(start["r10"])}</span></b></div>'
             f'<div><small>Heart failure, 10 yr</small><b><s>{pct(now["hf"])}</s> &rarr; <span class="wt-thf">{pct(start["hf"])}</span></b></div></div>'
-            '<a class="wt-btn ghost wt-show" href="#patient-view">Show patient &rarr;</a>'
+            '<a class="wt-btn ghost wt-show" href="/how-it-works#patient-view">Show patient &rarr;</a>'
             f'<div class="wt-plan-note"><small>Added to the note &middot; Risk Reduction Discussed</small><p class="wt-plan-line">{esc(start["note"])}</p></div>'
             f'<script type="application/json" id="wt-combos">{compact({"order": default, "now": now, "combos": w["combos"]})}</script>')
     acts = ""

@@ -62,9 +62,9 @@ EVENT_CASES = [
     ("Kidney failure", "omar-haddix", "On BP medication since 2019", "No UACR yet",
      "Creatinine is 1.03, but kidney risk can\u2019t be assessed without the urine test. UACR is next.",
      [r"2019-03-12.*amlodipine", r"cr=1\.03", "UACR not measured", "Kidney risk assessment incomplete", "Data to clarify: UACR"]),
-    ("Heart failure", "gary-novak", "BP 138/80", "NT-proBNP 286",
-     "10-year heart failure risk is 24.5%. Possible pre-heart failure: if there are no symptoms, an echocardiogram is next.",
-     [r"BP 138/80", r"NT-proBNP 286 pg/mL", r"PREVENT-HF 10y 24\.5%", r"possible pre-HF \(stage B\)\. If asymptomatic, obtain echocardiogram"]),
+    ("Heart failure", "gary-novak", "Ankle swelling by evening", "NT-proBNP 286",
+     "Checked at this visit because of the swelling, with type 2 diabetes and CKD G3a. The result is elevated and there has never been an echocardiogram, so an echo is next.",
+     [r"Mild ankle swelling by evening\. NT-proBNP is 286 pg/mL; he has never had an echocardiogram", r"NT-proBNP 286 pg/mL", r"T2DM with CKD G3aA2", r"NT-proBNP elevated", r"obtain echocardiogram"]),
     ("Cancer", "dale-hutchins", "Quit smoking in 2017", "Low-dose CT",
      "At 62, 32 pack-years qualify for lung cancer screening. No low-dose CT is on the chart.",
      [r"Quit date: 2017", r"Pack years: 32", "Lung screening not checked here \\(smoking history qualifies, USPSTF 2021\\)"]),
@@ -221,7 +221,7 @@ def engine(app: Path) -> dict:
         record, on, _ = visit(pid)
         res = showcase.run_visit(record, on, WorksheetSession())
         acts = [a for m in ("bone", "cancer", "liver", "aorta") for a in res["modules"][m]["surfaces"]["actions"]]
-        seen = "\n".join([showcase.chart_text(record, on), res["report"]["emr_note"], record.visits, str(record.smoking), str(record.meds)]
+        seen = "\n".join([showcase.chart_text(record, on), res["report"]["emr_note"], record.visits, str(record.stories), str(record.smoking), str(record.meds)]
                          + [f"{a['headline']}. {a['supporting']}" for a in acts])
         for needle in needles:
             if not re.search(needle, seen):

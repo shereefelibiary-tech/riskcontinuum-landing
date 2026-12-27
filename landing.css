@@ -1240,14 +1240,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible,
 .pv-close span { display: block; }
 
 /* From one patient to a population */
-.views { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 48px; }
-.views li { border-top: 2px solid var(--accent); padding-top: 20px; }
-.views h3 { font-size: 26px; line-height: 1.2; }
-.views p { margin-top: 10px; font-size: 17px; }
-.pop .traj { padding: 72px 0 0; border: 0; background: none; }
-.pop-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; margin-top: 72px; }
-.pop-note h3 { font-size: 30px; line-height: 1.2; }
-.pop-note p + p { margin-top: 14px; }
+.pop .traj { padding: 0; border: 0; background: none; }
 
 /* Engineered for clinical trust */
 .facts { width: 100%; border-collapse: collapse; margin-top: 44px; font-size: 17px; }
@@ -1307,7 +1300,7 @@ footer .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 
   .ev-board { padding: 22px 18px 24px; }
   .ev-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 14px; align-items: start; }
   .ev-list h3 { grid-area: 1 / 1; } .ev-list .ev-s { grid-area: 1 / 2; padding-top: 3px; } .ev-list p { grid-area: 2 / 1; } .ev-list .ev-n { grid-area: 2 / 2; }
-  .views, .pop-note, .two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .reads ul { columns: 1; }
   .nums { gap: 28px 20px; margin-top: 48px; }
   .facts, .facts tbody, .facts tr, .facts th, .facts td { display: block; width: auto; }

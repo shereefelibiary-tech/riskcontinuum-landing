@@ -71,7 +71,7 @@ EVENT_CASES = [
     ("Liver disease", "kevin-moriarty", "ALT 38, normal", "FIB-4 1.95",
      "AST, ALT and platelets are each in range. With age added, they point to a check for fibrosis. Elastography or an Enhanced Liver Fibrosis (ELF) blood test is next.",
      [r"\b38\b", r"\b172\b", r"FIB-4 1\.95 \u2192 elastography/ELF"]),
-    ("Aortic aneurysm", "george-whitaker", "Quit smoking in 2012", "One ultrasound",
+    ("Aortic aneurysm", "george-whitaker", "Quit smoking in 2012", "AAA screen US",
      "At 73, his smoking history qualifies him for one-time AAA screening. No ultrasound is on the chart, so ask.",
      [r"2012", r"No aortic ultrasound in this record; ask whether one was done"]),
 ]

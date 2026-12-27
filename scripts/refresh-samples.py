@@ -45,7 +45,7 @@ SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_dis
 # Each case lists the chart and engine text it was written from; the script stops if any of it is gone.
 EVENT_CASES = [
     ("Heart attack and stroke", "teresa-vance", "Chest CT, no pneumonia", "Coronary calcium",
-     "Mild coronary artery calcification is on the same report. Plaque is present, so a 10-year risk of 2% should not delay treatment. A moderate-intensity statin is reasonable.",
+     "Mild coronary artery calcification was incidentally noted. Plaque is present, so a 10-year risk of 2% should not delay treatment. A moderate-intensity statin is reasonable.",
      [r"No pneumonia or nodule\. Mild coronary artery calcification is present", r"10y 2\.4% \(Low\)", "plaque present; a low risk estimate should not delay treatment", "Moderate-intensity statin reasonable"]),
     ("Heart attack and stroke", "nora-bellamy", "LDL-C 146", "Father\u2019s MI at 47",
      "LDL-C has run 138 to 146 for ten years. The family history sits in a 2016 note. Lp(a) is the next test.",

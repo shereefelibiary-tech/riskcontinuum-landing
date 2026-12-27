@@ -11,7 +11,7 @@ Writes the generated blocks (<!-- samples:name -->) of index.html and how-it-wor
   trends          a Showcase patient's dated results
   events          every event on one chart, for three Showcase patients
   added checks    one engine line from each of five Showcase patients
-Numbers and statuses are never typed by hand; EVENT_CASES and LIBRARY_WORDS hold plain wording. --check writes nothing and exits 1 when the site differs from the engine.
+Numbers and statuses are never typed by hand; EVENT_CASES and LIBRARY_CASES hold plain wording. --check writes nothing and exits 1 when the site differs from the engine.
 """
 from __future__ import annotations
 
@@ -66,14 +66,40 @@ EVENT_CASES = [
      "At 73, his smoking history qualifies him for one-time AAA screening. No ultrasound is on the chart, so ask.",
      [r"2012", r"No aortic ultrasound in this record; ask whether one was done"]),
 ]
-LIBRARY_WORDS = {
-    'walter-beck': "On aspirin after a GI bleed, and A1c 5.9% on glipizide. Consider deprescribing.",
-    'luis-herrera': 'Prediabetes to type 2 diabetes with albuminuria over eight years.',
-    'denise-carter': 'Four BP medications and potassium 3.2. Not yet screened for primary aldosteronism.',
-    'harold-jennings': "eGFR 24, heavy albuminuria and potassium 5.4. Each kidney medication needs a safety check.",
-    'kevin-moriarty': "Normal liver enzymes, but an indeterminate FIB-4.",
-    'jerome-washington': "A1c 9.8% to 6.4% and UACR 186 to 24 in three years, with 52 lb of weight loss.",
-}
+# The case list: everyday visits first, then more complex ones (owner, 2026-12-27). Same guard as EVENT_CASES.
+LIBRARY_CASES = [
+    ("Everyday visits", [
+        ("joyce-freeman", "Annual physical", "All in range",
+         "BP 112/70, LDL-C 94 and A1c 5.1%. No medication indicated.",
+         [r"bp=112/70 wt=142 lip=94/", r"a1c=5\.1", "No lipid-lowering medication indicated", "No glycemic action", "Continue routine BP surveillance"]),
+        ("andre-lewis", "BP, weight and smoking", "30-year risk 14%",
+         "10-year risk is only 2%. Quit smoking first. Lifestyle for BP, and a statin is reasonable for LDL-C 158.",
+         [r"10y 2\.3% \(Low\), 30y 13\.9%", "Strongly recommend smoking cessation", r"Moderate-intensity statin reasonable\. LDL-C 158", "Address weight and sodium BP drivers for 3-6 months"]),
+        ("carol-nakamura", "High BP in the office", "154/90, home 121/75",
+         "Possible white-coat effect. Confirm before starting BP medication.",
+         [r"Home average 121/75: possible white-coat effect; confirm before starting BP medication\. Current BP 154/90"]),
+        ("robert-lindqvist", "\u201cDo I need a statin?\u201d", "CAC score 0",
+         "LDL-C 132 and a 10-year risk of 3.5%. The statin can wait.",
+         [r"10y 3\.5% \(Borderline\)", "CAC 0", r"Defer statin therapy\. LDL-C 132"]),
+        ("jerome-washington", "Diabetes follow-up", "A1c 9.8% to 6.4%",
+         "UACR went from 186 to 24, with 52 lb of weight loss since 2023. Diabetes is at goal.",
+         [r"2023-02-14 bp=150/92 wt=274 .*a1c=9\.8 .*uacr=186", r"2026-10-29 .*wt=222 .*a1c=6\.4 .*uacr=24", "Diabetes at goal"]),
+        ("patricia-dunn", "Cholesterol follow-up", "LDL-C 158 to 64",
+         "Rosuvastatin started after a CAC score of 92. LDL-C is under the goal of 100, five years after quitting smoking.",
+         [r"2022-11-16 .*lip=158/", r"2026-11-12 .*lip=64/", "CAC 92", r"LDL-C 64; target <100", r"former:2021"]),
+    ]),
+    ("More complex visits", [
+        ("denise-carter", "BP still high on four medications", "Potassium 3.2",
+         "Not yet screened for primary aldosteronism.",
+         [r"k=3\.2", r"(?i)apparent treatment-resistant hypertension", r"(?i)aldosterone/renin"]),
+        ("harold-jennings", "Advanced kidney disease", "eGFR 53 to 24",
+         "Heavy albuminuria and potassium 5.4. Each kidney medication needs a safety check.",
+         [r"eGFR 24", r"k=5\.4", "A3"]),
+        ("walter-beck", "Too many medications?", "A1c 5.9% on glipizide",
+         "Also on aspirin after a GI bleed. Consider deprescribing.",
+         [r"A1c 5\.9%", r"(?i)glipizide", r"(?i)aspirin", r"(?i)GI bleed|gastrointestinal bleed|upper GI"]),
+    ]),
+]
 TREND_PATIENT = "luis-herrera"
 CHECKS = [("kevin-moriarty", "FIB-4"), ("harold-jennings", "→ nephrology"), ("denise-carter", "ldosterone/renin"),
           ("gary-novak", "possible pre-HF"), ("linda-kowalski", "CHA2DS2")]
@@ -169,7 +195,6 @@ def engine(app: Path) -> dict:
 
     for t in trends:
         assert t["points"], t["key"]
-    out["library"] = [{k: p[k] for k in ("id", "name", "age", "sex", "headline", "series")} for p in catalog.values() if p["featured"]]
     out["library_size"] = len(catalog)
 
     out["checks"] = []
@@ -184,17 +209,22 @@ def engine(app: Path) -> dict:
         out["checks"].append({"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"], "sex": catalog[pid]["sex"],
                               "domain": domain, "tag": part.rstrip(".")})
 
-    # One case per event
-    out["events"] = []
-    for event, pid, alone, whole, said, needles in EVENT_CASES:
+    # One case per event, then the case list
+    def case(pid: str, needles: list[str], where: str) -> dict:
         record, on, _ = visit(pid)
         res = showcase.run_visit(record, on, WorksheetSession())
         acts = [a for m in ("bone", "cancer", "liver", "aorta") for a in res["modules"][m]["surfaces"]["actions"]]
-        seen = "\n".join([showcase.chart_text(record, on), res["report"]["emr_note"]] + [f"{a['headline']}. {a['supporting']}" for a in acts])
+        seen = "\n".join([showcase.chart_text(record, on), res["report"]["emr_note"], record.visits, str(record.smoking), json.dumps(catalog[pid].get("series") or {})]
+                         + [f"{a['headline']}. {a['supporting']}" for a in acts])
         for needle in needles:
             if not re.search(needle, seen):
-                raise SystemExit(f"{pid}, {event}: {needle!r} is no longer in the chart or the engine's output. Reword EVENT_CASES.")
-        out["events"].append({"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"], "event": event, "alone": alone, "whole": whole, "said": said})
+                raise SystemExit(f"{pid}, {where}: {needle!r} is no longer in the chart or the engine's output. Reword the case.")
+        return {"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"]}
+
+    out["events"] = [case(pid, needles, event) | {"event": event, "alone": alone, "whole": whole, "said": said}
+                     for event, pid, alone, whole, said, needles in EVENT_CASES]
+    out["library"] = [(group, [case(pid, needles, reason) | {"reason": reason, "big": big, "said": said} for pid, reason, big, said, needles in rows])
+                      for group, rows in LIBRARY_CASES]
 
     # Walkthrough
     session = WorksheetSession()
@@ -290,12 +320,12 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         cases += (f'\n      <li><h3>{esc(p["event"])}</h3><p class="rv-who"><a href="https://app.riskcontinuum.health/try?case={p["id"]}">{esc(p["name"])}, {p["age"]}</a></p>'
                   f'<p class="rv-pair"><span class="rv-alone">{esc(p["alone"])}</span> <b class="rv-whole">{esc(p["whole"])}</b></p><p class="rv-said">{esc(p["said"])}</p></li>')
     lib = ""
-    for p in d["library"]:
-        s = p["series"]
-        first, last = s["points"][0], s["points"][-1]
-        lib += (f'\n      <li><a href="https://app.riskcontinuum.health/try?case={p["id"]}"><span class="lib-who">{esc(p["name"])}, {p["age"]}</span>'
-                f'<span class="lib-num">{s["label"]} <b>{first[1]:g}</b> to <b>{last[1]:g}</b> <small>{esc(s["unit"])}</small></span>'
-                f'<span class="lib-yrs">{first[0][:4]} to {last[0][:4]}</span><span class="lib-story">{esc(LIBRARY_WORDS[p["id"]])}</span></a></li>')
+    for group, rows in d["library"]:
+        lib += f'\n      <h4>{esc(group)}</h4>\n      <ul>'
+        for p in rows:
+            lib += (f'\n        <li><a href="https://app.riskcontinuum.health/try?case={p["id"]}"><span class="lib-why">{esc(p["reason"])}</span>'
+                    f'<b class="lib-big">{esc(p["big"])}</b><span class="lib-story">{esc(p["said"])}</span><span class="lib-who">{esc(p["name"])}, {p["age"]}</span></a></li>')
+        lib += "\n      </ul>"
     return {
         "index.html": {
             "events": f'<ul class="rv">{cases}\n    </ul>\n      ',

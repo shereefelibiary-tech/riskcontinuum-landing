@@ -1228,10 +1228,6 @@ footer .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 
 .lib li { border-top: 1px solid var(--line-2); }
 .lib li a { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 20px 0 24px; text-decoration: none; height: 100%; align-content: start; }
 .lib-who { font-weight: 600; color: var(--ink); }
-.lib-yrs { grid-row: 1; grid-column: 2; font-size: 15px; color: var(--muted); }
-.lib-num { grid-column: 1 / -1; font-family: var(--display); font-size: 23px; color: var(--body); }
-.lib-num b { font-weight: 500; color: var(--accent); }
-.lib-num small { font-size: 15px; color: var(--muted); }
 .lib-story { grid-column: 1 / -1; font-size: 16px; line-height: 1.5; }
 .lib li a:hover .lib-who { color: var(--accent); }
 .ck-line a { display: inline-block; min-width: 190px; color: var(--accent); font-weight: 600; text-decoration: none; }

@@ -44,21 +44,33 @@ SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_dis
 # One patient per event: what one value says alone, and what the whole chart says (owner, 2026-12-27).
 # Each case lists the chart and engine text it was written from; the script stops if any of it is gone.
 EVENT_CASES = [
-    ("Heart attack and stroke", "mei-ling-zhao", "A1c 5.6%", "Fasting glucose 138",
-     "Anemia and alpha-thalassemia trait make this A1c unreliable. Two fasting values are in the diabetes range. Moderate-intensity statin recommended.",
-     [r"HGBA1C\s+5\.6|A1c 5\.6%", r"138 mg/dL \(08/25/2026\)", r"129 mg/dL \(07/02/2024\)", r"(?i)alpha thalassemia trait", r"(?i)anemia", "judge by glucose or CGM", "Moderate-intensity statin recommended"]),
+    ("Heart attack and stroke", "teresa-vance", "Chest CT, no pneumonia", "Coronary calcium",
+     "Mild coronary artery calcification is on the same report. Plaque is present, so a 10-year risk of 2% should not delay treatment. A moderate-intensity statin is reasonable.",
+     [r"No pneumonia or nodule\. Mild coronary artery calcification is present", r"10y 2\.4% \(Low\)", "plaque present; a low risk estimate should not delay treatment", "Moderate-intensity statin reasonable"]),
+    ("Heart attack and stroke", "nora-bellamy", "LDL-C 146", "Father\u2019s MI at 47",
+     "LDL-C has run 138 to 146 for ten years. The family history sits in a 2016 note. Lp(a) is the next test.",
+     [r"2016-04-12 .*lip=138/", r"2026-09-22 .*lip=146/", "Father had a heart attack at 47", "Father MI age 47", r"Data to clarify: Lp\(a\)"]),
+    ("Heart attack and stroke", "marisol-quintero", "Lp(a) 188. Now what?", "LDL-C under 100",
+     "PREVENT doesn\u2019t include Lp(a). A moderate-intensity statin is reasonable, with an LDL-C goal under 100. Offer first-degree relatives a one-time Lp(a) test.",
+     [r"Lp\(a\) 188 nmol/L is inherited: offer first-degree relatives a one-time Lp\(a\) test", r"Moderate-intensity statin reasonable\. LDL-C 136\. If treatment is selected: LDL-C goal <100"]),
+    ("Heart attack and stroke", "robert-lindqvist", "LDL-C 132", "CAC score 0",
+     "10-year risk is 3.5%. With a calcium score of 0, the statin can wait.",
+     [r"10y 3\.5% \(Borderline\)", "CAC 0", r"Defer statin therapy\. LDL-C 132"]),
+    ("Heart attack and stroke", "renee-colbert", "BP 126/78", "A1c 6.2%, in 2024",
+     "That was in the prediabetes range two years ago, with no repeat on the chart. Recheck A1c and add a first UACR.",
+     [r"2024-10-08 .*a1c=6\.2", r"2026-11-03 bp=126/78 wt=179(?!.*a1c)", r"Data to clarify: A1c \(last 10/2024\), UACR"]),
+    ("Kidney failure", "omar-haddix", "On BP medication since 2019", "No UACR yet",
+     "Creatinine is 1.03, but kidney risk can\u2019t be assessed without the urine test. UACR is next.",
+     [r"2019-03-12.*amlodipine", r"cr=1\.03", "UACR not measured", "Kidney risk assessment incomplete", "Data to clarify: UACR"]),
     ("Heart failure", "gary-novak", "BP 138/80", "NT-proBNP 286",
      "10-year heart failure risk is 24.5%. Possible pre-heart failure: if there are no symptoms, an echocardiogram is next.",
      [r"BP 138/80", r"NT-proBNP 286 pg/mL", r"PREVENT-HF 10y 24\.5%", r"possible pre-HF \(stage B\)\. If asymptomatic, obtain echocardiogram"]),
-    ("Kidney failure", "samuel-adeyemi", "Creatinine 1.16", "UACR 42 to 171",
-     "UACR quadrupled in under six years, and Samuel\u2019s mother started dialysis at 63. An ACE inhibitor or ARB is next.",
-     [r"1\.16", r"\b171\b", r"\b42\b", r"started dialysis at age 63", r"Start ACEi/ARB when clinically appropriate"]),
+    ("Cancer", "dale-hutchins", "Quit smoking in 2017", "Low-dose CT",
+     "At 62, 32 pack-years qualify for lung cancer screening. No low-dose CT is on the chart.",
+     [r"Quit date: 2017", r"Pack years: 32", "Lung screening not checked here \\(smoking history qualifies, USPSTF 2021\\)"]),
     ("Fracture and falls", "ruth-abramson", "7.5 mg of prednisone", "T-score \u22122.6",
      "Four years ago it was \u22121.9. Now it is osteoporosis, with a 4% chance of a hip fracture in 10 years. Consider treatment.",
      [r"7\.5 mg", r"(?i)osteoporosis, T -2\.6 \(Left Femoral Neck\)", r"T-score -1\.9", r"FRAX major 22\.4%, hip 4\.1%", "Consider osteoporosis treatment"]),
-    ("Cancer", "luis-herrera", "FIT negative", "Due since 2024",
-     "That FIT was in October 2023, and it repeats every year. Colorectal screening is due.",
-     [r"FIT 10/03/2023: NEGATIVE", r"Last FIT 10/2023; repeat was due 10/2024 \(every year\)"]),
     ("Liver disease", "kevin-moriarty", "ALT 38, normal", "FIB-4 1.95",
      "AST, ALT and platelets are each in range. With age added, they point to a check for fibrosis. Elastography or ELF is next.",
      [r"\b38\b", r"\b172\b", r"FIB-4 1\.95 \u2192 elastography/ELF"]),
@@ -72,21 +84,12 @@ LIBRARY_CASES = [
         ("joyce-freeman", "Annual physical", "All in range",
          "BP 112/70, LDL-C 94 and A1c 5.1%. No medication indicated.",
          [r"bp=112/70 wt=142 lip=94/", r"a1c=5\.1", "No lipid-lowering medication indicated", "No glycemic action", "Continue routine BP surveillance"]),
-        ("andre-lewis", "BP, weight and smoking", "30-year risk 14%",
-         "10-year risk is only 2%. Quit smoking first. Lifestyle for BP, and a statin is reasonable for LDL-C 158.",
-         [r"10y 2\.3% \(Low\), 30y 13\.9%", "Strongly recommend smoking cessation", r"Moderate-intensity statin reasonable\. LDL-C 158", "Address weight and sodium BP drivers for 3-6 months"]),
         ("carol-nakamura", "High BP in the office", "154/90, home 121/75",
          "Possible white-coat effect. Confirm before starting BP medication.",
          [r"Home average 121/75: possible white-coat effect; confirm before starting BP medication\. Current BP 154/90"]),
-        ("robert-lindqvist", "\u201cDo I need a statin?\u201d", "CAC score 0",
-         "LDL-C 132 and a 10-year risk of 3.5%. The statin can wait.",
-         [r"10y 3\.5% \(Borderline\)", "CAC 0", r"Defer statin therapy\. LDL-C 132"]),
         ("jerome-washington", "Diabetes follow-up", "A1c 9.8% to 6.4%",
          "UACR went from 186 to 24, with 52 lb of weight loss since 2023. Diabetes is at goal.",
          [r"2023-02-14 bp=150/92 wt=274 .*a1c=9\.8 .*uacr=186", r"2026-10-29 .*wt=222 .*a1c=6\.4 .*uacr=24", "Diabetes at goal"]),
-        ("patricia-dunn", "Cholesterol follow-up", "LDL-C 158 to 64",
-         "Rosuvastatin started after a CAC score of 92. LDL-C is under the goal of 100, five years after quitting smoking.",
-         [r"2022-11-16 .*lip=158/", r"2026-11-12 .*lip=64/", "CAC 92", r"LDL-C 64; target <100", r"former:2021"]),
     ]),
     ("More complex visits", [
         ("denise-carter", "BP still high on four medications", "Potassium 3.2",
@@ -178,9 +181,13 @@ def engine(app: Path) -> dict:
                                "cite": f"{rec['short']} {rec['label']}" if rec else ""})
 
     # Showcase patients: the current visit, run as the public page runs it.
+    sys.path.insert(0, str(Path(__file__).parent))
+    from site_cases import SITE_RECORDS
+    from tools.showcase.record import age_on
+
     def visit(pid: str) -> tuple:
-        record = showcase.get(pid)
-        on = showcase.visits_of(record)[-1]
+        record = SITE_RECORDS.get(pid) or showcase.get(pid)
+        on = record.visits.strip().splitlines()[-1].split()[0]
         session = WorksheetSession()
         result = showcase.run_visit(record, on, session)
         return record, on, result
@@ -214,12 +221,12 @@ def engine(app: Path) -> dict:
         record, on, _ = visit(pid)
         res = showcase.run_visit(record, on, WorksheetSession())
         acts = [a for m in ("bone", "cancer", "liver", "aorta") for a in res["modules"][m]["surfaces"]["actions"]]
-        seen = "\n".join([showcase.chart_text(record, on), res["report"]["emr_note"], record.visits, str(record.smoking), json.dumps(catalog[pid].get("series") or {})]
+        seen = "\n".join([showcase.chart_text(record, on), res["report"]["emr_note"], record.visits, str(record.smoking), str(record.meds)]
                          + [f"{a['headline']}. {a['supporting']}" for a in acts])
         for needle in needles:
             if not re.search(needle, seen):
                 raise SystemExit(f"{pid}, {where}: {needle!r} is no longer in the chart or the engine's output. Reword the case.")
-        return {"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"]}
+        return {"id": pid, "name": record.name, "age": age_on(record.born, on), "opens": pid in catalog}
 
     out["events"] = [case(pid, needles, event) | {"event": event, "alone": alone, "whole": whole, "said": said}
                      for event, pid, alone, whole, said, needles in EVENT_CASES]
@@ -316,8 +323,13 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
                  f'<span class="ap-act"><b>{esc(a["headline"])}</b>{sup}</span>{pop}</li>')
     checks = "".join(f'\n      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case={c["id"]}">{esc(c["name"])}, {c["age"]}</a><b>{esc(c["domain"])}:</b> <span class="ck-tag">{esc(c["tag"])}</span></div>' for c in d["checks"])
     cases = ""
+    last = ""
     for p in d["events"]:
-        cases += (f'\n      <li><h3>{esc(p["event"])}</h3><p class="rv-who"><a href="https://app.riskcontinuum.health/try?case={p["id"]}">{esc(p["name"])}, {p["age"]}</a></p>'
+        who = f'{esc(p["name"])}, {p["age"]}'
+        if p["opens"]:
+            who = f'<a href="https://app.riskcontinuum.health/try?case={p["id"]}">{who}</a>'
+        head, last = "" if p["event"] == last else f'<h3>{esc(p["event"])}</h3>', p["event"]
+        cases += (f'\n      <li{"" if head else " class=" + chr(34) + "rv-more" + chr(34)}>{head}<p class="rv-who">{who}</p>'
                   f'<p class="rv-pair"><span class="rv-alone">{esc(p["alone"])}</span> <b class="rv-whole">{esc(p["whole"])}</b></p><p class="rv-said">{esc(p["said"])}</p></li>')
     lib = ""
     for group, rows in d["library"]:

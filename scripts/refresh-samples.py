@@ -72,7 +72,7 @@ EVENT_CASES = [
      "Four years ago it was \u22121.9. Now it is osteoporosis, with a 4% chance of a hip fracture in 10 years. Consider treatment.",
      [r"7\.5 mg", r"(?i)osteoporosis, T -2\.6 \(Left Femoral Neck\)", r"T-score -1\.9", r"FRAX major 22\.4%, hip 4\.1%", "Consider osteoporosis treatment"]),
     ("Liver disease", "kevin-moriarty", "ALT 38, normal", "FIB-4 1.95",
-     "AST, ALT and platelets are each in range. With age added, they point to a check for fibrosis. Elastography or ELF is next.",
+     "AST, ALT and platelets are each in range. With age added, they point to a check for fibrosis. Elastography or an Enhanced Liver Fibrosis (ELF) blood test is next.",
      [r"\b38\b", r"\b172\b", r"FIB-4 1\.95 \u2192 elastography/ELF"]),
     ("Aortic aneurysm", "george-whitaker", "Quit smoking in 2012", "One ultrasound",
      "At 73, his smoking history qualifies him for one-time AAA screening. No ultrasound is on the chart, so ask.",

@@ -27,4 +27,8 @@ SITE_RECORDS = {r.id: r for r in [
  meds=(Med("2016-01-01",None,"losartan (COZAAR)","50 mg, Oral, DAILY"),Med("2018-01-01",None,"atorvastatin (LIPITOR)","20 mg, Oral, DAILY")),
  visits="2024-06-11 bp=128/78 wt=188 lip=84/45/128 a1c=5.5 cr=0.95 uacr=9\n2026-08-18 bp=126/76 wt=190 lip=82/46/124 a1c=5.5 cr=0.97 uacr=10 k=4.4",
  smoking=(("","former:2017:32:1.0"),),events=(("2023-05-09","screen","Colonoscopy 05/09/2023: normal, no polyps. Repeat in 10 years."),),**B),
+    Record(id="paula-reyes",name="Paula Reyes",sex="female",born="1972-05-16",height_in=65,problems=(("2025-11-04","Nephrolithiasis"),),
+ visits="2024-11-12 bp=118/74 wt=148 lip=108/58/96 a1c=5.4 cr=0.74 uacr=7\n2026-12-08 bp=120/76 wt=150 lip=110/57/98 a1c=5.4 cr=0.76 uacr=8 k=4.3",
+ events=(("2025-11-04","imaging","CT ABDOMEN AND PELVIS WITHOUT CONTRAST 11/04/2025\nIMPRESSION:\n1. 4 mm right ureteral stone.\n2. Incidental 1.8 cm left adrenal nodule, indeterminate. Follow-up adrenal protocol CT is recommended in 12 months."),
+  ("2026-03-10","screen","Mammogram 03/10/2026: BI-RADS 1 negative."),("2022-06-14","screen","Colonoscopy 06/14/2022: normal, no polyps. Repeat in 10 years.")),**B),
 ]}

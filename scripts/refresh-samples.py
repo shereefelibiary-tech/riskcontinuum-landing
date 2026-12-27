@@ -75,6 +75,13 @@ EVENT_CASES = [
      "At 73, his smoking history qualifies him for one-time AAA screening. No ultrasound is on the chart, so ask.",
      [r"2012", r"No aortic ultrasound in this record; ask whether one was done"]),
 ]
+# Needs the imaging follow-up module (app pull request 479): publish only once that is live. Checked whenever the app
+# given has the module (first run 2026-12-27).
+IMAGING_CASES = [
+    ("Incidental findings", "paula-reyes", "CT for a kidney stone", "Follow-up overdue",
+     "The November 2025 report also describes a 1.8 cm left adrenal nodule and asks for a repeat CT in 12 months. No repeat is on the chart.",
+     "Adrenal nodule 1.8 cm, left; CT abdomen/pelvis 11/2025. Report asks for follow-up in 12 months, was due 11/2026."),
+]
 # The case list: everyday visits first, then more complex ones (owner, 2026-12-27). Same guard as EVENT_CASES.
 LIBRARY_CASES = [
     ("Everyday visits", [
@@ -227,6 +234,15 @@ def engine(app: Path) -> dict:
 
     out["events"] = [case(pid, needles, event) | {"event": event, "alone": alone, "whole": whole, "said": said}
                      for event, pid, alone, whole, said, needles in EVENT_CASES]
+    for event, pid, alone, whole, said, line in IMAGING_CASES:
+        record, on, _ = visit(pid)
+        if (app / "api/imaging_api.py").exists():
+            from datetime import date
+            from api.imaging_api import imaging
+            res = showcase.run_visit(record, on, WorksheetSession())
+            if line not in imaging(res["chart"], date.fromisoformat(on), patient=res["session"].last[0])["surfaces"]["note"]:
+                raise SystemExit(f"{pid}, {event}: the imaging module no longer says {line!r}. Reword IMAGING_CASES.")
+        out["events"].append({"id": pid, "name": record.name, "age": age_on(record.born, on), "opens": False, "event": event, "alone": alone, "whole": whole, "said": said})
     out["library"] = [(group, [case(pid, needles, reason) | {"reason": reason, "big": big, "said": said} for pid, reason, big, said, needles in rows])
                       for group, rows in LIBRARY_CASES]
 

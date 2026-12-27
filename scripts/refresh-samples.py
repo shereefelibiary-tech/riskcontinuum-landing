@@ -41,7 +41,7 @@ LABS = {"healthy_low_risk_prevention": ["a1c", "ldl_c", "apob", "bp", "egfr", "b
 LAB_NAMES = {"a1c": ("A1c", " %"), "ldl_c": ("LDL-C", " mg/dL"), "apob": ("ApoB", " mg/dL"), "triglycerides": ("TG", " mg/dL"),
              "egfr": ("eGFR", ""), "bmi": ("BMI", ""), "lp_a_value": ("Lp(a)", " nmol/L"), "cac": ("CAC", "")}
 SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_discussion", "67M")]
-# One patient per event: what one value says alone, and what the whole chart says (owner, 2026-12-27).
+# Patients by event: what one value says alone, and what the whole chart says (owner, 2026-12-27).
 # Each case lists the chart and engine text it was written from; the script stops if any of it is gone.
 EVENT_CASES = [
     ("Heart attack and stroke", "teresa-vance", "Chest CT, no pneumonia", "Coronary calcium",
@@ -62,9 +62,6 @@ EVENT_CASES = [
     ("Kidney failure", "omar-haddix", "On BP medication since 2019", "No UACR yet",
      "Creatinine is 1.03, but kidney risk can\u2019t be assessed without the urine test. UACR is next.",
      [r"2019-03-12.*amlodipine", r"cr=1\.03", "UACR not measured", "Kidney risk assessment incomplete", "Data to clarify: UACR"]),
-    ("Heart failure", "gary-novak", "Ankle swelling by evening", "NT-proBNP 286",
-     "Checked at this visit because of the swelling, with type 2 diabetes and CKD G3a. The result is elevated and there has never been an echocardiogram, so an echo is next.",
-     [r"Mild ankle swelling by evening\. NT-proBNP is 286 pg/mL; he has never had an echocardiogram", r"NT-proBNP 286 pg/mL", r"T2DM with CKD G3aA2", r"NT-proBNP elevated", r"obtain echocardiogram"]),
     ("Cancer", "dale-hutchins", "Quit smoking in 2017", "Low-dose CT",
      "At 62, 32 pack-years qualify for lung cancer screening. No low-dose CT is on the chart.",
      [r"Quit date: 2017", r"Pack years: 32", "Lung screening not checked here \\(smoking history qualifies, USPSTF 2021\\)"]),

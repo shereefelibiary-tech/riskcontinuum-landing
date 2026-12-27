@@ -57,7 +57,7 @@ EVENT_CASES = [
      "10-year risk is 3.5%. With a calcium score of 0, the statin can wait.",
      [r"10y 3\.5% \(Borderline\)", "CAC 0", r"Defer statin therapy\. LDL-C 132"]),
     ("Heart attack and stroke", "renee-colbert", "BP 126/78", "A1c 6.2%, in 2024",
-     "That was in the prediabetes range two years ago, with no repeat on the chart. Recheck A1c and add a first UACR.",
+     "Two years ago, in the prediabetes range, with no repeat on the chart. Recheck A1c and add a first UACR.",
      [r"2024-10-08 .*a1c=6\.2", r"2026-11-03 bp=126/78 wt=179(?!.*a1c)", r"Data to clarify: A1c \(last 10/2024\), UACR"]),
     ("Kidney failure", "omar-haddix", "On BP medication since 2019", "No UACR yet",
      "Creatinine is 1.03, but kidney risk can\u2019t be assessed without the urine test. UACR is next.",

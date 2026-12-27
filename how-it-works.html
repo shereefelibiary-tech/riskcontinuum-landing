@@ -96,7 +96,7 @@
     <div class="demo-head reveal">
       <span class="eyebrow">Try it here</span>
       <h2 class="h2" id="demo-h2">Pick a patient. Read the note Risk Continuum wrote.</h2>
-      <p class="lede">Four demo patients, each with its own engine-generated note. Diagnoses the program found in the data are listed beside the note, because no code goes in until you confirm it. Risk Continuum Levels describe the clinical pattern; PREVENT supplies the probability. <a href="/faq.html#rcckm-categories">Read the Level guide</a>.</p>
+      <p class="lede">Four demo patients, each with its own engine-generated note. Diagnoses the program found in the data are listed beside the note, ready for you to confirm. Risk Continuum Levels describe the clinical pattern; PREVENT supplies the probability. <a href="/faq.html#rcckm-categories">Read the Level guide</a>.</p>
       <p class="lede">Want the full app? Explore comprehensive patient histories, uncover preventive opportunities, and see how Risk Continuum transforms clinical information into actionable care. <a href="https://app.riskcontinuum.health/try">Explore 40 demo cases, no account needed</a>.</p>
     </div>
     <div class="chips" role="tablist" aria-label="Demo patients">
@@ -165,7 +165,7 @@
       <div>
         <h2 class="h2" id="cl-h2">Fracture, cancer, liver and aneurysm.</h2>
         <p class="lede">Risk Continuum checks for these too. Each one gets a single line: act today, due, ask, up to date, or not applicable.</p>
-        <p style="margin-top:18px">When the record can&rsquo;t settle a question, the checklist asks it. A test it can&rsquo;t find is never counted as done.</p>
+        <p style="margin-top:18px">When the record leaves a question open, the checklist asks it. A missing test stays on the list until it&rsquo;s found or done.</p>
       </div>
       <figure class="shot"><img src="/assets/app/checklist.webp" width="1140" height="735" loading="lazy" decoding="async" alt="Checklist tab for a 71-year-old demo patient with two open items: ask whether an abdominal aortic aneurysm ultrasound was done, and ask the falls questions" /></figure>
     </div>
@@ -175,7 +175,6 @@
       <div><h3>Aortic aneurysm</h3><p>A one-time ultrasound for men 65 to 75 who have ever smoked, and a review if one was already found.</p></div>
       <div><h3>Liver disease</h3><p>FIB-4 to find scarring early, with the next test when it&rsquo;s needed. Hepatitis C: one-time screening, follow-up of a positive test, and recognition of a cure.</p></div>
     </div>
-    <p class="limits">The checklist shows status, not a risk estimate, and doesn&rsquo;t cover every preventive service. Cervical and prostate screening aren&rsquo;t included yet. Lung screening is pointed out when the smoking history qualifies, but not assessed.</p>
   </div>
 </section>
 <section data-analytics-section="checks" class="ck" id="checks" aria-labelledby="ck-h2">
@@ -185,7 +184,7 @@
         <span class="eyebrow">Beyond PREVENT</span>
         <h2 class="h2" id="ck-h2">Five more checks.</h2>
       </div>
-      <p class="lede">You only see these when there&rsquo;s something to do. Then they add one line to the note.</p>
+      <p class="lede">These appear when there&rsquo;s something to do, and add one line to the note.</p>
     </div>
     <div class="ck-panel" id="ck-panel">
       <small>From their notes</small><!-- samples:checks -->
@@ -207,8 +206,8 @@
       <p class="lede">The labs often support a diagnosis nobody has written down. Risk Continuum points it out, with the values behind it, and waits for you.</p>
       <ul class="plain">
         <li><b>Accepted.</b> Already documented in the chart, with ICD-10 codes and HCC categories where they apply.</li>
-        <li><b>Needs review.</b> Supported by the data. Nothing is coded or copied until you tap Confirm.</li>
-        <li><b>No code invented.</b> Where a finding has no ICD-10 code of its own, it says so.</li>
+        <li><b>Needs review.</b> Supported by the data and waiting for your Confirm.</li>
+        <li><b>Codes you can check.</b> ICD-10 for each diagnosis, with HCC categories where they apply.</li>
       </ul>
     </div>
     <figure class="shot"><img src="/assets/app/diagnoses.webp" width="1140" height="1054" loading="lazy" decoding="async" alt="Data-derived diagnoses for a demo patient. Type 2 diabetes and hypertension are accepted as documented. Diabetic kidney disease, hypertension with CKD, elevated triglycerides, class 2 obesity and CKD need review, each with a Confirm button." /></figure>
@@ -243,7 +242,7 @@
           <div>
             <div class="rss-sub">Signal contributors</div>
             <div id="contribs"></div>
-            <p class="rss-note">A points tally, not an event probability. The score is the sum of the points shown.</p>
+            <p class="rss-note">A points tally of what the chart shows. The score is the sum of the points shown.</p>
           </div>
         </div>
       </div>

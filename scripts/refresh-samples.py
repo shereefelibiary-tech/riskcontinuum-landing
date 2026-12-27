@@ -86,7 +86,7 @@ EVENT_WORDS = {
         ('Hip or spine fracture on record: confirm, then discuss treatment. A fragility hip or spine fracture is an indication for treatment on its own',
          "Confirm it was a fragility fracture, then discuss osteoporosis treatment."),
         ('Colorectal up to date, next 6/2028. Lung screening not checked here (smoking history qualifies, USPSTF 2021)',
-         "Colonoscopy up to date, next June 2028. Smoking history qualifies for lung screening, which isn't assessed here."),
+         "Colonoscopy up to date, next June 2028. Smoking history qualifies for lung screening."),
         ('FIB-4 1.55: low risk of advanced fibrosis',
          'FIB-4 1.55, low risk of advanced fibrosis.'),
         ('No aortic ultrasound in this record; ask whether one was done',

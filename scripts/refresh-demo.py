@@ -123,7 +123,7 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
  <div style="height:18px"></div>
  <div class="trynow">
   <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this case in the app</a>
-  <p>No account needed. It runs on your device.</p>
+  <p>No account needed. Everything runs on your device.</p>
  </div>
 </section>
 <section data-analytics-section="demo_steps">
@@ -141,7 +141,7 @@ footer{font-size:13px;color:var(--faint);padding:16px 0 40px;text-align:center}f
 </section>
 <section class="cta" data-analytics-section="demo_cta">
  <h2>See this patient in the full app.</h2>
- <p>No account needed. It runs on your device.</p>
+ <p>No account needed. Everything runs on your device.</p>
  <a class="btn" href="https://app.riskcontinuum.health/try?case=__CASE__">Try this case in the app</a>
  <a class="alt" href="https://app.riskcontinuum.health/try">See 40 more patients</a>
  <p class="own">Ready for your own patient? <a href="https://app.riskcontinuum.health/sign-up">Create a free account</a>. Sign in with an emailed code; chart text is read on your device and never sent to our servers.</p>

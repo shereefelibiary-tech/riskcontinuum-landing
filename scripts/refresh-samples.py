@@ -11,7 +11,7 @@ Writes the generated blocks (<!-- samples:name -->) of index.html and how-it-wor
   trends          a Showcase patient's dated results
   events          every event on one chart, for three Showcase patients
   added checks    one engine line from each of five Showcase patients
-Numbers and statuses are never typed by hand; EVENT_WORDS and LIBRARY_WORDS hold plain wording. --check writes nothing and exits 1 when the site differs from the engine.
+Numbers and statuses are never typed by hand; EVENT_CASES and LIBRARY_CASES hold plain wording. --check writes nothing and exits 1 when the site differs from the engine.
 """
 from __future__ import annotations
 
@@ -41,67 +41,65 @@ LABS = {"healthy_low_risk_prevention": ["a1c", "ldl_c", "apob", "bp", "egfr", "b
 LAB_NAMES = {"a1c": ("A1c", " %"), "ldl_c": ("LDL-C", " mg/dL"), "apob": ("ApoB", " mg/dL"), "triglycerides": ("TG", " mg/dL"),
              "egfr": ("eGFR", ""), "bmi": ("BMI", ""), "lp_a_value": ("Lp(a)", " nmol/L"), "cac": ("CAC", "")}
 SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_discussion", "67M")]
-EVENT_PATIENTS = ["ruth-abramson", "gary-novak", "george-whitaker"]
-# Plain wording for the site. Each line sits beside the engine line it was written from; the script stops if that line changes.
-EVENT_WORDS = {
-    'ruth-abramson': ('On prednisone for polymyalgia rheumatica for a year. Glucose and BP are up, and bone density is down.', [
-        ('Moderate-intensity statin recommended. Start antihypertensive therapy; home average 137/82 confirms',
-         "Moderate-intensity statin recommended. Start BP medication; home BP averages 137/82."),
-        ('Lower blood pressure: 6% to 3%',
-         'Lowering systolic BP to 120 brings this down to about 3%.'),
-        ('Stable',
-         'eGFR and UACR stable.'),
-        ('Consider osteoporosis treatment. Osteoporosis, T -2.6 (Left Femoral Neck); FRAX major 22.4%, hip 4.1%',
-         'Osteoporosis on DEXA, T‑score −2.6. Consider treatment.'),
-        ('Breast up to date, next 8/2027; Colorectal up to date, next 1/2028. Dense breast tissue (category C)',
-         'Mammogram and colonoscopy up to date. Dense breast tissue.'),
-        ('No liver action',
-         'No action needed.'),
-        ('',
-         ''),
+# Patients by event: what one value says alone, and what the whole chart says (owner, 2026-12-27).
+# Each case lists the chart and engine text it was written from; the script stops if any of it is gone.
+EVENT_CASES = [
+    ("Heart attack and stroke", "teresa-vance", "Chest CT, no pneumonia", "Coronary calcium",
+     "Mild coronary artery calcification is on the same report. Plaque is present, so a 10-year risk of 2% should not delay treatment. A moderate-intensity statin is reasonable.",
+     [r"No pneumonia or nodule\. Mild coronary artery calcification is present", r"10y 2\.4% \(Low\)", "plaque present; a low risk estimate should not delay treatment", "Moderate-intensity statin reasonable"]),
+    ("Heart attack and stroke", "nora-bellamy", "LDL-C 146", "Father\u2019s MI at 47",
+     "LDL-C has run 138 to 146 for ten years. The family history sits in a 2016 note. Lp(a) is the next test.",
+     [r"2016-04-12 .*lip=138/", r"2026-09-22 .*lip=146/", "Father had a heart attack at 47", "Father MI age 47", r"Data to clarify: Lp\(a\)"]),
+    ("Heart attack and stroke", "marisol-quintero", "Lp(a) 188. Now what?", "LDL-C under 100",
+     "PREVENT doesn\u2019t include Lp(a). A moderate-intensity statin is reasonable, with an LDL-C goal under 100. Offer first-degree relatives a one-time Lp(a) test.",
+     [r"Lp\(a\) 188 nmol/L is inherited: offer first-degree relatives a one-time Lp\(a\) test", r"Moderate-intensity statin reasonable\. LDL-C 136\. If treatment is selected: LDL-C goal <100"]),
+    ("Heart attack and stroke", "robert-lindqvist", "LDL-C 132", "CAC score 0",
+     "10-year risk is 3.5%. With a calcium score of 0, the statin can wait.",
+     [r"10y 3\.5% \(Borderline\)", "CAC 0", r"Defer statin therapy\. LDL-C 132"]),
+    ("Heart attack and stroke", "renee-colbert", "BP 126/78", "A1c 6.2%, in 2024",
+     "Two years ago, in the prediabetes range, with no repeat on the chart. Recheck A1c and add a first UACR.",
+     [r"2024-10-08 .*a1c=6\.2", r"2026-11-03 bp=126/78 wt=179(?!.*a1c)", r"Data to clarify: A1c \(last 10/2024\), UACR"]),
+    ("Kidney failure", "omar-haddix", "On BP medication since 2019", "No UACR yet",
+     "Creatinine is 1.03, but kidney risk can\u2019t be assessed without the urine test. UACR is next.",
+     [r"2019-03-12.*amlodipine", r"cr=1\.03", "UACR not measured", "Kidney risk assessment incomplete", "Data to clarify: UACR"]),
+    ("Cancer", "dale-hutchins", "Quit smoking in 2017", "Low-dose CT",
+     "At 62, 32 pack-years qualify for lung cancer screening. No low-dose CT is on the chart.",
+     [r"Quit date: 2017", r"Pack years: 32", "Lung screening not checked here \\(smoking history qualifies, USPSTF 2021\\)"]),
+    ("Fracture and falls", "ruth-abramson", "7.5 mg of prednisone", "T-score \u22122.6",
+     "Four years ago it was \u22121.9. Now it is osteoporosis, with a 4% chance of a hip fracture in 10 years. Consider treatment.",
+     [r"7\.5 mg", r"(?i)osteoporosis, T -2\.6 \(Left Femoral Neck\)", r"T-score -1\.9", r"FRAX major 22\.4%, hip 4\.1%", "Consider osteoporosis treatment"]),
+    ("Liver disease", "kevin-moriarty", "ALT 38, normal", "FIB-4 1.95",
+     "AST, ALT and platelets are each in range. With age added, they point to a check for fibrosis. Elastography or an Enhanced Liver Fibrosis (ELF) blood test is next.",
+     [r"\b38\b", r"\b172\b", r"FIB-4 1\.95 \u2192 elastography/ELF"]),
+    ("Aortic aneurysm", "george-whitaker", "Quit smoking in 2012", "One ultrasound",
+     "At 73, his smoking history qualifies him for one-time AAA screening. No ultrasound is on the chart, so ask.",
+     [r"2012", r"No aortic ultrasound in this record; ask whether one was done"]),
+]
+# The case list: everyday visits first, then more complex ones (owner, 2026-12-27). Same guard as EVENT_CASES.
+LIBRARY_CASES = [
+    ("Everyday visits", [
+        ("joyce-freeman", "Annual physical", "All in range",
+         "BP 112/70, LDL-C 94 and A1c 5.1%. No medication indicated.",
+         [r"bp=112/70 wt=142 lip=94/", r"a1c=5\.1", "No lipid-lowering medication indicated", "No glycemic action", "Continue routine BP surveillance"]),
+        ("carol-nakamura", "High BP in the office", "154/90, home 121/75",
+         "Possible white-coat effect. Confirm before starting BP medication.",
+         [r"Home average 121/75: possible white-coat effect; confirm before starting BP medication\. Current BP 154/90"]),
+        ("jerome-washington", "Diabetes follow-up", "A1c 9.8% to 6.4%",
+         "UACR went from 186 to 24, with 52 lb of weight loss since 2023. Diabetes is at goal.",
+         [r"2023-02-14 bp=150/92 wt=274 .*a1c=9\.8 .*uacr=186", r"2026-10-29 .*wt=222 .*a1c=6\.4 .*uacr=24", "Diabetes at goal"]),
     ]),
-    'gary-novak': ('Type 2 diabetes with CKD G3a. NT-proBNP is elevated, which raises concern for pre‑heart failure.', [
-        ('LDL-C 81; target <70. Confirm BP; optimize RAAS if persistent',
-         "LDL-C 81, goal under 70. Confirm BP and optimize treatment if it stays elevated."),
-        ('NT-proBNP elevated: possible pre-HF (stage B)',
-         'NT-proBNP elevated, possible stage B. Echocardiogram if asymptomatic.'),
-        ('SGLT2i recommended unless contraindicated',
-         "SGLT2 inhibitor recommended unless contraindicated."),
-        ('',
-         ''),
-        ('Repeat colonoscopy due. Last colonoscopy 10/2018; repeat was due 10/2025 (as the report recommends)',
-         'Repeat colonoscopy was due October 2025.'),
-        ('Check for liver fibrosis. FIB-4 1.57 → elastography/ELF',
-         'FIB-4 1.57, indeterminate. Elastography or ELF next.'),
-        ('',
-         ''),
+    ("More complex visits", [
+        ("denise-carter", "BP still high on four medications", "Potassium 3.2",
+         "Not yet screened for primary aldosteronism.",
+         [r"k=3\.2", r"(?i)apparent treatment-resistant hypertension", r"(?i)aldosterone/renin"]),
+        ("harold-jennings", "Advanced kidney disease", "eGFR 53 to 24",
+         "Heavy albuminuria and potassium 5.4. Each kidney medication needs a safety check.",
+         [r"eGFR 24", r"k=5\.4", "A3"]),
+        ("walter-beck", "Too many medications?", "A1c 5.9% on glipizide",
+         "Also on aspirin after a GI bleed. Consider deprescribing.",
+         [r"A1c 5\.9%", r"(?i)glipizide", r"(?i)aspirin", r"(?i)GI bleed|gastrointestinal bleed|upper GI"]),
     ]),
-    'george-whitaker': ("Hip fracture two years ago. No DEXA on the chart.", [
-        ('Confirm BP; optimize current therapy if persistent',
-         "Confirm BP and optimize treatment if it stays elevated."),
-        ('Lower blood pressure: 13% to 9%',
-         'Lowering systolic BP to 120 brings this down to about 9%.'),
-        ('Stable',
-         'eGFR and UACR stable.'),
-        ('Hip or spine fracture on record: confirm, then discuss treatment. A fragility hip or spine fracture is an indication for treatment on its own',
-         "Confirm it was a fragility fracture, then discuss osteoporosis treatment."),
-        ('Colorectal up to date, next 6/2028. Lung screening not checked here (smoking history qualifies, USPSTF 2021)',
-         "Colonoscopy up to date, next June 2028. Smoking history qualifies for lung screening."),
-        ('FIB-4 1.55: low risk of advanced fibrosis',
-         'FIB-4 1.55, low risk of advanced fibrosis.'),
-        ('No aortic ultrasound in this record; ask whether one was done',
-         "No AAA ultrasound on the chart. Ask whether one was done."),
-    ]),
-}
-LIBRARY_WORDS = {
-    'walter-beck': "On aspirin after a GI bleed, and A1c 5.9% on glipizide. Consider deprescribing.",
-    'luis-herrera': 'Prediabetes to type 2 diabetes with albuminuria over eight years.',
-    'denise-carter': 'Four BP medications and potassium 3.2. Not yet screened for primary aldosteronism.',
-    'harold-jennings': "eGFR 24, heavy albuminuria and potassium 5.4. Each kidney medication needs a safety check.",
-    'kevin-moriarty': "Normal liver enzymes, but an indeterminate FIB-4.",
-    'jerome-washington': "A1c 9.8% to 6.4% and UACR 186 to 24 in three years, with 52 lb of weight loss.",
-}
-LIGHTS = {"act": "Act today", "due": "Due", "info": "Ask", "ok": "Nothing due", "check": "To check", "est": "", "na": "Doesn't apply"}
+]
 TREND_PATIENT = "luis-herrera"
 CHECKS = [("kevin-moriarty", "FIB-4"), ("harold-jennings", "→ nephrology"), ("denise-carter", "ldosterone/renin"),
           ("gary-novak", "possible pre-HF"), ("linda-kowalski", "CHA2DS2")]
@@ -180,9 +178,13 @@ def engine(app: Path) -> dict:
                                "cite": f"{rec['short']} {rec['label']}" if rec else ""})
 
     # Showcase patients: the current visit, run as the public page runs it.
+    sys.path.insert(0, str(Path(__file__).parent))
+    from site_cases import SITE_RECORDS
+    from tools.showcase.record import age_on
+
     def visit(pid: str) -> tuple:
-        record = showcase.get(pid)
-        on = showcase.visits_of(record)[-1]
+        record = SITE_RECORDS.get(pid) or showcase.get(pid)
+        on = record.visits.strip().splitlines()[-1].split()[0]
         session = WorksheetSession()
         result = showcase.run_visit(record, on, session)
         return record, on, result
@@ -197,7 +199,6 @@ def engine(app: Path) -> dict:
 
     for t in trends:
         assert t["points"], t["key"]
-    out["library"] = [{k: p[k] for k in ("id", "name", "age", "sex", "headline", "series")} for p in catalog.values() if p["featured"]]
     out["library_size"] = len(catalog)
 
     out["checks"] = []
@@ -212,59 +213,22 @@ def engine(app: Path) -> dict:
         out["checks"].append({"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"], "sex": catalog[pid]["sex"],
                               "domain": domain, "tag": part.rstrip(".")})
 
-    # Every event on one chart
-    out["events"] = []
-    for pid in EVENT_PATIENTS:
+    # One case per event, then the case list
+    def case(pid: str, needles: list[str], where: str) -> dict:
         record, on, _ = visit(pid)
-        session = WorksheetSession()
-        res = showcase.run_visit(record, on, session)
-        report, mods = res["report"], res["modules"]
-        act = {a["domain_id"]: a for a in report["actions"]}
-        sim = simulate(session, {})
-        tabs = {t["id"]: t for t in mods["tabs"]}
+        res = showcase.run_visit(record, on, WorksheetSession())
+        acts = [a for m in ("bone", "cancer", "liver", "aorta") for a in res["modules"][m]["surfaces"]["actions"]]
+        seen = "\n".join([showcase.chart_text(record, on), res["report"]["emr_note"], record.visits, str(record.stories), str(record.smoking), str(record.meds)]
+                         + [f"{a['headline']}. {a['supporting']}" for a in acts])
+        for needle in needles:
+            if not re.search(needle, seen):
+                raise SystemExit(f"{pid}, {where}: {needle!r} is no longer in the chart or the engine's output. Reword the case.")
+        return {"id": pid, "name": record.name, "age": age_on(record.born, on), "opens": pid in catalog}
 
-        def first(text: str) -> str:
-            return re.split(r"(?<=\.) (?=[A-Z])", text)[0].rstrip(".")
-
-        heart, lit = [], False
-        for key in ("lipid_lowering", "blood_pressure"):
-            a = act[key]
-            m = re.match(r"LDL-C (\d+); target <(\d+)", a["supporting"])
-            if a["headline"].startswith("Currently receiving") and m and int(m[1]) < int(m[2]):
-                continue  # on treatment and at target
-            heart.append(first(a["supporting"]) if a["headline"].startswith("Currently receiving") else a["headline"])
-            lit = lit or a["state"] == "action"
-        prevent = report["prevent"]
-        rows = [("Heart attack and stroke", "act" if lit else "ok", ". ".join(heart), prevent["ascvd_10y"], "10-year risk")]
-        if "heart_failure" in act:
-            rows.append(("Heart failure", "act", act["heart_failure"]["headline"], prevent["hf_10y"], "10-year risk"))
-        else:
-            o = next(o for o in sim["options"] if o["id"] == "bp_hf")
-            rows.append(("Heart failure", "est", f"{o['name']}: {round(prevent['hf_10y'])}% to {round(o['risk_after'])}%", prevent["hf_10y"], "10-year risk"))
-        k = act["kidney_protection"]
-        kfre = sim["now"].get("kfre_5y") if k["state"] != "complete" else None
-        kidney_text = k["headline"] if k["state"] == "complete" else first(re.sub(r" \([^)]*\)", "", k["supporting"]))
-        rows.append(("Kidney failure", "ok" if k["state"] == "complete" else "act", kidney_text, kfre, "5-year risk"))
-        for key, module, name in (("fracture", "bone", "Fracture and falls"), ("cancer", "cancer", "Cancer"), ("liver", "liver", "Liver disease"), ("aorta", "aorta", "Aortic aneurysm")):
-            a = mods[module]["surfaces"]["actions"][0]
-            parts = [a["headline"], a["supporting"]]
-            tile = tabs[key]["status"]
-            if tile == "Finding to check":  # nothing due, one finding to read
-                parts = [re.sub(r" \d+ findings? to check in Why\.?", "", a["supporting"]), a["why"]["because"][-1]["text"]]
-            elif key == "liver" and tabs[key]["light"] == "ok":
-                fib4 = [x.split(" (")[0] for x in (report.get("status_lines") or {}).get("liver", []) if x.startswith("FIB-4 ")]
-                parts = [fib4[0].split(". ")[0] if fib4 else a["headline"]]
-            elif "?" in a["headline"] or a["supporting"].startswith(a["headline"].split()[0]):
-                parts = [a["supporting"]]
-            text = ". ".join(x.rstrip(".") for x in parts if x)
-            hip = mods[module]["surfaces"]["roadmap"].get("hip_per_100")
-            rows.append((name, "check" if tile == "Finding to check" else tabs[key]["light"], "" if tabs[key]["light"] == "na" else text, hip, "10-year risk, hip"))
-        headline, words = EVENT_WORDS[pid]
-        for row, (engine_line, _) in zip(rows, words, strict=True):
-            if esc(row[2]) != esc(engine_line):
-                raise SystemExit(f"{pid}, {row[0]}: the engine now says {row[2]!r}. Reword EVENT_WORDS.")
-        rows = [(n, light, said, number, span) for (n, light, _, number, span), (_, said) in zip(rows, words)]
-        out["events"].append({"id": pid, "name": catalog[pid]["name"], "age": catalog[pid]["age"], "headline": headline, "rows": rows})
+    out["events"] = [case(pid, needles, event) | {"event": event, "alone": alone, "whole": whole, "said": said}
+                     for event, pid, alone, whole, said, needles in EVENT_CASES]
+    out["library"] = [(group, [case(pid, needles, reason) | {"reason": reason, "big": big, "said": said} for pid, reason, big, said, needles in rows])
+                      for group, rows in LIBRARY_CASES]
 
     # Walkthrough
     session = WorksheetSession()
@@ -355,25 +319,25 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         acts += (f'\n          <li class="ap-row"{" id=" + chr(34) + "ap-focus" + chr(34) if n == 1 else ""}><span class="ap-n">{n}</span><span class="ap-dom">{esc(a["label"])}</span>'
                  f'<span class="ap-act"><b>{esc(a["headline"])}</b>{sup}</span>{pop}</li>')
     checks = "".join(f'\n      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case={c["id"]}">{esc(c["name"])}, {c["age"]}</a><b>{esc(c["domain"])}:</b> <span class="ck-tag">{esc(c["tag"])}</span></div>' for c in d["checks"])
-    tabs_html, boards = "", ""
-    for i, p in enumerate(d["events"]):
-        tabs_html += f'<button type="button" role="tab" id="ev-t{i}" aria-controls="ev-p{i}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{esc(p["name"])}, {p["age"]}</button>'
-        rows_html = ""
-        for name, light, text, number, span in p["rows"]:
-            num = f'<span class="ev-n"><b>{round(number)}%</b><small>{span}</small></span>' if number else ""
-            rows_html += f'<li class="{light}">{f'<span class="ev-s">{LIGHTS[light]}</span>' if LIGHTS[light] else ""}<h3>{name}</h3><p>{esc(text)}</p>{num}</li>'
-        boards += (f'\n      <div class="ev-board" role="tabpanel" id="ev-p{i}" aria-labelledby="ev-t{i}"{"" if i == 0 else " hidden"}><p class="ev-who">{esc(p["headline"])}</p>'
-                   f'<ul class="ev-list">{rows_html}</ul><a class="go" href="https://app.riskcontinuum.health/try?case={p["id"]}">Open {esc(p["name"].split()[0])}&rsquo;s chart</a></div>')
+    cases = ""
+    last = ""
+    for p in d["events"]:
+        who = f'{esc(p["name"])}, {p["age"]}'
+        if p["opens"]:
+            who = f'<a href="https://app.riskcontinuum.health/try?case={p["id"]}">{who}</a>'
+        head, last = "" if p["event"] == last else f'<h3>{esc(p["event"])}</h3>', p["event"]
+        cases += (f'\n      <li{"" if head else " class=" + chr(34) + "rv-more" + chr(34)}>{head}<p class="rv-who">{who}</p>'
+                  f'<p class="rv-pair"><span class="rv-alone">{esc(p["alone"])}</span> <b class="rv-whole">{esc(p["whole"])}</b></p><p class="rv-said">{esc(p["said"])}</p></li>')
     lib = ""
-    for p in d["library"]:
-        s = p["series"]
-        first, last = s["points"][0], s["points"][-1]
-        lib += (f'\n      <li><a href="https://app.riskcontinuum.health/try?case={p["id"]}"><span class="lib-who">{esc(p["name"])}, {p["age"]}</span>'
-                f'<span class="lib-num">{s["label"]} <b>{first[1]:g}</b> to <b>{last[1]:g}</b> <small>{esc(s["unit"])}</small></span>'
-                f'<span class="lib-yrs">{first[0][:4]} to {last[0][:4]}</span><span class="lib-story">{esc(LIBRARY_WORDS[p["id"]])}</span></a></li>')
+    for group, rows in d["library"]:
+        lib += f'\n      <h4>{esc(group)}</h4>\n      <ul>'
+        for p in rows:
+            lib += (f'\n        <li><a href="https://app.riskcontinuum.health/try?case={p["id"]}"><span class="lib-why">{esc(p["reason"])}</span>'
+                    f'<b class="lib-big">{esc(p["big"])}</b><span class="lib-story">{esc(p["said"])}</span><span class="lib-who">{esc(p["name"])}, {p["age"]}</span></a></li>')
+        lib += "\n      </ul>"
     return {
         "index.html": {
-            "events": f'<div class="ev-tabs" role="tablist" aria-label="Demo patients">{tabs_html}</div>{boards}\n      ',
+            "events": f'<ul class="rv">{cases}\n    </ul>\n      ',
             "walk-drivers": "".join(f"<li>{esc(x)}</li>" for x in drivers),
             "walk-note": note, "walk-plan": plan, "library": lib,
             "trend-data": f'<script type="application/json" id="trend-data">{compact(d["trend"])}</script>',

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Risk Continuum | Clinical intelligence for proactive care</title>
   <meta name="description" content="Risk Continuum reads the patient&rsquo;s chart and shows what is due to help prevent a heart attack, stroke, kidney failure, fracture and more: risk you can see, next steps with their guidelines, and a plan to share with the patient." />
-  <meta name="theme-color" content="#F8F5F3" />
+  <meta name="theme-color" content="#4A0A17" />
   <link rel="canonical" href="https://riskcontinuum.health/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Risk Continuum" />
@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/landing.css" />
+  <link rel="stylesheet" href="/home.css" />
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Risk Continuum", "url": "https://riskcontinuum.health/", "logo": "https://riskcontinuum.health/assets/brand/risk-continuum/risk-continuum-icon-512.png", "slogan": "Reconcile. Curate. Care.", "founder": {"@type": "Person", "name": "Shereef El-Ibiary, MD", "jobTitle": "Internal Medicine physician"}}, {"@type": "SoftwareApplication", "name": "Risk Continuum", "applicationCategory": "MedicalApplication", "operatingSystem": "Web", "url": "https://app.riskcontinuum.health/", "description": "Clinical decision support for preventive care: PREVENT risk assessment, CKM staging, guideline-cited next steps, treatment simulation and patient roadmaps.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free for individual clinicians"}}]}
   </script>
@@ -40,13 +41,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="rc-logo" viewBox="0 0 900 300">
-    <g fill="#861327" transform="translate(-44.2 -46) scale(.675)">
+    <g style="fill:var(--logo-dot,#861327)" transform="translate(-44.2 -46) scale(.675)">
       <circle cx="372.25" cy="190.75" r="18.75"/><circle cx="507" cy="186.5" r="35.5"/><circle cx="669.5" cy="180.5" r="51.25"/><circle cx="851.5" cy="172" r="64.75"/><circle cx="1050.5" cy="161.25" r="80"/>
     </g>
-    <text x="450" y="218" text-anchor="middle" textLength="884" lengthAdjust="spacing" font-family="Jost, 'Instrument Sans', sans-serif" font-size="74" font-weight="500" fill="#1D1416">RISK CONTINUUM</text>
-    <line x1="64" x2="236" y1="272" y2="272" stroke="#861327" stroke-width="3"/>
-    <line x1="664" x2="836" y1="272" y2="272" stroke="#861327" stroke-width="3"/>
-    <text x="450" y="291" text-anchor="middle" textLength="300" lengthAdjust="spacing" font-family="Jost, 'Instrument Sans', sans-serif" font-size="50" font-weight="500" fill="#861327">HEALTH</text>
+    <text x="450" y="218" text-anchor="middle" textLength="884" lengthAdjust="spacing" font-family="Jost, 'Instrument Sans', sans-serif" font-size="74" font-weight="500" style="fill:var(--logo-ink,#1D1416)">RISK CONTINUUM</text>
+    <line x1="64" x2="236" y1="272" y2="272" style="stroke:var(--logo-dot,#861327)" stroke-width="3"/>
+    <line x1="664" x2="836" y1="272" y2="272" style="stroke:var(--logo-dot,#861327)" stroke-width="3"/>
+    <text x="450" y="291" text-anchor="middle" textLength="300" lengthAdjust="spacing" font-family="Jost, 'Instrument Sans', sans-serif" font-size="50" font-weight="500" style="fill:var(--logo-dot,#861327)">HEALTH</text>
   </symbol>
 </svg>
 
@@ -92,8 +93,9 @@
   </div>
 </header>
 <main id="main">
-<!-- 1. HERO: unchanged -->
+<!-- 1. HERO -->
 <section data-analytics-section="hero" class="hero hx" aria-labelledby="hero-h1">
+  <div class="hx-sky" aria-hidden="true"><svg class="hx-fan" viewBox="0 0 1440 560" preserveAspectRatio="none"><defs><linearGradient id="fan-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset="0" stop-color="#F3B9C2" stop-opacity=".05"/><stop offset=".62" stop-color="#F3B9C2" stop-opacity=".34"/><stop offset="1" stop-color="#F3B9C2" stop-opacity=".62"/></linearGradient></defs><g><path d="M-20 560 C 420 552, 860 556, 1460 552"/><path d="M-20 559 C 420 550, 860 550, 1460 536"/><path d="M-20 558 C 420 548, 860 541, 1460 517"/><path d="M-20 557 C 420 546, 860 532, 1460 496"/><path d="M-20 556 C 420 544, 860 522, 1460 474"/><path d="M-20 555 C 420 542, 860 512, 1460 451"/><path d="M-20 554 C 420 540, 860 502, 1460 428"/><path d="M-20 553 C 420 538, 860 491, 1460 404"/><path d="M-20 552 C 420 535, 860 480, 1460 379"/><path d="M-20 551 C 420 533, 860 469, 1460 354"/><path d="M-20 550 C 420 531, 860 458, 1460 329"/><path d="M-20 549 C 420 529, 860 447, 1460 303"/><path d="M-20 548 C 420 527, 860 435, 1460 277"/><path d="M-20 547 C 420 525, 860 424, 1460 250"/><path d="M-20 546 C 420 523, 860 412, 1460 223"/><path d="M-20 544 C 420 521, 860 400, 1460 196"/><path d="M-20 543 C 420 519, 860 388, 1460 168"/><path d="M-20 542 C 420 517, 860 376, 1460 141"/><path d="M-20 541 C 420 515, 860 363, 1460 113"/><path d="M-20 540 C 420 513, 860 351, 1460 85"/><path d="M-20 539 C 420 511, 860 338, 1460 56"/><path d="M-20 538 C 420 509, 860 326, 1460 28"/><path d="M-20 537 C 420 506, 860 313, 1460 -1"/><path d="M-20 536 C 420 504, 860 300, 1460 -30"/><path d="M-20 535 C 420 502, 860 287, 1460 -59"/><path d="M-20 534 C 420 500, 860 275, 1460 -89"/><path d="M-20 533 C 420 498, 860 262, 1460 -118"/><path d="M-20 532 C 420 496, 860 248, 1460 -148"/><path d="M-20 531 C 420 494, 860 235, 1460 -178"/><path d="M-20 530 C 420 492, 860 222, 1460 -208"/></g></svg></div>
   <div class="wrap">
     <div class="hero-lockup">
         <svg class="logo hero-mark" viewBox="0 0 900 300" role="img" aria-label="Risk Continuum Health"><use href="#rc-logo"/></svg>
@@ -146,7 +148,7 @@
 </section>
 
 <!-- 2. SEE IT RUN -->
-<section data-analytics-section="how" class="band tint" id="ecosystem" aria-labelledby="eco-h2">
+<section data-analytics-section="how" class="band events" id="ecosystem" aria-labelledby="eco-h2">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h2" id="eco-h2">What are we trying to prevent?</h2>
@@ -163,12 +165,11 @@
 </section>
 <section data-analytics-section="walkthrough" class="wt" id="walkthrough" aria-labelledby="wt-h2">
   <div class="wrap">
-    <div class="wt-head center reveal">
-      <span class="eyebrow">See it run</span>
+    <div class="wt-head">
       <h2 class="h2" id="wt-h2">From chart text to a plan in about a minute.</h2>
       <p class="lede">Here is the heart and kidney side of a visit: paste, apply, assess, review, and try a plan when there&rsquo;s a decision to make.</p>
     </div>
-    <div class="wt-body reveal">
+    <div class="wt-body">
       <ol class="wt-rail"><li><button type="button" class="wt-step" data-i="0" aria-controls="wt-panel-0"><span class="wt-n">01</span><span class="wt-t"><b>Copy from the EMR</b><i class="wt-short">Paste</i><span>Paste de-identified chart text or your SmartPhrase.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="1" aria-controls="wt-panel-1"><span class="wt-n">02</span><span class="wt-t"><b>Parse and apply</b><i class="wt-short">Apply</i><span>A rule-based parser fills the worksheet and shows each value it found, and what is missing.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="2" aria-controls="wt-panel-2"><span class="wt-n">03</span><span class="wt-t"><b>Start Assessment</b><i class="wt-short">Assess</i><span>Level, PREVENT and staging, back in seconds from a deterministic engine.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="3" aria-controls="wt-panel-3"><span class="wt-n">04</span><span class="wt-t"><b>Check it against your read</b><i class="wt-short">Review</i><span>The note is ready to paste.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="4" aria-controls="wt-panel-4"><span class="wt-n">05</span><span class="wt-t"><b>Try a plan, if there&#x27;s a decision</b><i class="wt-short">Try a plan</i><span>Run the simulator, tap Show patient to hand them the screen, and add the plan you agree on to the note.</span></span><span class="wt-bar"><i></i></span></button></li></ol>
       <div class="wt-win">
         <div class="wt-chrome"><span></span><span></span><span></span><b class="wt-crumb">Risk Continuum &middot; Paste</b><button type="button" class="wt-play" aria-label="Pause walkthrough">Pause</button></div>
@@ -273,9 +274,9 @@ Management Considerations:
       <h2 class="h2" id="vv-h2">One screen for the visit.</h2>
       <p class="lede">Visit view puts the whole conversation in one place: the curve, what to address, and the note.</p>
       <ul class="plain">
-        <li><b>Urgent things first.</b> A red dot marks what can&rsquo;t wait, such as metformin with an eGFR below 30.</li>
-        <li><b>Heart, heart failure and kidney.</b> Each outcome has its own picture.</li>
-        <li><b>Everything else that&rsquo;s due.</b> Fracture, cancer screening, aneurysm and liver items sit on the same screen.</li>
+        <li><b>High-priority findings first.</b> A red dot marks what to address first, such as metformin with an eGFR below 30.</li>
+        <li><b>Cardiovascular and kidney risk.</b> Heart attack and stroke, heart failure, and kidney failure each have their own risk estimate.</li>
+        <li><b>Everything else that&rsquo;s due.</b> Bone density, cancer screening, aneurysm and liver items sit on the same screen.</li>
         <li><b>What a test could change.</b> See whether an ApoB or calcium score would alter the plan before you order it.</li>
         <li><b>Something to take home.</b> A QR code opens the plan on the patient&rsquo;s phone.</li>
       </ul>
@@ -288,12 +289,12 @@ Management Considerations:
 <!-- 3. ONE CLINICAL PICTURE -->
 
 <!-- 5. CHANGES OVER TIME -->
-<section class="band pop" id="population" aria-labelledby="pop-h2">
-  <div class="wrap">
+<section class="pop" id="population" aria-labelledby="pop-h2">
     <div data-analytics-section="trajectory" class="traj" id="trajectory">
-    <div class="traj-head reveal">
+    <div class="wrap">
+    <div class="traj-head">
       <h2 class="h2" id="pop-h2">Slow changes are easy to miss.</h2>
-      <p class="lede">Luis is 52. His eGFR has stayed above 80 for eight years. Over the last six, his UACR rose from 14 to 148.</p>
+      <p class="lede">Luis is 52. eGFR has stayed above 80 for eight years. Over the last six, UACR rose from 14 to 148.</p>
     </div>
     <div class="spark-grid" id="sparks">
       <div class="spark big">
@@ -307,7 +308,8 @@ Management Considerations:
     <p class="traj-note">Demo patient, dated results from the chart text. Trends add context to the assessment. <a class="go" href="https://app.riskcontinuum.health/try?case=luis-herrera">Step through all five visits</a></p>
     <!-- samples:trend-data --><script type="application/json" id="trend-data">{"id":"luis-herrera","who":"Luis Herrera, 52","headline":"Eight years from prediabetes to albuminuria, one ordinary visit at a time.","series":[{"key":"a1c","label":"A1c","unit":"%","ws_key":"input_a1c","lower_is_better":true,"refs":[5.7,6.5],"points":[{"date":"2018-02-06","value":5.8,"qualifier":null},{"date":"2019-03-05","value":6.0,"qualifier":null},{"date":"2020-11-17","value":6.4,"qualifier":null},{"date":"2022-01-25","value":7.1,"qualifier":null},{"date":"2022-08-09","value":6.7,"qualifier":null},{"date":"2023-09-19","value":7.3,"qualifier":null},{"date":"2024-10-22","value":7.6,"qualifier":null},{"date":"2025-06-10","value":7.4,"qualifier":null},{"date":"2026-10-13","value":7.8,"qualifier":null}],"current":7.8,"current_date":"2026-10-13","reference":5.8,"reference_date":"2018-02-06","trend_allowed":true,"direction":"mixed","absolute_change":2.0,"percent_change":34.5,"span_days":3171,"summary":"A1c has varied; current 7.8% versus 5.8% initially and remains above the <7% goal"},{"key":"egfr","label":"eGFR","unit":"mL/min/1.73m²","ws_key":"input_egfr","lower_is_better":false,"refs":[60.0],"points":[{"date":"2018-02-06","value":109.0,"qualifier":null},{"date":"2019-03-05","value":109.0,"qualifier":null},{"date":"2020-11-17","value":107.0,"qualifier":null},{"date":"2022-01-25","value":106.0,"qualifier":null},{"date":"2023-09-19","value":99.0,"qualifier":null},{"date":"2024-10-22","value":95.0,"qualifier":null},{"date":"2025-06-10","value":92.0,"qualifier":null},{"date":"2026-10-13","value":88.0,"qualifier":null}],"current":88.0,"current_date":"2026-10-13","reference":109.0,"reference_date":"2018-02-06","trend_allowed":true,"direction":"worsening","absolute_change":-21.0,"percent_change":-19.3,"span_days":3171,"summary":"current eGFR 88"},{"key":"uacr","label":"UACR","unit":"mg/g","ws_key":"input_uacr","lower_is_better":true,"refs":[30.0,300.0],"points":[{"date":"2020-11-17","value":14.0,"qualifier":null},{"date":"2022-01-25","value":34.0,"qualifier":null},{"date":"2023-09-19","value":61.0,"qualifier":null},{"date":"2024-10-22","value":96.0,"qualifier":null},{"date":"2026-10-13","value":148.0,"qualifier":null}],"current":148.0,"current_date":"2026-10-13","reference":14.0,"reference_date":"2020-11-17","trend_allowed":true,"direction":"worsening","absolute_change":134.0,"percent_change":957.1,"span_days":2156,"summary":"Albuminuria increased from A1 to A2; current UACR 148 mg/g"},{"key":"ldl_c","label":"LDL-C","unit":"mg/dL","ws_key":"input_ldl_c","lower_is_better":true,"refs":[],"points":[{"date":"2020-11-17","value":131.0,"qualifier":null},{"date":"2022-01-25","value":126.0,"qualifier":null},{"date":"2023-09-19","value":122.0,"qualifier":null},{"date":"2024-10-22","value":125.0,"qualifier":null},{"date":"2026-10-13","value":121.0,"qualifier":null}],"current":121.0,"current_date":"2026-10-13","reference":131.0,"reference_date":"2020-11-17","trend_allowed":true,"direction":"stable","absolute_change":-10.0,"percent_change":-7.6,"span_days":2156,"summary":"current LDL-C 121 mg/dL; current triglycerides 231 mg/dL and remain elevated"},{"key":"non_hdl_c","label":"Non-HDL-C","unit":"mg/dL","ws_key":"","lower_is_better":true,"refs":[],"points":[{"date":"2020-11-17","value":171.0,"qualifier":null},{"date":"2022-01-25","value":166.0,"qualifier":null},{"date":"2023-09-19","value":165.0,"qualifier":null},{"date":"2024-10-22","value":169.0,"qualifier":null},{"date":"2026-10-13","value":167.0,"qualifier":null}],"current":167.0,"current_date":"2026-10-13","reference":171.0,"reference_date":"2020-11-17","trend_allowed":true,"direction":"stable","absolute_change":-4.0,"percent_change":-2.3,"span_days":2156,"summary":""},{"key":"tc","label":"Total cholesterol","unit":"mg/dL","ws_key":"input_tc","lower_is_better":true,"refs":[],"points":[{"date":"2020-11-17","value":209.0,"qualifier":null},{"date":"2022-01-25","value":204.0,"qualifier":null},{"date":"2023-09-19","value":202.0,"qualifier":null},{"date":"2024-10-22","value":206.0,"qualifier":null},{"date":"2026-10-13","value":203.0,"qualifier":null}],"current":203.0,"current_date":"2026-10-13","reference":209.0,"reference_date":"2020-11-17","trend_allowed":true,"direction":"stable","absolute_change":-6.0,"percent_change":-2.9,"span_days":2156,"summary":""},{"key":"hdl_c","label":"HDL-C","unit":"mg/dL","ws_key":"input_hdl_c","lower_is_better":false,"refs":[],"points":[{"date":"2020-11-17","value":38.0,"qualifier":null},{"date":"2022-01-25","value":38.0,"qualifier":null},{"date":"2023-09-19","value":37.0,"qualifier":null},{"date":"2024-10-22","value":37.0,"qualifier":null},{"date":"2026-10-13","value":36.0,"qualifier":null}],"current":36.0,"current_date":"2026-10-13","reference":38.0,"reference_date":"2020-11-17","trend_allowed":true,"direction":"stable","absolute_change":-2.0,"percent_change":-5.3,"span_days":2156,"summary":""},{"key":"triglycerides","label":"Triglycerides","unit":"mg/dL","ws_key":"input_triglycerides","lower_is_better":true,"refs":[150.0],"points":[{"date":"2020-11-17","value":212.0,"qualifier":null},{"date":"2022-01-25","value":206.0,"qualifier":null},{"date":"2023-09-19","value":224.0,"qualifier":null},{"date":"2024-10-22","value":219.0,"qualifier":null},{"date":"2026-10-13","value":231.0,"qualifier":null}],"current":231.0,"current_date":"2026-10-13","reference":212.0,"reference_date":"2020-11-17","trend_allowed":true,"direction":"stable","absolute_change":19.0,"percent_change":9.0,"span_days":2156,"summary":""},{"key":"sbp","label":"Systolic BP","unit":"mmHg","ws_key":"input_sbp","lower_is_better":true,"refs":[130.0],"points":[{"date":"2024-10-22","value":142.0,"qualifier":null},{"date":"2025-06-10","value":138.0,"qualifier":null},{"date":"2026-10-13","value":140.0,"qualifier":null}],"current":140.0,"current_date":"2026-10-13","reference":142.0,"reference_date":"2024-10-22","trend_allowed":true,"direction":"stable","absolute_change":-2.0,"percent_change":-1.4,"span_days":721,"summary":""},{"key":"weight","label":"Weight","unit":"lb","ws_key":"input_weight_lb","lower_is_better":null,"refs":[],"points":[{"date":"2022-08-09","value":221.0,"qualifier":null},{"date":"2023-09-19","value":226.0,"qualifier":null},{"date":"2024-10-22","value":229.0,"qualifier":null},{"date":"2025-06-10","value":228.0,"qualifier":null},{"date":"2026-10-13","value":231.0,"qualifier":null}],"current":231.0,"current_date":"2026-10-13","reference":221.0,"reference_date":"2022-08-09","trend_allowed":true,"direction":"increasing","absolute_change":10.0,"percent_change":4.5,"span_days":1526,"summary":"Weight increased from 221 to 231 lb"}]}</script><!-- /samples:trend-data -->
     </div>
-    <div class="lib" id="showcase">
+    </div>
+    <div class="lib" id="showcase"><div class="wrap">
       <h3>Forty demo cases, each with years of history.</h3>
       <p>They open in the full app, with no account. Each chart is read and assessed on your device, the way yours would be.</p>
       <ul><!-- samples:library -->
@@ -318,12 +320,11 @@ Management Considerations:
       <li><a href="https://app.riskcontinuum.health/try?case=kevin-moriarty"><span class="lib-who">Kevin Moriarty, 56</span><span class="lib-num">Platelets <b>238</b> to <b>172</b> <small></small></span><span class="lib-yrs">2017 to 2026</span><span class="lib-story">Normal liver enzymes, but an indeterminate FIB-4.</span></a></li>
       <li><a href="https://app.riskcontinuum.health/try?case=jerome-washington"><span class="lib-who">Jerome Washington, 58</span><span class="lib-num">A1c <b>8.4</b> to <b>6.4</b> <small>%</small></span><span class="lib-yrs">2018 to 2026</span><span class="lib-story">A1c 9.8% to 6.4% and UACR 186 to 24 in three years, with 52 lb of weight loss.</span></a></li><!-- /samples:library --></ul>
       <a class="go" href="https://app.riskcontinuum.health/try">See all forty</a>
-    </div>
-  </div>
+    </div></div>
 </section>
 
 <!-- CLINICAL TRUST -->
-<section data-analytics-section="guidelines" class="band tint" id="trust" aria-labelledby="trust-h2">
+<section data-analytics-section="guidelines" class="band trusted" id="trust" aria-labelledby="trust-h2">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h2" id="trust-h2">Engineered for clinical trust.</h2>
@@ -341,12 +342,11 @@ Management Considerations:
 <section data-analytics-section="founder" class="founder" id="founder" aria-labelledby="founder-h2">
   <div class="wrap">
     <div class="founder-grid">
-      <figure class="founder-fig reveal">
+      <figure class="founder-fig">
         <div class="founder-photo"><img src="/assets/founder-shereef-approved.png" width="1122" height="1402" alt="Shereef El-Ibiary, MD, founder of Risk Continuum, smiling in a black polo" loading="lazy" decoding="async" /></div>
         <figcaption>Shereef El-Ibiary, MD &middot; Founder, Risk Continuum</figcaption>
       </figure>
-      <div class="founder-copy reveal">
-        <span class="eyebrow">Meet the founder</span>
+      <div class="founder-copy">
         <h2 class="h2" id="founder-h2">Built by a physician. Designed around the patient.</h2>
         <p class="founder-name">Shereef El-Ibiary, MD</p>
         <p class="founder-cred">Internal Medicine &middot; Primary Care &middot; Hospital Medicine &middot; Population Health</p>
@@ -358,13 +358,14 @@ Management Considerations:
         <p class="founder-sign">Reconcile. Curate. Care.</p>
       </div>
     </div>
-    <div class="founder-quote reveal">
+    <div class="founder-quote">
       <blockquote>We have more knowledge, more effective treatments, and more opportunities to prevent disease than ever before. Risk Continuum exists to help bring those possibilities into everyday clinical care.</blockquote>
     </div>
   </div>
 </section>
 <!-- CLOSING -->
 <section class="cta" aria-labelledby="cta-h2">
+  <svg class="cta-dots" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="90" cy="372" r="22"/><circle cx="268" cy="372" r="52"/><circle cx="520" cy="372" r="96"/><circle cx="850" cy="372" r="150"/><circle cx="1270" cy="372" r="216"/></svg>
   <div class="wrap">
     <svg class="logo cta-mark" viewBox="0 0 900 300" aria-hidden="true"><use href="#rc-logo"/></svg>
     <h2 id="cta-h2">Try it yourself, or bring it to your team.</h2>
@@ -399,6 +400,7 @@ Management Considerations:
 </footer>
 
 <script src="/landing.js"></script>
+<script src="/home.js"></script>
 <script src="/contact.js" defer></script>
 <script src="/forms.js" defer></script>
 <script src="/rcckm-analytics.js" defer></script>

@@ -56,7 +56,7 @@
       var t = bySeries[k]; if (!t) return;
       var vals = t.points.map(function (p) { return p.value; }), X = xs(t), last = vals[vals.length - 1], quiet = t.direction !== "worsening" && t.direction !== "mixed";
       var d = document.createElement("div");
-      d.className = "spark reveal" + (quiet ? " up-good" : "");
+      d.className = "spark" + (quiet ? " up-good" : "");
       var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.18 || 1;
       var pts = vals.map(function (v, i) { return [6 + X[i] * 188, 50 - ((v - lo + pad) / (hi - lo + 2 * pad)) * 44]; });
       var dPath = "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L");
@@ -66,7 +66,7 @@
         '<svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".28"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>' +
         '<path class="ar" fill="url(#' + gid + ')" d="' + dPath + ' L194,56 L6,56 Z" opacity="0"/><path class="ln" d="' + dPath + '"/></svg>' +
         '<div class="delta">' + signed(t.absolute_change) + " since " + when(t.points[0].date) + '</div>';
-      sparks.appendChild(d); io.observe(d);
+      sparks.appendChild(d);
       sparkEls.push({ el: d, first: vals[0], last: last, dp: last % 1 ? 1 : 0 });
     });
     function drawSpark(s, delay) {
@@ -81,7 +81,7 @@
     }
     var big = document.getElementById("big-chart"), BIG = bySeries.uacr, BX = xs(BIG), drawn = false;
     function build() {
-      var W = Math.max(280, Math.round(big.getBoundingClientRect().width) || 520), H = W < 420 ? 230 : 250, L = 46, R = 20, T = 34, B = 40, hi = 180;
+      var W = Math.max(280, Math.round(big.getBoundingClientRect().width) || 520), H = W < 420 ? 230 : W < 760 ? 300 : 400, L = 46, R = 20, T = 34, B = 40, hi = 180;
       big.setAttribute("viewBox", "0 0 " + W + " " + H);
       function x(f) { return L + f * (W - L - R); }
       function y(v) { return H - B - (v / hi) * (H - T - B); }

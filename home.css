@@ -42,18 +42,16 @@ body { background: var(--paper); }
 .sec-head, .pop .traj-head { max-width: 980px; }
 .band { padding: 140px 0; }
 .events { padding-top: 120px; }
-.ev-tabs { gap: 8px 36px; margin-top: 56px; border-bottom: 1px solid var(--line-2); }
-.ev-tabs button { font: 500 21px var(--display); color: var(--muted); background: none; border: 0; border-radius: 0; padding: 10px 0 16px; margin-bottom: -1px; border-bottom: 3px solid transparent; }
-.ev-tabs button:hover { color: var(--ink); }
-.ev-tabs button[aria-selected="true"] { background: none; color: var(--accent); border-bottom-color: var(--accent); }
-.ev-board { padding: 34px 0 0; margin-top: 0; background: none; box-shadow: none; border-radius: 0; }
-.ev-who { font-size: clamp(22px, 2.2vw, 28px); }
-.ev-list { border-top: 0; margin-top: 26px; }
-.ev-list li { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 130px 150px; padding: 22px 0; gap: 4px 32px; }
-.ev-list h3 { grid-area: 1 / 1; font-size: clamp(25px, 2.7vw, 36px); line-height: 1.1; letter-spacing: -.02em; }
-.ev-list p { grid-area: 1 / 2; } .ev-list .ev-s { grid-area: 1 / 3; } .ev-list .ev-n { grid-area: 1 / 4; }
-.ev-n b { font-size: clamp(38px, 4vw, 54px); letter-spacing: -.03em; }
-.ev-board .go { display: inline-block; margin-top: 4px; }
+.rv { list-style: none; margin: 72px 0 40px; }
+.rv li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); grid-template-rows: auto 1fr auto; gap: 6px 40px; padding: 44px 0 48px; border-top: 1px solid var(--line-2); }
+.rv li:last-child { border-bottom: 1px solid var(--line-2); }
+.rv h3 { grid-area: 1 / 1; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.2; }
+.rv-who { grid-area: 2 / 1; font-size: 17px; }
+.rv-who a { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+.rv-pair { grid-area: 1 / 2 / 3; font-family: var(--display); line-height: 1; margin: 0; }
+.rv-alone { display: block; font-size: clamp(25px, 2.6vw, 36px); color: var(--muted); margin-bottom: 14px; }
+.rv-whole { display: block; font-weight: 500; font-size: clamp(46px, 7.4vw, 108px); letter-spacing: -.035em; line-height: .96; color: var(--accent); }
+.rv-said { grid-area: 3 / 2; font-size: 19px; line-height: 1.5; max-width: 58ch; margin: 18px 0 0; }
 
 /* See it run */
 .wt { padding: 0 0 140px; }
@@ -140,17 +138,15 @@ body { background: var(--paper); }
   .hx .hero-ctas .btn-ghost { background: #fff; border-color: var(--line-2); color: var(--ink); }
   .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spark-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; }
-  .ev-list li { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 120px 110px; gap: 4px 20px; }
 }
 @media (max-width: 860px) { footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 @media (max-width: 720px) {
+  .rv { margin-top: 44px; } .rv li { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; gap: 0; } .rv h3, .rv-who, .rv-pair, .rv-said { grid-area: auto; }
+  .rv h3 { font-size: 21px; } .rv-who { font-size: 16px; margin: 2px 0 20px; } .rv-alone { font-size: 24px; margin-bottom: 8px; } .rv-whole { font-size: clamp(42px, 13.4vw, 72px); } .rv-said { font-size: 17.5px; margin-top: 14px; }
   .proof { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; } .proof li { border-top: 1px solid var(--line-2); padding: 14px 0; font-size: 17.5px; }
   .band, .founder, .lib, .pop .traj { padding: 88px 0; }
   .wt { padding: 0 0 88px; }
   .cta { padding: 92px 0 150px; } .cta-dots { height: auto; }
-  .ev-tabs { gap: 4px 24px; margin-top: 36px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; } .ev-tabs button { flex: none; white-space: nowrap; } .ev-tabs button { font-size: 18px; padding: 10px 0 12px; }
-  .ev-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 20px 0; }
-  .ev-list h3 { grid-area: 1 / 1; } .ev-list .ev-s { grid-area: 1 / 2; } .ev-list p { grid-area: 2 / 1; } .ev-list .ev-n { grid-area: 2 / 2; }
   .spark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } .spark.big { margin-bottom: 8px; }
   .trust { grid-template-columns: minmax(0, 1fr); }
   .lib-num b { font-size: 40px; }

@@ -41,9 +41,41 @@ LABS = {"healthy_low_risk_prevention": ["a1c", "ldl_c", "apob", "bp", "egfr", "b
 LAB_NAMES = {"a1c": ("A1c", " %"), "ldl_c": ("LDL-C", " mg/dL"), "apob": ("ApoB", " mg/dL"), "triglycerides": ("TG", " mg/dL"),
              "egfr": ("eGFR", ""), "bmi": ("BMI", ""), "lp_a_value": ("Lp(a)", " nmol/L"), "cac": ("CAC", "")}
 SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_discussion", "67M")]
-EVENT_PATIENTS = ["ruth-abramson", "gary-novak", "george-whitaker"]
+EVENT_PATIENTS = ["luis-herrera", "helen-okafor", "ruth-abramson", "george-whitaker"]  # two in midlife, two older (owner, 2026-12-27)
 # Plain wording for the site. Each line sits beside the engine line it was written from; the script stops if that line changes.
 EVENT_WORDS = {
+    'luis-herrera': ('Type 2 diabetes. UACR is 148, up from 14 six years ago.', [
+        ('High-intensity statin recommended. Intensify antihypertensive therapy; home average 137/84 confirms',
+         'High-intensity statin recommended. Intensify BP medication; home BP averages 137/84.'),
+        ('Lower blood pressure: 11% to 6%',
+         'Lowering systolic BP to 120 brings this down to about 6%.'),
+        ('SGLT2i recommended unless contraindicated',
+         'SGLT2 inhibitor recommended unless contraindicated.'),
+        ('',
+         ''),
+        ('Colorectal screening due. Last FIT 10/2023; repeat was due 10/2024 (every year)',
+         'Colorectal screening is due. Last FIT was October 2023.'),
+        ('FIB-4 1.16: low risk of advanced fibrosis',
+         'FIB-4 1.16, low risk of advanced fibrosis.'),
+        ('',
+         ''),
+    ]),
+    'helen-okafor': ('Rheumatoid arthritis, early menopause, prior preeclampsia, and breast arterial calcification on a mammogram.', [
+        ('Moderate-intensity statin reasonable. Home average 131/80: lifestyle 3-6 months, then medication if it stays ≥130/80',
+         'Moderate-intensity statin is reasonable. Home BP averages 131/80: lifestyle first, then medication if it stays at 130/80 or above.'),
+        ('Lower blood pressure: 2% to 1%',
+         'Lowering systolic BP to 120 brings this down to about 1%.'),
+        ('Stable',
+         'eGFR and UACR stable.'),
+        ('Assess fracture risk. Under 65 with fracture risk factors (rheumatoid arthritis): assess fracture risk with a clinical tool such as FRAX; screen with DEXA if increased',
+         'Rheumatoid arthritis is a risk factor before 65. Assess with FRAX, then DEXA if risk is increased.'),
+        ('No cancer screening due. Breast up to date, next 6/2028; Colorectal up to date, next 6/2029',
+         'Mammogram and colorectal screening up to date.'),
+        ('FIB-4 0.87: low risk of advanced fibrosis',
+         'FIB-4 0.87, low risk of advanced fibrosis.'),
+        ('',
+         ''),
+    ]),
     'ruth-abramson': ('On prednisone for polymyalgia rheumatica for a year. Glucose and BP are up, and bone density is down.', [
         ('Moderate-intensity statin recommended. Start antihypertensive therapy; home average 137/82 confirms',
          "Moderate-intensity statin recommended. Start BP medication; home BP averages 137/82."),
@@ -57,22 +89,6 @@ EVENT_WORDS = {
          'Mammogram and colonoscopy up to date. Dense breast tissue.'),
         ('No liver action',
          'No action needed.'),
-        ('',
-         ''),
-    ]),
-    'gary-novak': ('Type 2 diabetes with CKD G3a. NT-proBNP is elevated, which raises concern for pre‑heart failure.', [
-        ('LDL-C 81; target <70. Confirm BP; optimize RAAS if persistent',
-         "LDL-C 81, goal under 70. Confirm BP and optimize treatment if it stays elevated."),
-        ('NT-proBNP elevated: possible pre-HF (stage B)',
-         'NT-proBNP elevated, possible stage B. Echocardiogram if asymptomatic.'),
-        ('SGLT2i recommended unless contraindicated',
-         "SGLT2 inhibitor recommended unless contraindicated."),
-        ('',
-         ''),
-        ('Repeat colonoscopy due. Last colonoscopy 10/2018; repeat was due 10/2025 (as the report recommends)',
-         'Repeat colonoscopy was due October 2025.'),
-        ('Check for liver fibrosis. FIB-4 1.57 → elastography/ELF',
-         'FIB-4 1.57, indeterminate. Elastography or ELF next.'),
         ('',
          ''),
     ]),
@@ -101,7 +117,7 @@ LIBRARY_WORDS = {
     'kevin-moriarty': "Normal liver enzymes, but an indeterminate FIB-4.",
     'jerome-washington': "A1c 9.8% to 6.4% and UACR 186 to 24 in three years, with 52 lb of weight loss.",
 }
-LIGHTS = {"act": "Act today", "due": "Due", "info": "Ask", "ok": "Nothing due", "check": "To check", "est": "", "na": "Doesn't apply"}
+LIGHTS = {"act": "Act today", "due": "Due", "info": "Ask", "ok": "Nothing due", "check": "To check", "talk": "To discuss", "est": "", "na": "Doesn't apply"}
 TREND_PATIENT = "luis-herrera"
 CHECKS = [("kevin-moriarty", "FIB-4"), ("harold-jennings", "→ nephrology"), ("denise-carter", "ldosterone/renin"),
           ("gary-novak", "possible pre-HF"), ("linda-kowalski", "CHA2DS2")]
@@ -235,7 +251,8 @@ def engine(app: Path) -> dict:
             heart.append(first(a["supporting"]) if a["headline"].startswith("Currently receiving") else a["headline"])
             lit = lit or a["state"] == "action"
         prevent = report["prevent"]
-        rows = [("Heart attack and stroke", "act" if lit else "ok", ". ".join(heart), prevent["ascvd_10y"], "10-year risk")]
+        talk = any("reasonable" in h for h in heart)  # an option to weigh together is not "nothing due"
+        rows = [("Heart attack and stroke", "act" if lit else "talk" if talk else "ok", ". ".join(heart), prevent["ascvd_10y"], "10-year risk")]
         if "heart_failure" in act:
             rows.append(("Heart failure", "act", act["heart_failure"]["headline"], prevent["hf_10y"], "10-year risk"))
         else:

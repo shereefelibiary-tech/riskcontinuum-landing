@@ -8,7 +8,7 @@ Runs the engine for the app's 58-year-old test patient
 patient view does: today's risks, every option the patient view shows (heart
 attack and stroke, and heart failure), and the plan for every combination of
 its choices. The words come from the app's own helpers (web/lib/patient-plan.ts),
-run with Node. Writes the two JSON blocks (#pv-data, #pv-words) in index.html.
+run with Node. Writes the two JSON blocks (#pv-data, #pv-words) in how-it-works.html.
 Nothing is typed by hand.
 """
 from __future__ import annotations
@@ -122,7 +122,7 @@ def main() -> None:
     data["goals"] = node["goals"]
     for key in ("_levers", "_goals"):
         data.pop(key)
-    html_path = ROOT / "index.html"
+    html_path = ROOT / "how-it-works.html"
     html = html_path.read_text(encoding="utf-8")
     for tag, value in (("pv-data", data), ("pv-words", node["words"])):
         pattern = re.compile(rf'(<script type="application/json" id="{tag}">)(.*?)(</script>)', re.S)

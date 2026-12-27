@@ -45,7 +45,7 @@ SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_dis
 # Each case lists the chart and engine text it was written from; the script stops if any of it is gone.
 EVENT_CASES = [
     ("Heart attack and stroke", "teresa-vance", "Chest CT, no pneumonia", "Coronary calcium",
-     "Mild coronary artery calcification is on the same report. Plaque is present, so a 10-year risk of 2% should not delay treatment. A moderate-intensity statin is reasonable.",
+     "Mild coronary artery calcification was incidentally noted. Plaque is present, so a 10-year risk of 2% should not delay treatment. A moderate-intensity statin is reasonable.",
      [r"No pneumonia or nodule\. Mild coronary artery calcification is present", r"10y 2\.4% \(Low\)", "plaque present; a low risk estimate should not delay treatment", "Moderate-intensity statin reasonable"]),
     ("Heart attack and stroke", "nora-bellamy", "LDL-C 146", "Father\u2019s MI at 47",
      "LDL-C has run 138 to 146 for ten years. The family history sits in a 2016 note. Lp(a) is the next test.",
@@ -65,13 +65,13 @@ EVENT_CASES = [
     ("Cancer", "dale-hutchins", "Quit smoking in 2017", "Low-dose CT",
      "At 62, 32 pack-years qualify for lung cancer screening. No low-dose CT is on the chart.",
      [r"Quit date: 2017", r"Pack years: 32", "Lung screening not checked here \\(smoking history qualifies, USPSTF 2021\\)"]),
-    ("Fracture and falls", "ruth-abramson", "7.5 mg of prednisone", "T-score \u22122.6",
-     "Four years ago it was \u22121.9. Now it is osteoporosis, with a 4% chance of a hip fracture in 10 years. Consider treatment.",
-     [r"7\.5 mg", r"(?i)osteoporosis, T -2\.6 \(Left Femoral Neck\)", r"T-score -1\.9", r"FRAX major 22\.4%, hip 4\.1%", "Consider osteoporosis treatment"]),
+    ("Fracture and falls", "elaine-porter", "Osteopenia in 2019", "Repeat DEXA due",
+     "Her hip T-score was \u22121.8, untreated. At that level, a repeat scan is due at about five years, so 2024.",
+     [r"T-score -1\.8", r"DEXA BONE DENSITY AXIAL SKELETON 06/11/2019", r"Repeat DEXA due\. .*repeat DEXA 6/11/2024", "Low bone mass"]),
     ("Liver disease", "kevin-moriarty", "ALT 38, normal", "FIB-4 1.95",
      "AST, ALT and platelets are each in range. With age added, they point to a check for fibrosis. Elastography or an Enhanced Liver Fibrosis (ELF) blood test is next.",
      [r"\b38\b", r"\b172\b", r"FIB-4 1\.95 \u2192 elastography/ELF"]),
-    ("Aortic aneurysm", "george-whitaker", "Quit smoking in 2012", "One ultrasound",
+    ("Aortic aneurysm", "george-whitaker", "Quit smoking in 2012", "AAA screen US",
      "At 73, his smoking history qualifies him for one-time AAA screening. No ultrasound is on the chart, so ask.",
      [r"2012", r"No aortic ultrasound in this record; ask whether one was done"]),
 ]

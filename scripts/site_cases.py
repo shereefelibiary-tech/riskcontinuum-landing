@@ -27,4 +27,8 @@ SITE_RECORDS = {r.id: r for r in [
  meds=(Med("2016-01-01",None,"losartan (COZAAR)","50 mg, Oral, DAILY"),Med("2018-01-01",None,"atorvastatin (LIPITOR)","20 mg, Oral, DAILY")),
  visits="2024-06-11 bp=128/78 wt=188 lip=84/45/128 a1c=5.5 cr=0.95 uacr=9\n2026-08-18 bp=126/76 wt=190 lip=82/46/124 a1c=5.5 cr=0.97 uacr=10 k=4.4",
  smoking=(("","former:2017:32:1.0"),),events=(("2023-05-09","screen","Colonoscopy 05/09/2023: normal, no polyps. Repeat in 10 years."),),**B),
+    # Osteopenia in 2019, untreated, no repeat scan
+    Record(id="elaine-porter",name="Elaine Porter",sex="female",born="1959-08-22",height_in=64,problems=(("2019-06-11","Osteopenia"),),
+ visits="2024-06-04 bp=122/74 wt=142 lip=104/62/92 a1c=5.4 cr=0.74 uacr=7\n2026-09-29 bp=124/76 wt=144 lip=106/61/96 a1c=5.5 cr=0.76 uacr=7",
+ events=(("2019-06-11","dexa","DEXA BONE DENSITY AXIAL SKELETON 06/11/2019\nFINDINGS:\nLumbar Spine (L1-L4): 1.010 g/cm2  /  T-score -1.4\nLeft Femoral Neck: 0.745 g/cm2  /  T-score -1.8\nLeft Femur Total: 0.830 g/cm2  /  T-score -1.3\nImpression\nLow bone mass (osteopenia).\nFRAX:\n10 year probability of major osteoporotic fracture: 11.0%\n10 year probability of hip fracture: 1.9%"),("2025-10-07","screen","Mammogram 10/07/2025: BI-RADS 1 negative."),("2021-05-11","screen","Colonoscopy 05/11/2021: normal, no polyps. Repeat in 10 years.")),**B),
 ]}

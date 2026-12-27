@@ -200,7 +200,7 @@ function draw(key){
  var h1=document.getElementById('home1'), h2=document.getElementById('home2'), ppl=document.getElementById('people');
  var saved=on?pl.fewer:0, hit=now.now100;
  h1.textContent='Your 30-year risk of a heart attack or stroke is about '+now.now100+'%.'+(on?' With your plan, about '+pl.plan100+'%.':'');
- h2.textContent=on?'Red is a heart attack or stroke. Green is prevented by the plan.':'Choose a treatment above to see what your plan could change.';
+ h2.textContent=on?'Red is a heart attack or stroke. Green is what the plan could prevent.':'Choose a treatment above to see what your plan could change.';
  var dots=''; for(var i=0;i<100;i++){dots+='<i class="'+(i<hit-saved?'hit':(i<hit?'saved':''))+'"></i>';} ppl.innerHTML=dots;
 }
 var sel={bp:false,statin:false};

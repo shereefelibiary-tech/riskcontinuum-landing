@@ -41,7 +41,7 @@ LABS = {"healthy_low_risk_prevention": ["a1c", "ldl_c", "apob", "bp", "egfr", "b
 LAB_NAMES = {"a1c": ("A1c", " %"), "ldl_c": ("LDL-C", " mg/dL"), "apob": ("ApoB", " mg/dL"), "triglycerides": ("TG", " mg/dL"),
              "egfr": ("eGFR", ""), "bmi": ("BMI", ""), "lp_a_value": ("Lp(a)", " nmol/L"), "cac": ("CAC", "")}
 SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_discussion", "67M")]
-EVENT_PATIENTS = ["luis-herrera", "helen-okafor", "ruth-abramson", "george-whitaker"]  # two in midlife, two older (owner, 2026-12-27)
+EVENT_PATIENTS = ["luis-herrera", "priya-raman", "helen-okafor", "george-whitaker"]  # mostly midlife, one who looks low risk (owner, 2026-12-27)
 # Plain wording for the site. Each line sits beside the engine line it was written from; the script stops if that line changes.
 EVENT_WORDS = {
     'luis-herrera': ('Type 2 diabetes. UACR is 148, up from 14 six years ago.', [
@@ -60,6 +60,22 @@ EVENT_WORDS = {
         ('',
          ''),
     ]),
+    'priya-raman': ('Looks low risk: LDL-C 104 and BP 126/80. But ApoB is 121, with prediabetes and prior gestational diabetes.', [
+        ('Lifestyle emphasized; statin reasonable after shared decision-making. Confirm home BP average; lifestyle 3-6 months, then medication if average stays ≥130/80',
+         'Lifestyle first. A statin is reasonable after a shared decision. Check BP at home.'),
+        ('Lower blood pressure: 1% to 1%',
+         'Low today.'),
+        ('Stable',
+         'eGFR and UACR stable.'),
+        ('',
+         ''),
+        ('No cancer screening due. Breast up to date, next 6/2027; Colorectal up to date, next 2/2027',
+         'Mammogram and colorectal screening up to date.'),
+        ('FIB-4 0.80: low risk of advanced fibrosis',
+         'FIB-4 0.80, low risk of advanced fibrosis.'),
+        ('',
+         ''),
+    ]),
     'helen-okafor': ('Rheumatoid arthritis, early menopause, prior preeclampsia, and breast arterial calcification on a mammogram.', [
         ('Moderate-intensity statin reasonable. Home average 131/80: lifestyle 3-6 months, then medication if it stays ≥130/80',
          'Moderate-intensity statin is reasonable. Home BP averages 131/80: lifestyle first, then medication if it stays at 130/80 or above.'),
@@ -73,22 +89,6 @@ EVENT_WORDS = {
          'Mammogram and colorectal screening up to date.'),
         ('FIB-4 0.87: low risk of advanced fibrosis',
          'FIB-4 0.87, low risk of advanced fibrosis.'),
-        ('',
-         ''),
-    ]),
-    'ruth-abramson': ('On prednisone for polymyalgia rheumatica for a year. Glucose and BP are up, and bone density is down.', [
-        ('Moderate-intensity statin recommended. Start antihypertensive therapy; home average 137/82 confirms',
-         "Moderate-intensity statin recommended. Start BP medication; home BP averages 137/82."),
-        ('Lower blood pressure: 6% to 3%',
-         'Lowering systolic BP to 120 brings this down to about 3%.'),
-        ('Stable',
-         'eGFR and UACR stable.'),
-        ('Consider osteoporosis treatment. Osteoporosis, T -2.6 (Left Femoral Neck); FRAX major 22.4%, hip 4.1%',
-         'Osteoporosis on DEXA, T‑score −2.6. Consider treatment.'),
-        ('Breast up to date, next 8/2027; Colorectal up to date, next 1/2028. Dense breast tissue (category C)',
-         'Mammogram and colonoscopy up to date. Dense breast tissue.'),
-        ('No liver action',
-         'No action needed.'),
         ('',
          ''),
     ]),

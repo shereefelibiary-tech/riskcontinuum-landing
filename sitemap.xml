@@ -3,27 +3,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://riskcontinuum.health/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://riskcontinuum.health/how-it-works</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://riskcontinuum.health/health-systems</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://riskcontinuum.health/partners</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://riskcontinuum.health/lipid-guidelines</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://riskcontinuum.health/ckm-stages</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://riskcontinuum.health/prevent-10-vs-30-year-risk</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://riskcontinuum.health/methods.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://riskcontinuum.health/faq.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
-  <url><loc>https://riskcontinuum.health/demo/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://riskcontinuum.health/demo/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

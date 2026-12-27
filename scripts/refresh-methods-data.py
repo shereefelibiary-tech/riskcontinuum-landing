@@ -22,7 +22,7 @@ import subprocess
 from typing import Any, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE_REVISION = "2f0b946c6232355d0c5bb198dd85f594436438e8"
+ENGINE_REVISION = "3f14b8f348088bc847e78999eeb488df1fbe1bd6"
 SOURCE_FILES = (
     "modules/levels/level_classifier.py", "modules/levels/definitions.py",
     "modules/levels/descriptors.py", "modules/rss/engine.py",
@@ -40,7 +40,7 @@ SOURCE_FILES = (
 CURVES = {"ascvd": "Heart attack and stroke (PREVENT 10-year ASCVD)", "hf": "Heart failure (PREVENT 10-year)",
           "kidney": "Kidney failure (KFRE 5-year)"}
 COMBINE = {"multiplied": "Multiplies into the plan", "replaces": "Replaces the separate statin and BP effects (never stacked)",
-           "own_lane": "Its own outcome"}
+           "own_lane": "Its own outcome", "alone": "Always shown on its own, never combined"}
 SHORT = {"ctt": "CTT", "ukpds34": "UKPDS 34", "flow": "FLOW", "smart": "SMART-C", "fidelity": "FIDELITY",
          "ssass": "SSaSS", "ukpds34": "UKPDS 34 (1998)", "clear": "CLEAR Outcomes", "fourier": "FOURIER", "improve": "IMPROVE-IT", "ascend": "ASCEND",
          "predimed": "PREDIMED", "joseph": "Joseph"}
@@ -186,7 +186,7 @@ def export(source: Path) -> dict:
     level_source = (source / "modules/levels/level_classifier.py").read_text()
     rule_ids = list(dict.fromkeys(re.findall(r'"(LEVEL_(?:[1-5][A-C]?|INCOMPLETE)_[A-Z0-9_]+)"', level_source)))
     return {
-        "document_version": "1.8", "reviewed_on": "2026-11-30",
+        "document_version": "2.0", "reviewed_on": "2026-12-26",
         "engine_revision": ENGINE_REVISION,
         "source_sha256": {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in SOURCE_FILES},
         "rss": method, "rss_exact_numeric_intervals": bands,

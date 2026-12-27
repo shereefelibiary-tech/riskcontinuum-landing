@@ -1,33 +1,33 @@
 {
-  "document_version": "1.8",
-  "reviewed_on": "2026-11-30",
-  "engine_revision": "2f0b946c6232355d0c5bb198dd85f594436438e8",
+  "document_version": "2.0",
+  "reviewed_on": "2026-12-26",
+  "engine_revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
   "source_sha256": {
-    "modules/levels/level_classifier.py": "07b4c8d9c5ad6affa3d89dac8e3340340b1ca990dddcc10f97d2222333cc98cd",
-    "modules/levels/definitions.py": "6bfffff35bfb32ffe31e6e123eac855d06f7e9b2f6c6a54497bb1d81a703ad9e",
-    "modules/levels/descriptors.py": "fa00873ceb8f85793a6972ec482b28a8e7b7c5bdf86f57e48794137e7b2985e8",
-    "modules/rss/engine.py": "73cd1fb2d6098a6f12c84b239bebe79d93593d38ee20b9c8163308de06d116fe",
+    "modules/levels/level_classifier.py": "05b09e766fb4fbe0d3d3217f55b2280bd641afad8361c4ffacc27b0dda19cc7e",
+    "modules/levels/definitions.py": "ff6a39909b912a02036d1af96942cf502e9345d3e09384502f15fc9f1ff84d39",
+    "modules/levels/descriptors.py": "609b28a0b3aa537cc33cdf4e3efdd8a5de42081c312d958209383132a1f802a7",
+    "modules/rss/engine.py": "44a007a9ee51d21ff4a3889841c60a41f41248597e022dc2072f1b68da371a84",
     "core/kidney_categories.py": "4b5f19b89a1c30f40a5c0473f9bf82d36139461f87f9c1509f7f522a93603fd0",
-    "core/hypertension.py": "a0b41d4f66ddd0c729310a879bc20e651683a85d7578364046d32744b3e61e34",
+    "core/hypertension.py": "977bab8a927cc13e24d212b090a8b4fceb3b9944090402aed7ddc3e24de5ed92",
     "core/version.py": "8409ad2fb704eb79f8e132fa025073879c9fe1bd2320d65af59f11705cf48ca5",
-    "modules/lipids/severe_hypercholesterolemia.py": "ff42ef3491a5f8b4d7fff96e5913b059e0885f93202a6b5409d7478679c8b5b7",
+    "modules/lipids/severe_hypercholesterolemia.py": "2dd891542d842a835895d84ddb630bf01c80204d03b03c94aa352293dc20ac72",
     "modules/prevent/eligibility.py": "da39ca9612763a949f979bb4135608570088de4a667e417425e10072446b02a8",
     "modules/prevent/precision.py": "114b011748e439a4d8ec1331e53b209ce59e01eb0c5b54942c3770ef53bcec03",
     "modules/prevent/treatment_effects.py": "b5369f45ba8ea3f62edd3bf36d0bd761bd64268d01ed864010fba714571e57f6",
-    "api/simulate.py": "995d5d08fa76368ba0e1977bc7634d0e33297d996799a640bb6277a1229383d9",
-    "modules/prevent/option_effects.py": "f694a8f72c02294ef9e6fa23c6be850cb6a9a90be5eeecdb786e2151c53d833a",
+    "api/simulate.py": "4c8de0d6519e2cae425f9d11a0c4d0f5a6879775766f22f9ff03e18a73b6447b",
+    "modules/prevent/option_effects.py": "3d6591f666e88e7ddcf395738081e93152d295044c8c5540d4c76fe845b4f96c",
     "modules/prevent/relative_reduction.py": "b1d9982c540e6f71b6cd05ee5b88afd7371a4b9d419c5cf4609476546fd9e012",
-    "modules/actions/plan_options.py": "19b254e40c5b5c6965f22394445bf7064f4c96320fa3bafaa8814760d6633dea",
-    "modules/prevent/lipid_bands.py": "11f8e2fab43540f8aaab67349c5af9d880c7bd22a8aa94dcc75a81f1d7e6dd5a",
-    "modules/lipids/cac_zero_policy.py": "a2f5a765dfd63ce38484251fde7a59b9461a338fcf054dfce42a2cfeba5058f6",
-    "modules/liver/fib4.py": "147d1548e4db72ce93945d81862530524721c58e71ab1498fbd0fd26a92f476d",
+    "modules/actions/plan_options.py": "88ab30eb6ff0e8ae68f3cfd134b85a528350253895c2441f14a5fc4898629418",
+    "modules/prevent/lipid_bands.py": "11ec5abcc14ecf403dd596ca1346c0bdae42d7ff7578f6ba1bf3f7198e27cfc3",
+    "modules/lipids/cac_zero_policy.py": "86a3a1fc2ad9f16247c4cfbafba9cc71f901cd8ba374e28171990ef89d560bec",
+    "modules/liver/fib4.py": "e264fd472018faa38472d39c1b0c62253644045157d9879c7b6472dd75d9fd45",
     "modules/kidney/kfre.py": "1eabcb5ef16e53700859e14f9d0b979d086ff124536379411c28f2675daf4611",
-    "modules/heart_failure/pre_hf.py": "abce953dd855fd6a56d4dc4e0513f87011152bdc05c9954d0b5ea379d59b04e6",
-    "modules/hypertension/primary_aldosteronism.py": "053a9e92d78fd3a4a5026d599a4d34d302a62bcc647501beba31d7d65337c983",
-    "modules/af/stroke_prevention.py": "46340a9f66bc02ab83f5fca541633b0b208724ef20b3fa7376c89e7c19b511de",
-    "modules/evidence/registry.py": "6582e0ec77fae215eb3a4091f534029e2bd96c9adbd7954fcc3dc216f1d3de09",
-    "modules/evidence/lever_standard.py": "778b2b6f546e365f8f6838d4810b3d283d0162ed7313b5b0affabef3f5978ee2",
-    "modules/prevent/plan_goals.py": "b4572db81960c8cba69258030cb4f50f5fe768617250b66e53e64bd2e50b0231"
+    "modules/heart_failure/pre_hf.py": "ac2d27ee51439f5af68c9d8a4acca49419bf20482245d992a3cb5e9c5b9b634f",
+    "modules/hypertension/primary_aldosteronism.py": "fa2d9112cb27988ac4b36453fceb00c255e2a93f8e7cd465425b2879e00699d8",
+    "modules/af/stroke_prevention.py": "e068accf97c1c547dad1d52eab1a43828badaf41122aea2f213b91ac52697016",
+    "modules/evidence/registry.py": "26efdddb0bebae547a4d22aec15030cf35b3d5040419de5665f891843c645349",
+    "modules/evidence/lever_standard.py": "b00bc6d24db4a27ae1ecc2538adc3bb80b4e2b7b6467f7ba710681205cbf571b",
+    "modules/prevent/plan_goals.py": "435a48587c9c6a9b9d276805645e54325122383c49f6b3eede118aea189f9b94"
   },
   "rss": {
     "version": "rss-methodology-v2",
@@ -609,6 +609,7 @@
     "LEVEL_2B_MULTIPLE_MILD_SIGNALS",
     "LEVEL_2A_SINGLE_MILD_SIGNAL",
     "LEVEL_INCOMPLETE_MISSING_PREVENT_INPUTS",
+    "LEVEL_2A_SINGLE_ACTIONABLE_SIGNAL",
     "LEVEL_1_MINIMAL_RISK"
   ],
   "interpretation": "RCCKM-specific rules and weights are prespecified implementation choices. Clinical evaluation is reported separately from software verification.",
@@ -1001,9 +1002,9 @@
         "id": "sglt2",
         "name": "SGLT2 medicine",
         "curve": "hf",
-        "population": "Type 2 diabetes (SGLT2 outcome trials, Zelniker 2019).",
+        "population": "Type 2 diabetes with CKD, or without CKD but with DECLARE's risk factors (Zelniker 2019; DECLARE's group without cardiovascular disease had a similar effect).",
         "endpoint": "heart failure hospital stays, applied to any new heart failure",
-        "endpoint_match": "broader",
+        "endpoint_match": "narrower",
         "combination": "own_lane",
         "effects": [
           {
@@ -1027,7 +1028,7 @@
         "population": "Type 2 diabetes, CKD or heart failure (SMART-C, 10 trials); the engine's gate and KFRE.",
         "endpoint": "kidney failure",
         "endpoint_match": "broader",
-        "combination": "own_lane",
+        "combination": "alone",
         "effects": [
           {
             "ref": "smart_c_2026_kidney_failure",
@@ -1044,25 +1045,48 @@
         ]
       },
       {
-        "id": "glp1_kidney",
-        "name": "GLP-1 medicine (kidneys)",
+        "id": "raas_kidney",
+        "name": "ACE inhibitor or ARB",
         "curve": "kidney",
-        "population": "Type 2 diabetes with CKD in FLOW's eGFR and UACR range; the engine's gate.",
-        "endpoint": "kidney failure, 50% eGFR decline or kidney death",
-        "endpoint_match": "broader",
-        "combination": "own_lane",
+        "population": "CKD with eGFR below 30 and heavy albuminuria (18 trials; median UACR 1215 mg/g), starting treatment; the engine's gate: eGFR 15-29, UACR 300 or more, not on an ACE inhibitor, ARB or ARNI.",
+        "endpoint": "dialysis or transplant",
+        "endpoint_match": "matched",
+        "combination": "alone",
         "effects": [
           {
-            "ref": "flow_2024_kidney",
-            "source": "FLOW 2024",
-            "citation": "Perkovic V, et al (FLOW). Effects of semaglutide on chronic kidney disease in patients with type 2 diabetes. N Engl J Med 2024;391:109-121",
-            "doi": "10.1056/NEJMoa2403347",
+            "ref": "ku_2024_krt",
+            "source": "Ku 2024",
+            "citation": "Ku E, Inker LA, Tighiouart H, et al. Angiotensin-converting enzyme inhibitors or angiotensin-receptor blockers for advanced chronic kidney disease. Ann Intern Med 2024;177:953-963 (corrected November 24, 2026)",
+            "doi": "10.7326/M23-3236",
             "unit": "",
-            "point": 0.79,
-            "low": 0.66,
-            "high": 0.94,
+            "point": 0.66,
+            "low": 0.55,
+            "high": 0.79,
             "on_curve": true,
             "withheld_because": ""
+          }
+        ]
+      },
+      {
+        "id": "glp1_kidney",
+        "name": "glp1_kidney",
+        "curve": "kidney",
+        "population": "Type 2 diabetes with CKD in FLOW's eGFR and UACR range.",
+        "endpoint": "dialysis or transplant",
+        "endpoint_match": "matched",
+        "combination": "alone",
+        "effects": [
+          {
+            "ref": "flow_2024_krt",
+            "source": "FLOW 2024",
+            "citation": "Tuttle KR, Mann JFE, Mayrdorfer MM, et al. Kidney and survival outcomes with semaglutide by CKD severity in the FLOW trial. Clin J Am Soc Nephrol 2026;21:841-851",
+            "doi": "10.2215/CJN.0000000974",
+            "unit": "",
+            "point": 0.84,
+            "low": 0.63,
+            "high": 1.12,
+            "on_curve": false,
+            "withheld_because": "magnitude: interval 0.63-1.12 includes no effect"
           }
         ]
       },
@@ -1073,7 +1097,7 @@
         "population": "Type 2 diabetes with albuminuric CKD on an ACE inhibitor or ARB (FIDELITY); the engine's finerenone gate.",
         "endpoint": "end-stage kidney disease (dialysis or transplant)",
         "endpoint_match": "matched",
-        "combination": "own_lane",
+        "combination": "alone",
         "effects": [
           {
             "ref": "fidelity_2022_eskd",

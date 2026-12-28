@@ -886,3 +886,22 @@ if (typeof document !== "undefined") (function () {
     }, { threshold: 0.6 }).observe(el);
   });
 })();
+
+/* Every event on one chart: pick a patient. */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll(".ev-tabs [role=tab]"));
+  function show(i, focus) {
+    tabs.forEach(function (t, k) {
+      t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = k !== i;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(i); });
+    t.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) { e.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+    });
+  });
+})();

@@ -142,6 +142,8 @@ body { background: var(--paper); }
 .founder-photo { border-radius: 24px; }
 .founder-sign { letter-spacing: 0; text-transform: none; font-size: 22px; font-weight: 500; }
 .founder-quote { text-align: left; }
+.founder-quote .moments { margin-top: 34px; font-size: clamp(30px, 3.9vw, 56px); line-height: 1.12; letter-spacing: -.02em; }
+.moments span { display: inline-block; margin-right: .22em; }
 .founder-quote blockquote { max-width: 40ch; margin: 0; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.022em; }
 
 /* Close */

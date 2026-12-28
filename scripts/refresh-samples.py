@@ -78,6 +78,13 @@ EVENT_CASES = [
 # These patients open with every event, its risk and what is missing (owner, 2026-12-28: "I liked where each patient had
 # their details listed"); the rest sit one tap away.
 FEATURED = ("teresa-vance", "omar-haddix", "kevin-moriarty", "george-whitaker")
+# Four of the CHECKS, in the homepage's words (Gary is left out there: owner, 2026-12-27). Each regex must match the note.
+HOME_CHECKS = {
+    "denise-carter": ("Blood pressure", r"Aldosterone/renin for primary aldosteronism \(indications: resistant hypertension, low K ([\d.]+), .*", r"Potassium \1", "With resistant hypertension, aldosterone and renin are worth checking."),
+    "linda-kowalski": ("Atrial fibrillation", r"AF, CHA2DS2-VASc (\d+) \u2192 eval for DOAC; aspirin does not replace anticoagulation", "CHA\u2082DS\u2082-VASc \\1", "Anticoagulation is worth discussing. Aspirin doesn\u2019t replace it."),
+    "harold-jennings": ("Kidney", r"eGFR (\d+) \u2192 nephrology", r"eGFR \1", "A nephrology referral is worth considering."),
+    "kevin-moriarty": ("Liver", r"FIB-4 ([\d.]+) \u2192 elastography/ELF", r"FIB-4 \1", "Elastography or an ELF blood test could help."),
+}
 MORE_LINE = "Family history, Lp(a), a calcium score of 0, an older A1c, lung screening and a repeat DEXA"
 LIGHTS = {"act": "High priority", "due": "Due", "info": "Ask", "ok": "Up to date", "miss": "Missing", "est": ""}
 # The case list: everyday visits first, then more complex ones (owner, 2026-12-27). Same guard as EVENT_CASES.
@@ -389,6 +396,14 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
     if len(shown) != len(FEATURED):
         raise SystemExit("A featured patient is missing from EVENT_CASES.")
     words = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+    by_id, home_checks = {c["id"]: c for c in d["checks"]}, ""
+    for pid, (label, pattern, big, words_) in HOME_CHECKS.items():
+        c = by_id[pid]
+        m = re.fullmatch(pattern, c["tag"])
+        if not m:
+            raise SystemExit(f"{pid}: the note now says {c['tag']!r}. Reword HOME_CHECKS.")
+        home_checks += (f'\n      <li><h3>{label}</h3><b>{esc(m.expand(big))}</b><p>{esc(words_)}</p>'
+                        f'<a class="go" href="https://app.riskcontinuum.health/try?case={pid}">{esc(c["name"])}, {c["age"]}</a></li>')
     tabs_html, boards = "", ""
     for i, p in enumerate(shown):
         tabs_html += (f'<button type="button" role="tab" id="ev-t{i}" aria-controls="ev-p{i}" aria-selected="{"true" if i == 0 else "false"}"'
@@ -417,7 +432,7 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         lib += "\n      </ul>\n      </details>" if fold else "\n      </ul>"
     return {
         "index.html": {
-            "events": f'{cases}\n      ',
+            "events": f'{cases}\n      ', "morechecks": f'<ul class="c4">{home_checks}\n    </ul>',
             "walk-drivers": "".join(f"<li>{esc(x)}</li>" for x in drivers),
             "walk-note": note, "walk-plan": plan, "library": lib,
             "trend-data": f'<script type="application/json" id="trend-data">{compact(d["trend"])}</script>',

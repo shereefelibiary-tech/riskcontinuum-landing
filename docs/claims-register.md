@@ -1,15 +1,16 @@
 # Claims on the homepage, how-it-works, health-systems and partners
 
-Last checked: December 26, 2026. When one of these changes, change the page and this table together.
+Last checked: December 27, 2026 (homepage; production `585b485a`). When one of these changes, change the page and this table together.
 
 | Claim | Where | Source | Scope and limits |
 | --- | --- | --- | --- |
 | Hero figures (25% vs. 13% over 30 years) | Homepage | `scripts/refresh-hero.py` (engine output) | One demo patient; modeled, if treatment is kept up |
-| Every event on one chart: three Showcase patients, seven events | Homepage | `scripts/refresh-samples.py` (engine output) | Numbers only for heart attack and stroke and heart failure (PREVENT), kidney failure (KFRE) and hip fracture (FRAX printed on the DEXA report); the rest is status |
+| Patients by event: three shown, the rest one tap away | Homepage | `scripts/refresh-samples.py` (engine output) | Numbers only for heart attack and stroke and heart failure (PREVENT), kidney failure (KFRE) and hip fracture (FRAX printed on the DEXA report); the rest is status |
 | 2 million broken bones a year; 1 in 3 not up to date on colorectal screening | Health systems | BHOF infographic (2019); CDC, Prev Chronic Dis 2025;22:250139 (2023 data) | National figures, not Risk Continuum results |
 | Walkthrough, trends, notes, next steps, checks and patient view figures | Homepage (walkthrough, trends), how it works (the rest) | `scripts/refresh-samples.py`, `scripts/refresh-patient-view.py` (engine output; both have a check) | Demo patients; ranges cover trial uncertainty only |
 | 725 test patients match the AHA's PREVENT code on six endpoints | Homepage | `methods.html#evaluation`, checks of December 26, 2026, revision `3f14b8f` | Agreement with a reference implementation, at display precision |
-| 15,697 software tests passed | Homepage | Same run | Software verification |
+| More than 15,000 software tests | Homepage | 15,697 passed on `3f14b8f` (methods page); 16,323 collected on `585b485a` | Software verification; the homepage says results in practice are what a pilot measures |
+| Built by a practicing, board-certified internist | Homepage, FAQ | Founder, confirmed December 28, 2026 | Internal medicine |
 | 500 test patients: FHIR and paste agree | Homepage, partners | Same run | Synthetic records; not a live EHR |
 | 1,260 cases compared before release | Homepage | Same run | Output regression, not clinical correctness |
 | No evidence yet of improved outcomes | Homepage, health systems | `methods.html#limits` | Keep until a study says otherwise |

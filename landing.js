@@ -800,8 +800,8 @@ if (typeof document !== "undefined") (function () {
       if (key === "none") { win.innerHTML = "<span class=\"idle\">Tap an option to see what it changes for the patient.</span>"; win.classList.remove("pop"); }
       else {
         win.innerHTML = "<span class=\"big\"></span><span class=\"rng\"></span>";
-        win.querySelector(".big").textContent = "Risk drops from " + st.now100 + "% to " + st.plan100 + "%";
-        win.querySelector(".rng").textContent = "heart attack or stroke, over 30 years";
+        win.querySelector(".big").textContent = st.now100 + "% today, " + st.plan100 + "% with the plan";
+        win.querySelector(".rng").textContent = "estimated risk of a heart attack or stroke over 30 years, if treatment is kept up";
         win.classList.remove("pop"); void win.offsetWidth; win.classList.add("pop");
       }
       stage.classList.toggle("won", key === "both");

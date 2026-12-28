@@ -75,9 +75,11 @@ EVENT_CASES = [
      "At 73, his smoking history qualifies him for one-time AAA screening. No ultrasound is on the chart.",
      [r"2012", r"No aortic ultrasound in this record; ask whether one was done"]),
 ]
-# Three patients are shown open; the rest sit one tap away, so the page stays short (owner's brief, 2026-12-27).
-FEATURED = ("teresa-vance", "omar-haddix", "kevin-moriarty")
-MORE_LINE = "Family history, Lp(a), a calcium score of 0, an older A1c, lung screening, a repeat DEXA and AAA screening"
+# These patients open with every event, its risk and what is missing (owner, 2026-12-28: "I liked where each patient had
+# their details listed"); the rest sit one tap away.
+FEATURED = ("teresa-vance", "omar-haddix", "kevin-moriarty", "george-whitaker")
+MORE_LINE = "Family history, Lp(a), a calcium score of 0, an older A1c, lung screening and a repeat DEXA"
+LIGHTS = {"act": "High priority", "due": "Due", "info": "Ask", "ok": "Up to date", "miss": "Missing", "est": ""}
 # The case list: everyday visits first, then more complex ones (owner, 2026-12-27). Same guard as EVENT_CASES.
 LIBRARY_CASES = [
     ("Everyday visits", [
@@ -228,7 +230,57 @@ def engine(app: Path) -> dict:
                 raise SystemExit(f"{pid}, {where}: {needle!r} is no longer in the chart or the engine's output. Reword the case.")
         return {"id": pid, "name": record.name, "age": age_on(record.born, on), "opens": pid in catalog}
 
-    out["events"] = [case(pid, needles, event) | {"event": event, "alone": alone, "whole": whole, "said": said}
+    def swap(pid: str, text: str, rules: list[tuple[str, str]]) -> str:
+        """The site's wording for one engine line; stops when the engine says something new."""
+        for pattern, words in rules:
+            m = re.fullmatch(pattern, text)
+            if m:
+                return m.expand(words)
+        raise SystemExit(f"{pid}: no site wording for the engine line {text!r}. Add it to details().")
+
+    def details(pid: str) -> dict:
+        """Every event for one patient: risk, status, and what is missing. Straight from the engine."""
+        record, on, _ = visit(pid)
+        session = WorksheetSession()
+        res = showcase.run_visit(record, on, session)
+        report, mods = res["report"], res["modules"]
+        act = {a["domain_id"]: a for a in report["actions"]}
+        line = lambda a: ". ".join(x.rstrip(".") for x in (a["headline"], a["supporting"]) if x)
+        prevent = report["prevent"]
+        lipid, bp = act["lipid_lowering"], act["blood_pressure"]
+        heart = swap(pid, line(lipid), [
+            (r"Moderate-intensity statin reasonable\. LDL-C (\d+)\. .*", r"LDL-C \1. Moderate-intensity statin reasonable."),
+            (r"Currently receiving (.+?)\. LDL-C (\d+); target <(\d+)(?:\. .*)?", r"On \1. LDL-C \2, goal under \3.")])
+        ldl = re.search(r"LDL-C (\d+), goal under (\d+)", heart)
+        lit = bool(ldl and int(ldl[1]) >= int(ldl[2]))
+        if bp["state"] != "complete":
+            heart += " " + swap(pid, line(bp), [(r"Confirm BP; .*\. Current BP (\d+/\d+) mmHg", r"BP \1, worth confirming.")])
+            lit = lit or bp["state"] == "action"
+        if prevent.get("ascvd_30y"):
+            heart += f" 30-year risk {round(prevent['ascvd_30y'])}%."
+        rows = [("Heart attack and stroke", "act" if lit else "est", heart, prevent["ascvd_10y"], "10-year risk")]
+        o = next((o for o in simulate(session, {})["options"] if o["id"] == "bp_hf"), None)
+        rows.append(("Heart failure", "est", f"About {round(o['risk_after'])}% with systolic BP at 120." if o else "", prevent["hf_10y"], "10-year risk"))
+        kidney = act["kidney_protection"]["headline"]
+        rows.append(("Kidney failure", "ok" if kidney == "Stable" else "miss", swap(pid, kidney, [
+            ("Stable", "eGFR and UACR stable."), ("Kidney risk assessment incomplete", "No UACR on the chart yet.")]), None, ""))
+        tabs, off = {t["id"]: t for t in mods["tabs"]}, []
+        for key, module, name in (("fracture", "bone", "Fracture and falls"), ("cancer", "cancer", "Cancer"), ("liver", "liver", "Liver disease"), ("aorta", "aorta", "Aortic aneurysm")):
+            if tabs[key]["light"] == "na":
+                off.append(name.lower())
+                continue
+            text = swap(pid, line(mods[module]["surfaces"]["actions"][0]), [
+                (r"No cancer screening due\. (.+)", r"\1."),
+                (r"Colorectal screening up to date\. (.+?)\. Lung screening not checked here \(smoking history qualifies.*", r"\1. Smoking history qualifies for lung screening."),
+                (r"Hepatitis C test due\. Once for adults 18 to 79; none found in this record", "No hepatitis C test on the chart. Once for adults 18 to 79."),
+                (r"No liver action\. Hepatitis C antibody nonreactive (\S+); one-time screen done", r"Hepatitis C screen done \1."),
+                (r"Check for liver fibrosis\. (FIB-4 [\d.]+) .*", r"\1. Elastography or an ELF blood test could help."),
+                (r"Hip or spine fracture on record: confirm, then discuss treatment\. .*", "Hip fracture on the chart. A fragility fracture would support treatment."),
+                (r"Ask: AAA ultrasound done\?\. No aortic ultrasound in this record.*", "Smoking history qualifies for one ultrasound. None on the chart.")])
+            rows.append((name, "info" if key == "aorta" else tabs[key]["light"], text.replace("; Colorectal", "; colorectal"), None, ""))
+        return {"rows": rows, "off": off, "missing": act["data_to_clarify"]["headline"] if "data_to_clarify" in act else ""}
+
+    out["events"] = [case(pid, needles, event) | (details(pid) if pid in FEATURED else {}) | {"event": event, "alone": alone, "whole": whole, "said": said}
                      for event, pid, alone, whole, said, needles in EVENT_CASES]
     out["library"] = [(group, [case(pid, needles, reason) | {"reason": reason, "big": big, "said": said} for pid, reason, big, said, needles in rows])
                       for group, rows in LIBRARY_CASES]
@@ -337,7 +389,23 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
     if len(shown) != len(FEATURED):
         raise SystemExit("A featured patient is missing from EVENT_CASES.")
     words = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
-    cases = (f'{cases_list(shown)}\n    <details class="more"><summary>See {words[len(more)]} more patients<span>{esc(MORE_LINE)}</span></summary>\n    '
+    tabs_html, boards = "", ""
+    for i, p in enumerate(shown):
+        tabs_html += (f'<button type="button" role="tab" id="ev-t{i}" aria-controls="ev-p{i}" aria-selected="{"true" if i == 0 else "false"}"'
+                      f'{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{esc(p["name"])}, {p["age"]}</button>')
+        rows_html = ""
+        for name, light, text, number, span in p["rows"]:
+            status = f'<span class="ev-s">{LIGHTS[light]}</span>' if LIGHTS[light] else ""
+            num = f'<span class="ev-n"><b>{round(number)}%</b><small>{span}</small></span>' if number is not None else ""
+            rows_html += f'<li class="{light}"><h3>{name}</h3>{status}<p>{esc(text)}</p>{num}</li>'
+        if p["missing"]:
+            rows_html += f'<li class="miss"><h3>What&rsquo;s missing</h3><p>{esc(p["missing"])}</p></li>'
+        off = f'<p class="ev-off">Doesn&rsquo;t apply at this visit: {esc(", ".join(p["off"]))}.</p>' if p["off"] else ""
+        opens = f'<a class="go" href="https://app.riskcontinuum.health/try?case={p["id"]}">Open {esc(p["name"].split()[0])}&rsquo;s chart</a>' if p["opens"] else ""
+        boards += (f'\n      <div class="ev-board" role="tabpanel" id="ev-p{i}" aria-labelledby="ev-t{i}"{"" if i == 0 else " hidden"}>'
+                   f'<div class="ev-lead"><p class="rv-pair"><span class="rv-alone">{esc(p["alone"])}</span> <b class="rv-whole">{esc(p["whole"])}</b></p><p class="rv-said">{esc(p["said"])}</p></div>'
+                   f'<ul class="ev-list">{rows_html}</ul>{off}{opens}</div>')
+    cases = (f'<div class="ev-tabs" role="tablist" aria-label="Demo patients">{tabs_html}</div>{boards}\n    <details class="more"><summary>See {words[len(more)]} more patients<span>{esc(MORE_LINE)}</span></summary>\n    '
              f'{cases_list(more)}\n    </details>')
     lib = ""
     for group, rows in d["library"]:

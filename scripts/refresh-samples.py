@@ -75,6 +75,9 @@ EVENT_CASES = [
      "At 73, his smoking history qualifies him for one-time AAA screening. No ultrasound is on the chart, so ask.",
      [r"2012", r"No aortic ultrasound in this record; ask whether one was done"]),
 ]
+# Three patients are shown open; the rest sit one tap away, so the page stays short (owner's brief, 2026-12-27).
+FEATURED = ("teresa-vance", "omar-haddix", "kevin-moriarty")
+MORE_LINE = "Family history, Lp(a), a calcium score of 0, an older A1c, lung screening, a repeat DEXA and AAA screening"
 # The case list: everyday visits first, then more complex ones (owner, 2026-12-27). Same guard as EVENT_CASES.
 LIBRARY_CASES = [
     ("Everyday visits", [
@@ -319,25 +322,34 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         acts += (f'\n          <li class="ap-row"{" id=" + chr(34) + "ap-focus" + chr(34) if n == 1 else ""}><span class="ap-n">{n}</span><span class="ap-dom">{esc(a["label"])}</span>'
                  f'<span class="ap-act"><b>{esc(a["headline"])}</b>{sup}</span>{pop}</li>')
     checks = "".join(f'\n      <div class="ck-line"><a href="https://app.riskcontinuum.health/try?case={c["id"]}">{esc(c["name"])}, {c["age"]}</a><b>{esc(c["domain"])}:</b> <span class="ck-tag">{esc(c["tag"])}</span></div>' for c in d["checks"])
-    cases = ""
-    last = ""
-    for p in d["events"]:
-        who = f'{esc(p["name"])}, {p["age"]}'
-        if p["opens"]:
-            who = f'<a href="https://app.riskcontinuum.health/try?case={p["id"]}">{who}</a>'
-        head, last = "" if p["event"] == last else f'<h3>{esc(p["event"])}</h3>', p["event"]
-        cases += (f'\n      <li{"" if head else " class=" + chr(34) + "rv-more" + chr(34)}>{head}<p class="rv-who">{who}</p>'
-                  f'<p class="rv-pair"><span class="rv-alone">{esc(p["alone"])}</span> <b class="rv-whole">{esc(p["whole"])}</b></p><p class="rv-said">{esc(p["said"])}</p></li>')
+    def cases_list(rows: list[dict]) -> str:
+        out, last = "", ""
+        for p in rows:
+            who = f'{esc(p["name"])}, {p["age"]}'
+            if p["opens"]:
+                who = f'<a href="https://app.riskcontinuum.health/try?case={p["id"]}">{who}</a>'
+            head, last = "" if p["event"] == last else f'<h3>{esc(p["event"])}</h3>', p["event"]
+            out += (f'\n      <li{"" if head else " class=" + chr(34) + "rv-more" + chr(34)}>{head}<p class="rv-who">{who}</p>'
+                    f'<p class="rv-pair"><span class="rv-alone">{esc(p["alone"])}</span> <b class="rv-whole">{esc(p["whole"])}</b></p><p class="rv-said">{esc(p["said"])}</p></li>')
+        return f'<ul class="rv">{out}\n    </ul>'
+    shown = [p for p in d["events"] if p["id"] in FEATURED]
+    more = [p for p in d["events"] if p["id"] not in FEATURED]
+    if len(shown) != len(FEATURED):
+        raise SystemExit("A featured patient is missing from EVENT_CASES.")
+    words = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+    cases = (f'{cases_list(shown)}\n    <details class="more"><summary>See {words[len(more)]} more patients<span>{esc(MORE_LINE)}</span></summary>\n    '
+             f'{cases_list(more)}\n    </details>')
     lib = ""
     for group, rows in d["library"]:
-        lib += f'\n      <h4>{esc(group)}</h4>\n      <ul>'
+        fold = group != d["library"][0][0]
+        lib += f'\n      <details class="more"><summary>{esc(group)}</summary>\n      <ul>' if fold else f'\n      <h3>{esc(group)}</h3>\n      <ul>'
         for p in rows:
             lib += (f'\n        <li><a href="https://app.riskcontinuum.health/try?case={p["id"]}"><span class="lib-why">{esc(p["reason"])}</span>'
                     f'<b class="lib-big">{esc(p["big"])}</b><span class="lib-story">{esc(p["said"])}</span><span class="lib-who">{esc(p["name"])}, {p["age"]}</span></a></li>')
-        lib += "\n      </ul>"
+        lib += "\n      </ul>\n      </details>" if fold else "\n      </ul>"
     return {
         "index.html": {
-            "events": f'<ul class="rv">{cases}\n    </ul>\n      ',
+            "events": f'{cases}\n      ',
             "walk-drivers": "".join(f"<li>{esc(x)}</li>" for x in drivers),
             "walk-note": note, "walk-plan": plan, "library": lib,
             "trend-data": f'<script type="application/json" id="trend-data">{compact(d["trend"])}</script>',

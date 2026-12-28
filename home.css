@@ -211,3 +211,4 @@ body { background: var(--paper); }
   .trust { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .hx-fan g, .nav, .more > summary::after { transition: none; } }
+@media (max-width: 345px) { .ev-tabs button { white-space: normal; } }

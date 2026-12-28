@@ -10,7 +10,7 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 | Walkthrough, trends, notes, next steps, checks and patient view figures | Homepage (walkthrough, trends), how it works (the rest) | `scripts/refresh-samples.py`, `scripts/refresh-patient-view.py` (engine output; both have a check) | Demo patients; ranges cover trial uncertainty only |
 | 725 test patients match the AHA's PREVENT code on six endpoints | Homepage | `methods.html#evaluation`, checks of December 26, 2026, revision `3f14b8f` | Agreement with a reference implementation, at display precision |
 | More than 15,000 software tests | Homepage | 15,697 passed on `3f14b8f` (methods page); 16,323 collected on `585b485a` | Software verification; the homepage says results in practice are what a pilot measures |
-| Built by a practicing internist | Homepage | Founder | Do not add "board-certified" until he confirms it |
+| Built by a practicing, board-certified internist | Homepage, FAQ | Founder, confirmed December 28, 2026 | Internal medicine |
 | 500 test patients: FHIR and paste agree | Homepage, partners | Same run | Synthetic records; not a live EHR |
 | 1,260 cases compared before release | Homepage | Same run | Output regression, not clinical correctness |
 | No evidence yet of improved outcomes | Homepage, health systems | `methods.html#limits` | Keep until a study says otherwise |

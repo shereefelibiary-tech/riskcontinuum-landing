@@ -7,6 +7,9 @@
     "/lipid-guidelines": "lipid_guidelines", "/lipid-guidelines.html": "lipid_guidelines",
     "/ckm-stages": "ckm_stages", "/ckm-stages.html": "ckm_stages",
     "/prevent-10-vs-30-year-risk": "prevent_risk", "/prevent-10-vs-30-year-risk.html": "prevent_risk",
+    "/how-it-works": "how_it_works", "/how-it-works.html": "how_it_works",
+    "/health-systems": "health_systems", "/health-systems.html": "health_systems",
+    "/partners": "partners", "/partners.html": "partners",
     "/demo": "demo", "/demo/": "demo", "/demo/index.html": "demo" };
   var page = paths[location.pathname];
   if (!page || !crypto.randomUUID) return;

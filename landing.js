@@ -800,8 +800,8 @@ if (typeof document !== "undefined") (function () {
       if (key === "none") { win.innerHTML = "<span class=\"idle\">Tap an option to see what it changes for the patient.</span>"; win.classList.remove("pop"); }
       else {
         win.innerHTML = "<span class=\"big\"></span><span class=\"rng\"></span>";
-        win.querySelector(".big").textContent = "Risk drops from " + st.now100 + "% to " + st.plan100 + "%";
-        win.querySelector(".rng").textContent = "heart attack or stroke, over 30 years";
+        win.querySelector(".big").textContent = st.now100 + "% today, " + st.plan100 + "% with the plan";
+        win.querySelector(".rng").textContent = "estimated risk of a heart attack or stroke over 30 years, if treatment is kept up";
         win.classList.remove("pop"); void win.offsetWidth; win.classList.add("pop");
       }
       stage.classList.toggle("won", key === "both");
@@ -884,5 +884,24 @@ if (typeof document !== "undefined") (function () {
       var s = performance.now();
       (function f(t) { var k = Math.min(1, (t - s) / 1300), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e) + rest; if (k < 1) requestAnimationFrame(f); })(s);
     }, { threshold: 0.6 }).observe(el);
+  });
+})();
+
+/* Every event on one chart: pick a patient. */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll(".ev-tabs [role=tab]"));
+  function show(i, focus) {
+    tabs.forEach(function (t, k) {
+      t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = k !== i;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(i); });
+    t.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) { e.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+    });
   });
 })();

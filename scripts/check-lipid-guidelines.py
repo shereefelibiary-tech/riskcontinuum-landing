@@ -62,8 +62,7 @@ def main() -> int:
         "30-year PREVENT-ASCVD": f"{prevent['ascvd_30y']:.2f}%",
         "total CVD 10y": f"{prevent['total_cvd_10y']:.2f}%",
         "total CVD 30y": f"{prevent['total_cvd_30y']}%",
-        "10-year plain line": prevent["plain_line"],
-        "30-year plain line": prevent["trajectory_line"],
+        # The plain-language line is checked with the rest of the patient roadmap below.
         "lipid headline": lipid["headline"],
         "lipid rationale": lipid["supporting"],
         "lipid hover": lipid["hover"],

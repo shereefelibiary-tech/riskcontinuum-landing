@@ -151,7 +151,7 @@ body { background: var(--paper); }
 
 /* Why it exists: one plain statement, set large */
 .multiply { background: var(--paper); border-top: 1px solid var(--line); }
-.multiply .h2 { font-size: clamp(44px, 6vw, 88px); line-height: .96; letter-spacing: -.03em; margin: 0 0 30px; color: var(--accent); }
+.multiply .h2 { font-size: clamp(44px, 6vw, 88px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 30px; color: var(--accent); }
 .multiply p { font: 400 clamp(21px, 2vw, 28px)/1.4 var(--display); color: var(--ink); max-width: 34em; margin: 0 0 20px; }
 .multiply p:last-child { margin-bottom: 0; }
 .multiply .mul-time { margin: 40px 0 0; font: 500 clamp(29px, 3.7vw, 54px)/1.1 var(--display); letter-spacing: -.024em; color: var(--accent); max-width: 22ch; }

@@ -15,6 +15,7 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 | 1,260 cases compared before release | Homepage | Same run | Output regression, not clinical correctness |
 | No evidence yet of improved outcomes | Homepage, health systems | `methods.html#limits` | Keep until a study says otherwise |
 | Prevention checklist: fracture, breast and colorectal screening, aortic aneurysm, hepatitis C | Homepage, how it works | Production revision `3f14b8f`; `methods.html#prevention-checklist` | Status only, no risk estimate. Lung screening is flagged, not assessed; cervical and prostate are not included |
+| Imaging follow-up: findings in pasted CT, MRI, PET, ultrasound and X-ray reports that ask for follow-up | How it works, FAQ, methods, homepage (Paula Reyes) | App pull requests #479 and #484; on for everyone in production since December 28, 2026 | Pasted reports only; does not replace the full report. Tested on made-up reports |
 | No AI is used | Homepage, partners, FAQ, privacy, PREVENT page | App configuration (AI turned off in production) | Change all five pages, and the privacy policy first, before any AI feature is switched on |
 | Diagnoses wait for Confirm before a code reaches the note | Homepage, how it works, health systems, FAQ, methods | Production app | Exception: osteoporosis by DEXA |
 | 40 Showcase patients, their values and dates | Homepage | `scripts/refresh-samples.py` | Demo patients |

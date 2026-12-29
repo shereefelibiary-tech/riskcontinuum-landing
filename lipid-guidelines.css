@@ -54,6 +54,6 @@
 @media (max-width: 600px) { .lg-facts { grid-template-columns: 1fr; gap: 2px; } .lg-facts dd + dt { margin-top: 10px; } }
 @media (max-width: 359px) {
   .top nav { gap: 8px; }
-  .top .logo { width: 100px; }
-  .top .open-app { padding: 8px 10px; }
+  .top .logo { width: 92px; }
+  .top .open-app { padding: 8px 10px; font-size: 13px; }
 }

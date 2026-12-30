@@ -23,6 +23,8 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 | Chart text stays on the device | Hero, footer, health systems | `privacy.html` | Pasted charts and browser-side launch only; do not extend to other connections |
 | SMART on FHIR, CDS Hooks and draft orders: tested, not live | Health systems, partners | `faq.html`, app documentation | Test patients only; off in the public app |
 | Population view: early concept | Homepage, health systems | Product direction | Not built for real patient data |
+| Scaffold examples: rising albuminuria with normal eGFR; coronary calcification on chest CT; an earlier lung nodule reconciled with later scans and biopsy | Health systems | Run through the engine at `577c9cbac` (live per the app work board, December 30, 2026); imaging follow-up as above | Pasted charts. What RC shows, not an effect on outcomes |
+| Potential financial value | Health systems | None: stated on the page as a hypothesis | No dollar amounts, savings projections or demonstrated returns until a study supports them |
 | 162 million adults; 1 million events; ~15 minutes | Health systems | Cited on the page (JAHA 2026; Million Hearts; Medical Care 2021) | National figures, not Risk Continuum results |
 
 Four kinds of evidence stay separate in the wording: software verification, agreement with a reference, guideline

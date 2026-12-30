@@ -8,8 +8,8 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 | Patients by event: three shown, the rest one tap away | Homepage | `scripts/refresh-samples.py` (engine output) | Numbers only for heart attack and stroke and heart failure (PREVENT), kidney failure (KFRE) and hip fracture (FRAX printed on the DEXA report); the rest is status |
 | 2 million broken bones a year; 1 in 3 not up to date on colorectal screening | Health systems | BHOF infographic (2019); CDC, Prev Chronic Dis 2025;22:250139 (2023 data) | National figures, not Risk Continuum results |
 | Walkthrough, trends, notes, next steps, checks and patient view figures | Homepage (walkthrough, trends), how it works (the rest) | `scripts/refresh-samples.py`, `scripts/refresh-patient-view.py` (engine output; both have a check) | Demo patients; ranges cover trial uncertainty only |
-| 725 test patients match the AHA's PREVENT code on six endpoints | Homepage | `methods.html#evaluation`, checks of December 26, 2026, revision `3f14b8f` | Agreement with a reference implementation, at display precision |
-| More than 15,000 software tests | Homepage | 15,697 passed on `3f14b8f` (methods page); 16,323 collected on `585b485a` | Software verification; the homepage says results in practice are what a pilot measures |
+| 725 test patients match the AHA's PREVENT code on six endpoints | Homepage, health systems | `methods.html#evaluation`, checks of December 26, 2026, revision `3f14b8f` | Agreement with a reference implementation, at display precision |
+| More than 15,000 software tests | Homepage, health systems | 15,697 passed on `3f14b8f` (methods page); 16,323 collected on `585b485a` | Software verification; the homepage says results in practice are what a pilot measures |
 | Built by a practicing, board-certified internist | Homepage, FAQ | Founder, confirmed December 28, 2026 | Internal medicine |
 | 500 test patients: FHIR and paste agree | Homepage, partners | Same run | Synthetic records; not a live EHR |
 | 1,260 cases compared before release | Homepage | Same run | Output regression, not clinical correctness |
@@ -24,7 +24,7 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 | SMART on FHIR, CDS Hooks and draft orders: tested, not live | Health systems, partners | `faq.html`, app documentation | Test patients only; off in the public app |
 | Population view: early concept | Homepage, health systems | Product direction | Not built for real patient data |
 | Scaffold examples: rising albuminuria with normal eGFR; coronary calcification on chest CT; an earlier lung nodule reconciled with later scans and biopsy | Health systems | Run through the engine at `577c9cbac` (live per the app work board, December 30, 2026); imaging follow-up as above | Pasted charts. What RC shows, not an effect on outcomes |
-| Pilot design: three steps, 3 to 5 volunteers, 90 days, read-only, record stays in the browser | Health systems | App `docs/integrations/epic/pilot-plan.md` and `security-and-safety.md` | A proposal, labeled as one. Tested with test patients only |
+| Pilot plan: three steps, 3 to 5 volunteers, 90 days, read-only (sign-ins that could write are refused), record stays in the browser, engine files hash-checked, four documents for the institution | Health systems | App `docs/integrations/epic/pilot-plan.md` and `security-and-safety.md` | A plan; each step needs the institution's approval. Tested with test patients only. Name a certification or agreement only once it is in place |
 | Potential financial value | Health systems | None: stated on the page as a hypothesis | No dollar amounts, savings projections or demonstrated returns until a study supports them |
 | 162 million adults; 1 million events; ~15 minutes | Health systems | Cited on the page (JAHA 2026; Million Hearts; Medical Care 2021) | National figures, not Risk Continuum results |
 

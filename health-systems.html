@@ -85,7 +85,7 @@
 <section class="page-top">
   <div class="wrap">
     <h1>Make good prevention easier to deliver.</h1>
-    <p class="lede">Your clinicians bring the expertise. Risk Continuum brings the chart and generations of evidence together, so they can put that expertise to work for every patient.</p>
+    <p class="lede">Your clinicians bring the expertise. Risk Continuum brings the chart and generations of evidence together, so they can put that expertise to work for every patient. Designed to live inside the EMR, in the patient&rsquo;s chart.</p>
     <div class="hero-ctas"><a href="#pilot" class="btn btn-primary">Discuss a pilot</a><a href="/how-it-works" class="btn btn-ghost">See how it works</a></div>
   </div>
 </section>
@@ -135,8 +135,8 @@
     <table class="facts">
       <thead><tr><th scope="col">In the chart</th><th scope="col">What RC brings together</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Rising albuminuria, preserved kidney function</th><td>The urine albumin trend, read with eGFR, blood pressure, diabetes and current treatment, so early kidney risk is visible while eGFR is still normal</td></tr>
-        <tr><th scope="row">Incidental coronary calcification on a chest CT</th><td>The CT finding, placed beside PREVENT risk and LDL-C, so plaque already present informs the prevention discussion</td></tr>
+        <tr><th scope="row">Rising albuminuria, preserved kidney function</th><td>An early sign of kidney risk, visible in the trend while kidney function (eGFR) is still normal, and read with blood pressure, diabetes and current treatment</td></tr>
+        <tr><th scope="row">Incidental coronary calcification on a chest CT</th><td>Plaque in the heart&rsquo;s arteries, noted on a scan done for another reason, and placed beside heart risk and cholesterol for the prevention discussion</td></tr>
         <tr><th scope="row">A lung nodule on an earlier scan</th><td>The original report, reconciled with later scans and any biopsy on record, showing what has been settled and what remains open</td></tr>
       </tbody>
     </table>
@@ -146,12 +146,12 @@
 <section class="band" id="value" aria-labelledby="va-h2">
   <div class="wrap">
     <div class="sec-head"><h2 class="h2" id="va-h2">Better care. Meaningful financial value.</h2><p class="lede">The economic opportunity lies in the cumulative clinical impact of more comprehensive care. Earlier recognition of clinical opportunities, timely preventive interventions and appropriate longitudinal follow-up have the potential to reduce avoidable complications and downstream healthcare expenditures.</p></div>
-    <p class="limits"><b>Potential benefits to evaluate</b></p>
+    <p class="limits"><b>Potential benefits to evaluate, and what your quality team could track</b></p>
     <div class="two">
-      <div><h3>More comprehensive preventive care</h3></div>
-      <div><h3>Earlier clinical intervention</h3></div>
-      <div><h3>Fewer potentially avoidable complications</h3></div>
-      <div><h3>Improved population health outcomes</h3></div>
+      <div><h3>More comprehensive preventive care</h3><p>Screenings and tests completed when due.</p></div>
+      <div><h3>Earlier clinical intervention</h3><p>Time from a new finding to a documented plan.</p></div>
+      <div><h3>Fewer potentially avoidable complications</h3><p>Emergency visits and hospital admissions, followed over a longer period.</p></div>
+      <div><h3>Improved population health outcomes</h3><p>Blood pressure, cholesterol and A1c control across a clinic&rsquo;s patients.</p></div>
     </div>
     <p class="ev-next" style="margin-top:36px">Across a health system, even modest incremental improvements may translate into meaningful clinical and financial value. Financial return is a hypothesis to be evaluated through clinical deployment, not an established or guaranteed outcome.</p>
   </div>
@@ -178,6 +178,7 @@
         <tr><th scope="row">Diagnoses with ICD-10 and HCC</th><td><span class="status now">Available now</span></td><td>Documented ones carry their codes into the note. Those found in the data are listed as Diagnosis Considerations, by name</td></tr>
         <tr><th scope="row">Prevention checklist</th><td><span class="status now">Available now</span></td><td>Fracture, breast and colorectal screening, aortic aneurysm and hepatitis C</td></tr>
         <tr><th scope="row">Launch from the EHR chart (SMART on FHIR)</th><td><span class="status test">In testing</span></td><td>Read-only, and also in the browser. Tested in vendor test environments with test patients</td></tr>
+        <tr><th scope="row">Inside the chart window</th><td><span class="status test">In testing</span></td><td>Runs inside the chart in an OpenEMR test system. Other EMR chart windows are next</td></tr>
         <tr><th scope="row">Read-only pilot mode</th><td><span class="status test">In testing</span></td><td>Opens from the patient&rsquo;s chart with read-only permission, and shuts off analytics and messages</td></tr>
         <tr><th scope="row">Panel and population view</th><td><span class="status idea">Early concept</span></td><td>For real patient data, it would need a partner, an independent evaluation, and privacy and security agreements first</td></tr>
       </tbody>
@@ -196,6 +197,25 @@
     <p class="ev-next" style="margin-top:36px">Could these incremental improvements translate into measurable clinical and financial value?</p>
   </div>
 </section>
+<section class="band" id="pilot-design" aria-labelledby="pd-h2">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Simple to start. Simple to stop.</span><h2 class="h2" id="pd-h2">Ready for your questions.</h2><p class="lede">The pilot is designed from the first demonstration to the final report. Your organization approves each step before the next begins.</p></div>
+    <table class="facts">
+      <thead><tr><th scope="col">What leaders ask</th><th scope="col">Our plan</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Where does it live?</th><td>In the patient&rsquo;s chart. Risk Continuum is designed as a living prevention sheet inside the EMR: opened from the chart, reading the current record each time it opens. The first pilot opens in its own window beside the chart</td></tr>
+        <tr><th scope="row">What are the steps?</th><td>A demonstration, a connection in your test environment, then 90 days with 3 to 5 volunteer clinicians. Measures, support and the final report are already laid out</td></tr>
+        <tr><th scope="row">Where does patient data go?</th><td>From your EHR to the clinician&rsquo;s browser, where it stays. Our servers deliver the software and don&rsquo;t receive the record. Every engine file is verified before it runs</td></tr>
+        <tr><th scope="row">Does anything change in the chart?</th><td>Read-only by design. The pilot refuses any sign-in that could write to the chart, and clinicians choose what to copy into their note</td></tr>
+        <tr><th scope="row">How does it reach its answers?</th><td>Fixed rules with cited guidelines. The same inputs give the same assessment, every reason is shown, and no AI is used</td></tr>
+        <tr><th scope="row">How is it tested?</th><td>More than 15,000 software tests. On 725 test patients, risk estimates match the American Heart Association&rsquo;s own PREVENT code. A physician signs off on every change to clinical output</td></tr>
+        <tr><th scope="row">What does our team receive?</th><td>A setup guide and connection check for your EHR analyst, a technical specification, a security and clinical safety document, and a pilot plan</td></tr>
+        <tr><th scope="row">What do we bring?</th><td>A sponsor, some EHR analyst time, and your usual security, privacy, legal and clinical governance reviews</td></tr>
+        <tr><th scope="row">How does it end?</th><td>With a report and your decision. Removing the launch ends the pilot at any point, with no patient data for us to return</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 <section data-analytics-section="cta" class="pilot-section" id="pilot" aria-labelledby="pilot-h2" style="padding-top:88px">
   <div class="wrap pilot-grid">
     <div class="pilot-copy">
@@ -204,7 +224,7 @@
       <p class="lede">Explore read-only EHR integration with a small group of interested clinicians within their existing workflows. Health systems can evaluate RC&rsquo;s clinical and financial impact through their existing quality and population health infrastructure, at their discretion.</p>
       <p>We&rsquo;re looking for practices, specialty groups and health systems to evaluate the simulator, patient view, clinical note and patient roadmap.</p>
       <p>Start with a 15-minute demo. From there we agree on the clinics, the questions and what would count as success.</p>
-      <p class="fineprint">Clinical pilots and integrations require separate institutional approvals and agreements, including security, interoperability and clinical governance review. Read-only launch from the EHR is still in testing.</p>
+      <p class="fineprint">Clinical pilots and integrations require separate institutional approvals and agreements, including security, interoperability and clinical governance review. Read-only launch from the EHR is in testing, in vendor test environments.</p>
     </div>
     <div class="pilot">
       <span class="pilot-em">🏥</span>

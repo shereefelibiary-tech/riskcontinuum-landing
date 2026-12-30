@@ -19,6 +19,7 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 | No AI is used | Homepage, partners, FAQ, privacy, PREVENT page | App configuration (AI turned off in production) | Change all five pages, and the privacy policy first, before any AI feature is switched on |
 | Diagnoses wait for Confirm before a code reaches the note | Homepage, how it works, health systems, FAQ, methods | Production app | Exception: osteoporosis by DEXA |
 | 40 Showcase patients, their values and dates | Homepage | `scripts/refresh-samples.py` | Demo patients |
+| Two quotes from Jason Coben, MD | Homepage | Dr. Coben, who approved the wording and how he is listed (confirmed by the owner, December 29, 2026) | One physician's opinion, a colleague of the founder, and the page says so. Not evidence of patient outcomes; do not reword |
 | Chart text stays on the device | Hero, footer, health systems | `privacy.html` | Pasted charts and browser-side launch only; do not extend to other connections |
 | SMART on FHIR, CDS Hooks and draft orders: tested, not live | Health systems, partners | `faq.html`, app documentation | Test patients only; off in the public app |
 | Population view: early concept | Homepage, health systems | Product direction | Not built for real patient data |

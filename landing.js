@@ -262,7 +262,7 @@
       return "<div><span>" + esc(kv[0]) + "</span><b>" + esc(kv[1]) + "</b></div>";
     }).join("");
       var wait = document.getElementById("pt-review");
-      wait.innerHTML = p.review.length ? "<b>Waiting for your Confirm</b>" + p.review.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") : "";
+      wait.innerHTML = p.review.length ? "<b>Diagnosis Considerations</b>" + p.review.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") : "";
     note.classList.add("loading");
     noteTimer = setTimeout(function () {
       body.innerHTML = esc(p.note).replace(/\[k\]/g, '<span class="k">').replace(/\[\/k\]/g, "</span>");

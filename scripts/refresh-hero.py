@@ -143,7 +143,7 @@ def main() -> None:
         page.write_text(text, encoding="utf-8")
     f = values["facts"]
     intro = f"BP {f['bp']}, LDL-C {f['ldl']}, eGFR {f['egfr']}"
-    if intro not in text or f"A patient is {values['age']} " not in text:
+    if intro not in text or f"A {values['age']}-year-old man " not in text:
         raise SystemExit("The guess on health-systems.html no longer describes this patient.")
     print(json.dumps({k: values[k] for k in ("age", "facts")}), json.dumps(values["states"]["both"]))
 

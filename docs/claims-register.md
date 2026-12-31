@@ -4,7 +4,7 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 
 | Claim | Where | Source | Scope and limits |
 | --- | --- | --- | --- |
-| Hero figures (25% vs. 13% over 30 years) | Homepage | `scripts/refresh-hero.py` (engine output) | One demo patient; modeled, if treatment is kept up |
+| Hero figures (25% vs. 13% over 30 years) | Homepage, health systems | `scripts/refresh-hero.py` (engine output) | One demo patient; modeled, if treatment is kept up |
 | Patients by event: three shown, the rest one tap away | Homepage | `scripts/refresh-samples.py` (engine output) | Numbers only for heart attack and stroke and heart failure (PREVENT), kidney failure (KFRE) and hip fracture (FRAX printed on the DEXA report); the rest is status |
 | 2 million broken bones a year; 1 in 3 not up to date on colorectal screening | Health systems | BHOF infographic (2019); CDC, Prev Chronic Dis 2025;22:250139 (2023 data) | National figures, not Risk Continuum results |
 | Walkthrough, trends, notes, next steps, checks and patient view figures | Homepage (walkthrough, trends), how it works (the rest) | `scripts/refresh-samples.py`, `scripts/refresh-patient-view.py` (engine output; both have a check) | Demo patients; ranges cover trial uncertainty only |

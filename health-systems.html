@@ -91,6 +91,73 @@
   </div>
 </section>
 
+<section class="band tint" id="see-it" aria-labelledby="see-h2">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">See it for yourself</span>
+      <h2 class="h2" id="see-h2">What would you guess?</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto">A patient is 57 and treated for high blood pressure. Today: BP 142/86, LDL-C 126, eGFR 64 and a little protein in the urine. What is the chance of a heart attack or stroke over the next 30 years?</p>
+      <div class="hero-ctas" id="guess" role="group" aria-label="Your guess" style="display:none;justify-content:center;gap:8px">
+        <button type="button" class="btn btn-ghost" data-guess="5" style="padding-left:18px;padding-right:18px">5%</button>
+        <button type="button" class="btn btn-ghost" data-guess="10" style="padding-left:18px;padding-right:18px">10%</button>
+        <button type="button" class="btn btn-ghost" data-guess="25" style="padding-left:18px;padding-right:18px">25%</button>
+        <button type="button" class="btn btn-ghost" data-guess="50" style="padding-left:18px;padding-right:18px">50%</button>
+      </div>
+      <p class="lede" id="guess-said" aria-live="polite" style="margin:24px auto 0"></p>
+    </div>
+    <div id="guess-result"><div style="display:flex;flex-direction:column">
+    <!-- Generated data: scripts/refresh-hero.py writes the block below from the Risk Continuum engine. Do not edit by hand. -->
+    <script type="application/json" id="hero-data">{"case":"ckd_albuminuria","assessment_date":"2026-11-01","age":57,"facts":{"bp":"142/86","uacr":48,"ldl":126,"egfr":64},"options":[{"id":"bp","clinician":"Systolic BP to 120","patient":"Lower blood pressure"},{"id":"statin","clinician":"Start a statin","patient":"Start a statin"}],"states":{"none":{"r10":6.72,"r30":24.7,"cat10":"intermediate","now100":25,"plan100":25,"fewer":0,"fewer_lo":0,"fewer_hi":0},"bp":{"r10":4.35,"r30":16.6,"cat10":"borderline","now100":25,"plan100":17,"fewer":8,"fewer_lo":7,"fewer_hi":10},"statin":{"r10":5.11,"r30":19.26,"cat10":"intermediate","now100":25,"plan100":19,"fewer":6,"fewer_lo":5,"fewer_hi":6},"both":{"r10":3.3,"r30":12.79,"cat10":"borderline","now100":25,"plan100":13,"fewer":12,"fewer_lo":11,"fewer_hi":13}},"steps":[{"label":"Blood pressure","headline":"Intensify antihypertensive therapy if sustained","cite":"AHA/ACC 2025 §5.2.2 Rec 1","grade":"COR 1, LOE A"},{"label":"Lipid lowering","headline":"Moderate-intensity statin recommended","cite":"ACC/AHA 2026 §4.2.3.7 Rec 5","grade":"COR 1, LOE A"},{"label":"Kidney protection","headline":"Continue ACEi/ARB","cite":"KDIGO 2024 Rec 3.6.2","grade":"Grade 2C"},{"label":"Plaque","headline":"Consider CAC","cite":"ACC/AHA 2026 §4.2.3.6 Rec 1","grade":"COR 1, LOE B-R"}]}</script>
+    <div class="hx-stage" id="hx-stage" data-wait>
+      <div class="hx-col hx-you">
+        <p class="hx-colh">What you get</p>
+        <p class="hx-colsub">The patient&rsquo;s chart, read and checked against the guidelines.</p>
+        <ul class="hx-facts" id="hx-facts" aria-label="Read from the patient's chart"></ul>
+        <ol class="hx-steps" id="hx-steps" aria-label="Guideline steps that apply"></ol>
+        <p class="hx-coln">Each step cites its recommendation. The note is ready to paste.</p>
+      </div>
+      <div class="hx-center">
+        <p class="hx-title">Chance of a heart attack or stroke <span>over the next 30 years</span></p>
+        <div class="hx-chips" id="hx-chips" role="group" aria-label="Build the patient's plan"></div>
+        <div class="hx-plot">
+          <svg id="hx-curve" class="hx-curve" viewBox="0 0 760 450" role="img" aria-label=""><line class="axis" x1="56" y1="372" x2="590" y2="372"/><text class="tick" x="56" y="402">Age 57, today</text><text class="tick" x="590" y="402" text-anchor="end">Age 87</text><path class="today" d="M56 372 C 127.2 372, 184.2 319.7, 234.0 291.5 C 283.8 263.3, 472.5 173.0, 590 76"/><circle cx="590" cy="76" r="9" fill="#861327"/><text class="val r" x="610" y="91">25%</text><text class="lbl r" x="612" y="114">today&rsquo;s path</text></svg>
+        </div>
+        <p class="hx-win" id="hx-win" aria-live="polite"></p>
+        <p class="hx-ten" id="hx-ten"></p>
+      </div>
+      <div class="hx-col hx-them">
+        <p class="hx-colh">What the patient sees</p>
+        <p class="hx-colsub">Red is a heart attack or stroke. Green is what the plan could prevent.</p>
+        <svg id="hx-people" class="hx-people" viewBox="0 0 300 330" role="img" aria-label=""></svg>
+        <p class="hx-count" id="hx-count"></p>
+        <p class="hx-coln">On the patient&rsquo;s phone too, if they want a copy.</p>
+      </div>
+    </div>
+    <div class="hx-foot">
+      <p class="hx-noscript">A 57-year-old with treated high blood pressure and protein in the urine: in the model, the risk of a heart attack or stroke over 30 years is 25% on today&rsquo;s path, and 13% with blood pressure at goal and a statin, if treatment is kept up.</p>
+      <p class="hx-cap">Every number is Risk Continuum engine output: PREVENT 30-year estimates, modeled, if treatment is kept up. <button type="button" class="hx-replay" id="hx-replay">Replay</button></p>
+    </div>
+    </div>
+    <div class="hero-ctas" style="justify-content:center"><a href="#pilot" class="btn btn-primary">Show this to your clinicians</a><a href="/demo/" class="btn btn-ghost">Try the full case</a></div>
+    </div>
+    <script>
+    /* Without JavaScript the chart simply shows. With it, the visitor guesses first. */
+    (function () {
+      var box = document.getElementById("guess"), out = document.getElementById("guess-result"), said = document.getElementById("guess-said");
+      var risk = JSON.parse(document.getElementById("hero-data").textContent).states.none.now100;
+      box.style.display = "flex"; out.hidden = true;
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-guess]"); if (!b) return;
+        var g = +b.getAttribute("data-guess");
+        [].forEach.call(box.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); x.className = "btn " + (x === b ? "btn-primary" : "btn-ghost"); });
+        said.textContent = (g === risk ? "You got it: " + risk + "%." : "You said " + g + "%. The estimate is " + risk + "%.") + " Now choose a treatment and watch it change.";
+        out.hidden = false;
+      });
+    })();
+    </script>
+  </div>
+</section>
+
 <section data-analytics-section="stats" class="stats fn" id="why" aria-labelledby="stats-h2">
   <div class="wrap">
     <div class="center reveal"><span class="eyebrow">Why it matters</span></div>

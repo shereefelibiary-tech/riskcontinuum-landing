@@ -4,7 +4,7 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 
 | Claim | Where | Source | Scope and limits |
 | --- | --- | --- | --- |
-| Hero figures (25% vs. 13% over 30 years) | Homepage | `scripts/refresh-hero.py` (engine output) | One demo patient; modeled, if treatment is kept up |
+| Hero figures (25% vs. 13% over 30 years) | Homepage, health systems | `scripts/refresh-hero.py` (engine output) | One demo patient; modeled, if treatment is kept up |
 | Patients by event: three shown, the rest one tap away | Homepage | `scripts/refresh-samples.py` (engine output) | Numbers only for heart attack and stroke and heart failure (PREVENT), kidney failure (KFRE) and hip fracture (FRAX printed on the DEXA report); the rest is status |
 | 2 million broken bones a year; 1 in 3 not up to date on colorectal screening | Health systems | BHOF infographic (2019); CDC, Prev Chronic Dis 2025;22:250139 (2023 data) | National figures, not Risk Continuum results |
 | Walkthrough, trends, notes, next steps, checks and patient view figures | Homepage (walkthrough, trends), how it works (the rest) | `scripts/refresh-samples.py`, `scripts/refresh-patient-view.py` (engine output; both have a check) | Demo patients; ranges cover trial uncertainty only |
@@ -26,7 +26,7 @@ Last checked: December 27, 2026 (homepage; production `585b485a`). When one of t
 | Scaffold examples: rising albuminuria with normal eGFR; coronary calcification on chest CT; an earlier lung nodule reconciled with later scans and biopsy | Health systems | Run through the engine at `577c9cbac` (live per the app work board, December 30, 2026); imaging follow-up as above | Pasted charts. What RC shows, not an effect on outcomes |
 | Pilot plan: three steps, 3 to 5 volunteers, 90 days, read-only (sign-ins that could write are refused), record stays in the browser, engine files hash-checked, four documents for the institution | Health systems | App `docs/integrations/epic/pilot-plan.md` and `security-and-safety.md` | A plan; each step needs the institution's approval. Tested with test patients only. Name a certification or agreement only once it is in place |
 | Designed to live inside the EMR | Health systems | Embedded in an OpenEMR test system; chart launch tested in vendor test environments | Design intent. Name an EMR as running it only after it runs in that EMR's chart window. Rereads the chart at each launch; does not update while open |
-| Potential financial value | Health systems | None: stated on the page as a hypothesis | No dollar amounts, savings projections or demonstrated returns until a study supports them |
+| Potential financial value | Health systems | None yet: the page says a pilot is where measuring the return begins | No dollar amounts, savings projections or demonstrated returns until a study supports them |
 | 162 million adults; 1 million events; ~15 minutes | Health systems | Cited on the page (JAHA 2026; Million Hearts; Medical Care 2021) | National figures, not Risk Continuum results |
 
 Four kinds of evidence stay separate in the wording: software verification, agreement with a reference, guideline

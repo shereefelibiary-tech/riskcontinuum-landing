@@ -868,7 +868,8 @@ if (typeof document !== "undefined") (function () {
       later(3100, function () { if (auto) toggle("statin"); });
     };
     document.getElementById("hx-replay").addEventListener("click", play);
-    play();
+    // data-wait (health systems page): today's picture only, until the visitor picks a treatment.
+    if (stage.hasAttribute("data-wait")) { reset(); auto = false; reveal(); } else play();
   })();
 
   /* Checks: tags slide in on view. */

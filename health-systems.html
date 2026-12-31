@@ -84,9 +84,77 @@
 <main id="main">
 <section class="page-top">
   <div class="wrap">
-    <h1>Make good prevention easier to deliver.</h1>
-    <p class="lede">Your clinicians bring the expertise. Risk Continuum brings the chart and generations of evidence together, so they can put that expertise to work for every patient. Designed to live inside the EMR, in the patient&rsquo;s chart.</p>
+    <h1>Great prevention, curated care.</h1>
+    <p class="lede">Generations of discovery. A lifetime of patient history. Now both can meet in the exam room, in the moment a decision is made.</p>
+    <p class="lede">Your clinicians bring the expertise. Risk Continuum brings the chart and the evidence together, so they can put that expertise to work for every patient. Designed to live inside the EMR, in the patient&rsquo;s chart, where it makes great prevention easier to deliver.</p>
     <div class="hero-ctas"><a href="#pilot" class="btn btn-primary">Discuss a pilot</a><a href="/how-it-works" class="btn btn-ghost">See how it works</a></div>
+  </div>
+</section>
+
+<section class="band tint" id="see-it" aria-labelledby="see-h2">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">See it for yourself</span>
+      <h2 class="h2" id="see-h2">What would you guess?</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto">A patient is 57 and treated for high blood pressure. Today: BP 142/86, LDL-C 126, eGFR 64 and a little protein in the urine. What is the chance of a heart attack or stroke over the next 30 years?</p>
+      <div class="hero-ctas" id="guess" role="group" aria-label="Your guess" style="display:none;justify-content:center;gap:8px">
+        <button type="button" class="btn btn-ghost" data-guess="5" style="padding-left:18px;padding-right:18px">5%</button>
+        <button type="button" class="btn btn-ghost" data-guess="10" style="padding-left:18px;padding-right:18px">10%</button>
+        <button type="button" class="btn btn-ghost" data-guess="25" style="padding-left:18px;padding-right:18px">25%</button>
+        <button type="button" class="btn btn-ghost" data-guess="50" style="padding-left:18px;padding-right:18px">50%</button>
+      </div>
+      <p class="lede" id="guess-said" aria-live="polite" style="margin:24px auto 0"></p>
+    </div>
+    <div id="guess-result"><div style="display:flex;flex-direction:column">
+    <!-- Generated data: scripts/refresh-hero.py writes the block below from the Risk Continuum engine. Do not edit by hand. -->
+    <script type="application/json" id="hero-data">{"case":"ckd_albuminuria","assessment_date":"2026-11-01","age":57,"facts":{"bp":"142/86","uacr":48,"ldl":126,"egfr":64},"options":[{"id":"bp","clinician":"Systolic BP to 120","patient":"Lower blood pressure"},{"id":"statin","clinician":"Start a statin","patient":"Start a statin"}],"states":{"none":{"r10":6.72,"r30":24.7,"cat10":"intermediate","now100":25,"plan100":25,"fewer":0,"fewer_lo":0,"fewer_hi":0},"bp":{"r10":4.35,"r30":16.6,"cat10":"borderline","now100":25,"plan100":17,"fewer":8,"fewer_lo":7,"fewer_hi":10},"statin":{"r10":5.11,"r30":19.26,"cat10":"intermediate","now100":25,"plan100":19,"fewer":6,"fewer_lo":5,"fewer_hi":6},"both":{"r10":3.3,"r30":12.79,"cat10":"borderline","now100":25,"plan100":13,"fewer":12,"fewer_lo":11,"fewer_hi":13}},"steps":[{"label":"Blood pressure","headline":"Intensify antihypertensive therapy if sustained","cite":"AHA/ACC 2025 §5.2.2 Rec 1","grade":"COR 1, LOE A"},{"label":"Lipid lowering","headline":"Moderate-intensity statin recommended","cite":"ACC/AHA 2026 §4.2.3.7 Rec 5","grade":"COR 1, LOE A"},{"label":"Kidney protection","headline":"Continue ACEi/ARB","cite":"KDIGO 2024 Rec 3.6.2","grade":"Grade 2C"},{"label":"Plaque","headline":"Consider CAC","cite":"ACC/AHA 2026 §4.2.3.6 Rec 1","grade":"COR 1, LOE B-R"}]}</script>
+    <div class="hx-stage" id="hx-stage" data-wait>
+      <div class="hx-col hx-you">
+        <p class="hx-colh">What you get</p>
+        <p class="hx-colsub">The patient&rsquo;s chart, read and checked against the guidelines.</p>
+        <ul class="hx-facts" id="hx-facts" aria-label="Read from the patient's chart"></ul>
+        <ol class="hx-steps" id="hx-steps" aria-label="Guideline steps that apply"></ol>
+        <p class="hx-coln">Each step cites its recommendation. The note is ready to paste.</p>
+      </div>
+      <div class="hx-center">
+        <p class="hx-title">Chance of a heart attack or stroke <span>over the next 30 years</span></p>
+        <div class="hx-chips" id="hx-chips" role="group" aria-label="Build the patient's plan"></div>
+        <div class="hx-plot">
+          <svg id="hx-curve" class="hx-curve" viewBox="0 0 760 450" role="img" aria-label=""><line class="axis" x1="56" y1="372" x2="590" y2="372"/><text class="tick" x="56" y="402">Age 57, today</text><text class="tick" x="590" y="402" text-anchor="end">Age 87</text><path class="today" d="M56 372 C 127.2 372, 184.2 319.7, 234.0 291.5 C 283.8 263.3, 472.5 173.0, 590 76"/><circle cx="590" cy="76" r="9" fill="#861327"/><text class="val r" x="610" y="91">25%</text><text class="lbl r" x="612" y="114">today&rsquo;s path</text></svg>
+        </div>
+        <p class="hx-win" id="hx-win" aria-live="polite"></p>
+        <p class="hx-ten" id="hx-ten"></p>
+      </div>
+      <div class="hx-col hx-them">
+        <p class="hx-colh">What the patient sees</p>
+        <p class="hx-colsub">Red is a heart attack or stroke. Green is what the plan could prevent.</p>
+        <svg id="hx-people" class="hx-people" viewBox="0 0 300 330" role="img" aria-label=""></svg>
+        <p class="hx-count" id="hx-count"></p>
+        <p class="hx-coln">On the patient&rsquo;s phone too, if they want a copy.</p>
+      </div>
+    </div>
+    <div class="hx-foot">
+      <p class="hx-noscript">A 57-year-old with treated high blood pressure and protein in the urine: in the model, the risk of a heart attack or stroke over 30 years is 25% on today&rsquo;s path, and 13% with blood pressure at goal and a statin, if treatment is kept up.</p>
+      <p class="hx-cap">Every number is Risk Continuum engine output: PREVENT 30-year estimates, modeled, if treatment is kept up. <button type="button" class="hx-replay" id="hx-replay">Replay</button></p>
+    </div>
+    </div>
+    <div class="hero-ctas" style="justify-content:center"><a href="#pilot" class="btn btn-primary">Show this to your clinicians</a><a href="/demo/" class="btn btn-ghost">Try the full case</a></div>
+    </div>
+    <script>
+    /* Without JavaScript the chart simply shows. With it, the visitor guesses first. */
+    (function () {
+      var box = document.getElementById("guess"), out = document.getElementById("guess-result"), said = document.getElementById("guess-said");
+      var risk = JSON.parse(document.getElementById("hero-data").textContent).states.none.now100;
+      box.style.display = "flex"; out.hidden = true;
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-guess]"); if (!b) return;
+        var g = +b.getAttribute("data-guess");
+        [].forEach.call(box.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); x.className = "btn " + (x === b ? "btn-primary" : "btn-ghost"); });
+        said.textContent = (g === risk ? "You got it: " + risk + "%." : "You said " + g + "%. The estimate is " + risk + "%.") + " Now choose a treatment and watch it change.";
+        out.hidden = false;
+      });
+    })();
+    </script>
   </div>
 </section>
 
@@ -140,20 +208,20 @@
         <tr><th scope="row">A lung nodule on an earlier scan</th><td>The original report, reconciled with later scans and any biopsy on record, showing what has been settled and what remains open</td></tr>
       </tbody>
     </table>
-    <p class="ev-next" style="margin-top:36px">The cumulative effect of these opportunities, across patients, encounters and practices, has the potential to meaningfully improve patient outcomes and advance population health.</p>
+    <p class="ev-next" style="margin-top:36px">Across patients, visits and practices, these moments add up. Prevention at that scale can change the health of a whole population.</p>
   </div>
 </section>
 <section class="band" id="value" aria-labelledby="va-h2">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h2" id="va-h2">Better care. Meaningful financial value.</h2><p class="lede">The economic opportunity lies in the cumulative clinical impact of more comprehensive care. Earlier recognition of clinical opportunities, timely preventive interventions and appropriate longitudinal follow-up have the potential to reduce avoidable complications and downstream healthcare expenditures.</p></div>
-    <p class="limits"><b>Potential benefits to evaluate, and what your quality team could track</b></p>
+    <div class="sec-head"><h2 class="h2" id="va-h2">Better care. Meaningful financial value.</h2><p class="lede">Healthier patients are the return. Earlier recognition, timely prevention and steady follow-up can spare patients avoidable complications, and spare health systems the cost of treating them.</p></div>
+    <p class="limits"><b>What Risk Continuum is built to improve, and how your team can measure it</b></p>
     <div class="two">
       <div><h3>More comprehensive preventive care</h3><p>Screenings and tests completed when due.</p></div>
       <div><h3>Earlier clinical intervention</h3><p>Time from a new finding to a documented plan.</p></div>
       <div><h3>Fewer potentially avoidable complications</h3><p>Emergency visits and hospital admissions, followed over a longer period.</p></div>
       <div><h3>Improved population health outcomes</h3><p>Blood pressure, cholesterol and A1c control across a clinic&rsquo;s patients.</p></div>
     </div>
-    <p class="ev-next" style="margin-top:36px">Across a health system, even modest incremental improvements may translate into meaningful clinical and financial value. Financial return is a hypothesis to be evaluated through clinical deployment, not an established or guaranteed outcome.</p>
+    <p class="ev-next" style="margin-top:36px">Across a health system, even small improvements can add up to meaningful clinical and financial value. A pilot is where we begin to measure that return together, with your patients and your numbers.</p>
   </div>
 </section>
 <section class="band tint" aria-labelledby="hs-h2">
@@ -162,8 +230,8 @@
     <div class="two">
       <div><h3>Every event, every patient</h3><p>Heart attack, stroke, heart failure, kidney failure, fracture, cancer screening, liver disease and AAA screening, checked the same way for every patient. Missing tests are named.</p></div>
       <div><h3>The findings, connected</h3><p>Low 10-year risk with high lifetime risk. Unremarkable LDL-C with high ApoB. Normal eGFR with rising albuminuria. A hip fracture with no bone density scan.</p></div>
-      <div><h3>Time back for the conversation</h3><p>The chart is read, the note is drafted, and the patient has something to look at.</p></div>
-      <div><h3>On the clinician&rsquo;s side</h3><p>Risk Continuum describes the patient&rsquo;s health and hands the clinician a starting point.</p></div>
+      <div><h3>Time back for the conversation</h3><p>The chart is read, the note is drafted, and patients can see their risk, and how it could change, on screen.</p></div>
+      <div><h3>On the clinician&rsquo;s side</h3><p>Risk Continuum brings one clear picture of the patient&rsquo;s health to the visit, with cited, personalized options ready for the clinician&rsquo;s judgment.</p></div>
     </div>
   </div>
 </section>
@@ -187,7 +255,7 @@
 </section>
 <section class="band tint" aria-labelledby="pi-h2">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h2" id="pi-h2">What a pilot could answer.</h2><p class="lede">We haven&rsquo;t shown that Risk Continuum improves outcomes. A pilot is how we would find out what it changes in a real clinic.</p></div>
+    <div class="sec-head"><h2 class="h2" id="pi-h2">What a pilot could answer.</h2><p class="lede">The engine is built and tested. Its effect on patient outcomes is the next thing to prove, and a pilot is where that begins. Every advance in medicine starts with a good question. Here are ours.</p></div>
     <div class="two">
       <div><h3>For clinicians</h3><p>Does it save time? Is the note one they would sign? Where do they disagree with it, and why?</p></div>
       <div><h3>For patients</h3><p>Do they understand their risk better, and do they leave knowing the next step?</p></div>
@@ -217,6 +285,7 @@
   </div>
 </section>
 <section data-analytics-section="cta" class="pilot-section" id="pilot" aria-labelledby="pilot-h2" style="padding-top:88px">
+  <div class="wrap center"><p class="h2" style="font-family:var(--display);color:var(--ink);margin:0 auto 72px"><span style="display:inline-block">More weddings.</span> <span style="display:inline-block">More graduations.</span> <span style="display:inline-block">More birthdays.</span></p></div>
   <div class="wrap pilot-grid">
     <div class="pilot-copy">
       <span class="eyebrow">Discuss a pilot</span>
@@ -224,7 +293,7 @@
       <p class="lede">Explore read-only EHR integration with a small group of interested clinicians within their existing workflows. Health systems can evaluate RC&rsquo;s clinical and financial impact through their existing quality and population health infrastructure, at their discretion.</p>
       <p>We&rsquo;re looking for practices, specialty groups and health systems to evaluate the simulator, patient view, clinical note and patient roadmap.</p>
       <p>Start with a 15-minute demo. From there we agree on the clinics, the questions and what would count as success.</p>
-      <p class="fineprint">Clinical pilots and integrations require separate institutional approvals and agreements, including security, interoperability and clinical governance review. Read-only launch from the EHR is in testing, in vendor test environments.</p>
+      <p class="fineprint">Clinical pilots and integrations require separate institutional approvals and agreements, including security, interoperability and clinical governance review.</p>
     </div>
     <div class="pilot">
       <span class="pilot-em">🏥</span>

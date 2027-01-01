@@ -2,7 +2,10 @@
 
 Version 2.0 describes application revision
 `3f14b8f348088bc847e78999eeb488df1fbe1bd6` (production, December 26, 2026).
-Tests: 15,697 passed, 8 expected failures (known chart-reading misses); 1,260
+The checks table (section 06) and evidence register were refreshed January 1, 2027
+to `1a7b573e` (application `main`, PR #512): 20,119 tests passed, 1,330 clinical
+output cases. When it deploys, change the caption from "Coming with the next
+release". At `3f14b8f`: 15,697 passed, 8 expected failures (known chart-reading misses); 1,260
 clinical output cases. Full checks are now recorded on each application pull
 request rather than in a GitHub run. It adds the single-actionable-signal rule
 (Level 2A), incomplete Level wording, kidney medicines shown alone, the

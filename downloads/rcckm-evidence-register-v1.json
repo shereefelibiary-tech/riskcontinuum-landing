@@ -1,16 +1,16 @@
 {
   "document_version": "2.0",
-  "verified_on": "2026-12-26",
+  "verified_on": "2027-01-01",
   "maintained_by": "Risk Continuum Health LLC",
   "engine_repository": "rcckm-nextjs-preview",
   "engine_revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
-  "tested_application_revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
-  "source_relationship": "The documented implementation reference is the revision deployed to production on December 26, 2026. Its files are identical to the head of application PR #477, on which the full checks were recorded.",
-  "deployment_note": "Deployed to the production API and web services on December 26, 2026.",
+  "tested_application_revision": "1a7b573e40962f6b59c6f908c7ec482bcdc5045a",
+  "source_relationship": "The methods, rules and weights documented here describe engine_revision, deployed to production on December 26, 2026. The checks below were recorded on tested_application_revision, whose files are identical to the head of application PR #512.",
+  "deployment_note": "The tested revision is merged and not yet deployed; it ships with the next release.",
   "current_ci": {
-    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
-    "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca",
-    "date_et": "2026-12-26",
+    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/512",
+    "recorded_head": "21806fa7c9ec3b799fafd6c8193e5690d527ac18",
+    "date_et": "2027-01-01",
     "workflow": "python -m tools.full_checks --post (author machine; GitHub repeats the list weekly)",
     "conclusion": "success",
     "jobs": [
@@ -41,25 +41,29 @@
     ]
   },
   "routine_validation": {
-    "revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
-    "date_et": "2026-12-26",
-    "suite": "Main pytest suite (tests/), Linux, Python 3.13",
-    "passed": 15697,
-    "expected_failures": 8,
-    "warnings": 2,
+    "revision": "1a7b573e40962f6b59c6f908c7ec482bcdc5045a",
+    "date_et": "2027-01-01",
+    "suite": "Python suites (tests/, api/tests/), Linux, Python 3.13, and the web unit tests",
+    "passed": 20119,
+    "python_passed": 19884,
+    "web_passed": 235,
+    "skipped": 260,
+    "failed": 0,
+    "expected_failures": 0,
+    "warnings": 4,
     "platform_log_receipts": {
       "Linux": [
-        "15697 passed, 8 xfailed, 2 warnings in 429.41s (0:07:09)"
+        "19884 passed, 260 skipped, 4 warnings in 402.81s (0:06:42)"
       ]
     },
-    "note": "Expected failures are known chart-reading misses held as tests."
+    "note": "The eight chart-reading misses held as expected failures on December 26, 2026 are fixed. Skipped tests are not counted as passed."
   },
   "clinical_output_snapshots": {
-    "revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
-    "date_et": "2026-12-26",
+    "revision": "1a7b573e40962f6b59c6f908c7ec482bcdc5045a",
+    "date_et": "2027-01-01",
     "status": "PASS",
-    "snapshots": 1260,
-    "result": "Every case compared; the only change in the final pull request was one added scenario.",
+    "snapshots": 1330,
+    "result": "Every case compared.",
     "contents": "EMR note, patient roadmap, action list, PREVENT, diagnoses, report panels, scripted statin reconciliation and the patient view's plan options, produced through the same API functions the web app calls.",
     "independent_contract": "critic500_contract_v6",
     "contract_journeys": 725,
@@ -72,11 +76,11 @@
       "journey_snapshots": 725,
       "demo_patients": 46,
       "showcase_patients": 40,
-      "scripted_scenarios": 379,
-      "checklist_module_cases": 70
+      "scripted_scenarios": 399,
+      "checklist_module_cases": 120
     },
-    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
-    "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca"
+    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/512",
+    "recorded_head": "21806fa7c9ec3b799fafd6c8193e5690d527ac18"
   },
   "independent_prevent_reference": {
     "official_repository": "AHA-DS-Analytics/PREVENT",
@@ -103,25 +107,25 @@
     "run_id": 44963454994
   },
   "on_device_engine_parity": {
-    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
-    "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca",
-    "date_et": "2026-12-26",
+    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/512",
+    "recorded_head": "21806fa7c9ec3b799fafd6c8193e5690d527ac18",
+    "date_et": "2027-01-01",
     "runtime": "pyodide",
     "status": "PASS",
     "mismatches": 0
   },
   "fhir_paste_parity": {
-    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
-    "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca",
-    "date_et": "2026-12-26",
+    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/512",
+    "recorded_head": "21806fa7c9ec3b799fafd6c8193e5690d527ac18",
+    "date_et": "2027-01-01",
     "journeys": 500,
     "status": "PASS",
     "scope": "Agreement of supported FHIR and paste-normalized synthetic inputs."
   },
   "nextjs_build_and_browser": {
-    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
-    "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca",
-    "date_et": "2026-12-26",
+    "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/512",
+    "recorded_head": "21806fa7c9ec3b799fafd6c8193e5690d527ac18",
+    "date_et": "2027-01-01",
     "status": "PASS",
     "scope": "Next.js build, typecheck, unit tests, and the public and account browser tests."
   },
@@ -160,6 +164,106 @@
     "Independent clinical usefulness, prospective benefit and calibration of the RCCKM-specific frameworks remain evaluation priorities."
   ],
   "historical_validation": {
+    "2026-12-26_v2.0": {
+      "engine_revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
+      "tested_application_revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
+      "source_relationship": "The documented implementation reference is the revision deployed to production on December 26, 2026. Its files are identical to the head of application PR #477, on which the full checks were recorded.",
+      "deployment_note": "Deployed to the production API and web services on December 26, 2026.",
+      "current_ci": {
+        "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
+        "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca",
+        "date_et": "2026-12-26",
+        "workflow": "python -m tools.full_checks --post (author machine; GitHub repeats the list weekly)",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "tests",
+            "conclusion": "success"
+          },
+          {
+            "name": "clinical-outputs",
+            "conclusion": "success"
+          },
+          {
+            "name": "parity",
+            "conclusion": "success"
+          },
+          {
+            "name": "nextjs-unit",
+            "conclusion": "success"
+          },
+          {
+            "name": "browser-public",
+            "conclusion": "success"
+          },
+          {
+            "name": "browser-accounts",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "routine_validation": {
+        "revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
+        "date_et": "2026-12-26",
+        "suite": "Main pytest suite (tests/), Linux, Python 3.13",
+        "passed": 15697,
+        "expected_failures": 8,
+        "warnings": 2,
+        "platform_log_receipts": {
+          "Linux": [
+            "15697 passed, 8 xfailed, 2 warnings in 429.41s (0:07:09)"
+          ]
+        },
+        "note": "Expected failures are known chart-reading misses held as tests."
+      },
+      "clinical_output_snapshots": {
+        "revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
+        "date_et": "2026-12-26",
+        "status": "PASS",
+        "snapshots": 1260,
+        "result": "Every case compared; the only change in the final pull request was one added scenario.",
+        "contents": "EMR note, patient roadmap, action list, PREVENT, diagnoses, report panels, scripted statin reconciliation and the patient view's plan options, produced through the same API functions the web app calls.",
+        "independent_contract": "critic500_contract_v6",
+        "contract_journeys": 725,
+        "contract_failures": 0,
+        "approval_rule": "A pull request that changes any snapshot file blocks merge until the physician owner applies the clinical-approved label after reviewing the grouped diff.",
+        "adopted": "2026-11-13",
+        "replaces": "Frozen-candidate deterministic replay and model-assisted semantic review (application PRs #97, #101).",
+        "evidence_trace": "Every curve bend in every snapshot case (the everything-plan and each option alone) traced to a registry record that passes the lever standard; effect sizes, heart failure and kidney final risks recomputed; no effect counted twice; every plan item states its trial benefit.",
+        "composition": {
+          "journey_snapshots": 725,
+          "demo_patients": 46,
+          "showcase_patients": 40,
+          "scripted_scenarios": 379,
+          "checklist_module_cases": 70
+        },
+        "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
+        "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca"
+      },
+      "on_device_engine_parity": {
+        "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
+        "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca",
+        "date_et": "2026-12-26",
+        "runtime": "pyodide",
+        "status": "PASS",
+        "mismatches": 0
+      },
+      "fhir_paste_parity": {
+        "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
+        "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca",
+        "date_et": "2026-12-26",
+        "journeys": 500,
+        "status": "PASS",
+        "scope": "Agreement of supported FHIR and paste-normalized synthetic inputs."
+      },
+      "nextjs_build_and_browser": {
+        "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/477",
+        "recorded_head": "6bccdd359c60b2020443925a7e09af464486f4ca",
+        "date_et": "2026-12-26",
+        "status": "PASS",
+        "scope": "Next.js build, typecheck, unit tests, and the public and account browser tests."
+      }
+    },
     "2026-12-12_v1.9": {
       "engine_revision": "2f0b946c6232355d0c5bb198dd85f594436438e8",
       "tested_application_revision": "2f0b946c6232355d0c5bb198dd85f594436438e8",

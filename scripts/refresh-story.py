@@ -8,6 +8,7 @@ Needs the app's API requirements (fastapi). Writes one block of index.html, <!--
   chart   one Showcase patient's chart text, with the lines each event was read from
   ehr     for the film: the card the CDS Hooks service returns for one Showcase patient, today and at the visit before,
           its signal contributors, the diagnosis considerations from its note, the draft orders, and PREVENT with a statin and systolic BP at 120
+  day     for the film: the schedule, each patient with CKM stage and 10-year risk
   ct      for the film: one site patient's chest CT report
 Nothing is typed by hand. READS pairs a chart line with the event it informs; the script stops if a line is gone.
 """
@@ -23,6 +24,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CHART_PATIENT, EHR_PATIENT, CT_PATIENT = "george-whitaker", "luis-herrera", "teresa-vance"
+DAY = ("carol-nakamura", "luis-herrera", "george-whitaker", "joyce-freeman")  # the film's schedule
 STATE = {"action": 2, "consider": 1}
 READS = [  # regex for one chart line, the event it informs, in chart order
     (r"Packs/day: .*Pack years: 36", "Aortic aneurysm"),
@@ -90,6 +92,14 @@ def story(app: Path) -> dict:
     _, before_on, before = visit(EHR_PATIENT, 2)
     before_card = build_card(before["session"].last[1], before["report"], "")
 
+    day = []
+    for pid in DAY:
+        who, _, seen = visit(pid)
+        who_patient, who_result = seen["session"].last[:2]
+        said = build_card(who_result, seen["report"], "")["summary"]
+        stage, r10 = re.search(r"CKM stage (\w+)", said), re.search(r"10-yr ASCVD ([\d.]+%)", said)
+        day.append([who.name, seen["report"]["patient_age"], stage[1] if stage else "", r10[1] if r10 else "", seen["report"]["prevent"].get("category") or ""])
+
     sys.path.insert(0, str(Path(__file__).parent))
     from site_cases import SITE_RECORDS
     ct = next(e[2] for e in SITE_RECORDS[CT_PATIENT].events if e[1] == "imaging")
@@ -102,7 +112,7 @@ def story(app: Path) -> dict:
                 "drivers": [c["value_label"] for c in res["report"]["rss"]["contributors"]], "diagnoses": note(res, "Diagnosis Considerations"),
                 "on": on, "before": {"on": before_on, "summary": before_card["summary"].removeprefix("Risk Continuum: ")},
                 "r10": [now["ascvd_10y"], both["ascvd_10y"]], "r30": [now["ascvd_30y"], both["ascvd_30y"]]},
-        "ct": ct,
+        "ct": ct, "day": day,
     }
 
 

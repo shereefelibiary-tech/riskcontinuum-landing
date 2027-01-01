@@ -190,61 +190,83 @@
     seen(svg, function (v) { if (!v || played) return; played = true; ["statin", "bp"].forEach(function (id, k) { timers.push(setTimeout(function () { on[id] = true; set(); }, reduced ? 0 : 900 + k * 1500)); }); }, "-20% 0px -20% 0px");
   })();
 
-  /* ---- The film: one visit in ten scenes. CSS animates, the progress bar is the clock, so a pause stops everything. ---- */
+  /* ---- The film: one visit inside a made-up EHR. CSS animates; the progress bar is the clock, so a pause stops everything. ---- */
   (function () {
     var box = $("film-box"), stage = $("film-stage"), bars = $("film-bars"), play = $("film-play"), E = T.ehr;
-    var script = [].map.call($("film-script").children, function (li) { return { t: +li.dataset.t, h: li.children[0].textContent, s: li.children[1] ? li.children[1].textContent : "" }; });
+    var script = [].map.call($("film-script").children, function (li) { return { t: +li.dataset.t, w: li.dataset.w, h: li.children[0].textContent, s: li.children[1] ? li.children[1].textContent : "" }; });
+    var END = script.length - 1, CLOCK = 3, PANEL = 10, SORT = 11;
     var esc = function (x) { return String(x).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
     var d = function (ms) { return ' style="--d:' + ms + '"'; }, pct = function (v) { return Math.round(v) + "%"; };
     var day = function (iso) { return new Date(iso + "T12:00").toLocaleDateString("en-US", { month: "short", year: "numeric" }); };
     var parts = E.summary.split(" · "), num = function (t) { return t.replace(/^.*\s/, ""); };
-    var TR = JSON.parse($("trend-data").textContent).series, rows = [], vals = [], uacr = "";
-    TR.forEach(function (q) { q.points.slice().reverse().forEach(function (p) { rows.push([p.date, (q.label + "                 ").slice(0, 18) + (p.value + " " + q.unit + "                  ").slice(0, 18) + p.date]); }); var z = q.points[q.points.length - 1]; if (q.key === "uacr") uacr = z.value + " " + q.unit; if (vals.length < 6) vals.push([q.label, z.value, q.unit]); });
+    var rows = [], uacr = "";
+    JSON.parse($("trend-data").textContent).series.forEach(function (q) { q.points.forEach(function (p) { rows.push([p.date, (q.label + "                 ").slice(0, 18) + (p.value + " " + q.unit + "                  ").slice(0, 18) + p.date]); }); if (q.key === "uacr") uacr = q.points[q.points.length - 1].value + " " + q.unit; });
     rows.sort(function (a, b) { return a[0] < b[0] ? 1 : -1; });
+    var text = rows.map(function (r) { return "<span>" + esc(r[1]) + "</span>"; }).join("");
     var cursor = function (ms) { return '<svg class="fcur"' + d(ms) + ' viewBox="0 0 24 28"><path d="M2 2v21l5.6-5 3.6 8.4 4-1.8-3.6-8.1H19z"/></svg>'; };
+    var logo = function (ms) { return '<svg class="logo" viewBox="0 0 900 300"' + d(ms || 0) + '><use href="#rc-logo"/></svg>'; };
+    var mark = '<svg class="fmark" viewBox="240 62 420 90"><g fill="#861327" transform="translate(-44.2 -46) scale(.675)"><circle class="p"' + d(900) + ' cx="372" cy="191" r="19"/><circle class="p"' + d(1050) + ' cx="507" cy="186" r="35"/><circle class="p"' + d(1200) + ' cx="669" cy="180" r="51"/><circle class="p"' + d(1350) + ' cx="851" cy="172" r="65"/><circle class="p"' + d(1500) + ' cx="1050" cy="161" r="80"/></g></svg>';
     var orders = E.draft.filter(function (q) { return q[1] === "screening" || q[1] === "tests"; }).slice(0, 4);
     var X = function (y) { return 20 + y * 19.3; }, Y = function (v) { return 290 - v * 7.4; };
     var curve = function (i, cls, ms) { var a = E.r10[i], b = E.r30[i]; return '<path class="' + cls + '"' + d(ms) + ' pathLength="1" d="M' + X(0) + " " + Y(0) + " Q" + X(5.5) + " " + Y(a * .42) + " " + X(10) + " " + Y(a) + " T" + X(30) + " " + Y(b) + '"/>'; };
     var row = function (ms, q, a) { return '<li class="u"' + d(ms) + "><b>" + q + "</b><span>" + a + "</span></li>"; }, list = function (x, n) { return x.slice(0, n).map(esc).join(" &middot; "); };
     var html = [
-      '<p class="fbig u">What if the chart<br><em>did the work?</em></p>',
-      '<div class="fwin cam"><header>Today</header><ul class="fday">' + [["8:40", "Elaine Porter", "67"], ["9:00", "Luis Herrera", "52"], ["9:20", "George Whitaker", "73"], ["9:40", "Paula Reyes", "54"]].map(function (r, i) { return '<li class="' + (i === 1 ? "pick" : "") + '"' + d(i === 1 ? 2300 : 0) + "><span>" + r[0] + "</span><b>" + r[1] + "</b>" + r[2] + "</li>"; }).join("") + "</ul>" + cursor(500) + "</div>",
-      '<div class="fread"><div class="ftext"><div>' + rows.map(function (r) { return "<span>" + esc(r[1]) + "</span>"; }).join("") + '</div></div><div class="ftime"><p class="fclock"><b>0.0</b> seconds</p><ul class="fvals">' + vals.slice(0, 4).map(function (v, i) { return '<li class="f"' + d(1000 + i * 200) + "><span>" + esc(v[0]) + "</span><b>" + v[1] + " <small>" + esc(v[2]) + "</small></b></li>"; }).join("") + "</ul></div></div>",
-      '<ul class="fwait">' + row(300, "Heart attack or stroke", "<strong>" + num(parts[1]) + "</strong> in 10 years <strong>" + num(parts[2]) + "</strong> in 30 years") + row(1900, "CKM stage", "<strong>" + num(parts[0]) + "</strong>") + row(3300, "What is driving it", list(E.drivers, 4)) + row(4900, "Diagnosis considerations", list(E.diagnoses, 4)) + row(6500, "Plan considerations", E.lines.slice(0, 3).map(function (l) { return esc(l[1]); }).join(" &middot; ")) + "</ul>",
-      '<div class="fcurve"><svg viewBox="0 0 620 330"><line x1="20" x2="600" y1="290" y2="290"/><text x="20" y="322">Today</text><text x="600" y="322" text-anchor="end">30 years</text>' + curve(0, "a", 300) + curve(1, "b", 3000) + '</svg><div class="fto"><b class="f"' + d(1500) + ">" + pct(E.r30[0]) + '</b><b class="f"' + d(4200) + ">" + pct(E.r30[1]) + '</b><span>Heart attack or stroke, 30 years. Modeled.</span><i class="u"' + d(2500) + '>Statin</i><i class="u"' + d(2900) + ">Systolic BP to 120</i></div></div>",
-      '<div class="fwin cam"><header>Luis Herrera, orders</header><ul class="ford">' + orders.map(function (o, i) { return '<li class="r"' + d(500 + i * 500) + "><span>" + esc(o[0]) + '</span><em class="f"' + d(1100 + i * 500) + ">Ready</em></li>"; }).join("") + '</ul><span class="fsign p"' + d(5100) + ">Review and sign</span>" + cursor(3100) + "</div>",
-      '<div class="flap"><div>' + T.ct.replace(/^([^:]*): /, "$1.|").split(/\||(?<=\.) /).map(function (x) { var hit = /calcification/.test(x); return '<p class="' + (hit ? "hit" : "") + '"' + d(2100) + ">" + esc(x) + "</p>"; }).join("") + '<small class="u"' + d(3300) + ">Read here. Kept here.</small><u" + d(500) + "></u></div><i></i></div>",
-      '<div class="fnew"><p class="u"' + d(1900) + ">New results in: <b>UACR " + esc(uacr) + '</b></p><div class="fswap"><div class="old"><b>' + num(E.before.summary.split(" · ")[1]) + "</b><span>10-year risk, " + day(E.before.on) + '</span></div><div class="f"' + d(3300) + "><b>" + num(parts[1]) + "</b><span>10-year risk, " + day(E.on) + "</span></div></div></div>",
-      "<canvas></canvas>",
-      '<svg class="logo f" viewBox="0 0 900 300"><use href="#rc-logo"/></svg><p class="fbig u"' + d(700) + ">Automate the fundamentals.<br>Elevate the <em>clinician.</em></p>"];
-    html.forEach(function (h, i) { var n = document.createElement("div"); n.className = "fs" + (i === 8 ? " fdots" : i === 9 ? " fend" : ""); n.innerHTML = h; stage.appendChild(n); });
+      logo(200) + '<p class="fbig u"' + d(1100) + ">Prevention, <em>inside the chart.</em></p>",
+      '<ul class="fday">' + T.day.map(function (r, i) { return '<li class="' + (r[0].indexOf("Luis") ? "" : "pick") + '"' + d(4600) + "><small>" + ["8:40", "9:00", "9:20", "9:40"][i] + "</small><b>" + esc(r[0]) + " <i>" + r[1] + '</i></b><span class="r"' + d(1500 + i * 420) + ">CKM stage " + r[2] + '</span><strong class="r ' + r[4] + '"' + d(1650 + i * 420) + ">" + r[3] + "</strong></li>"; }).join("") + "</ul>" + cursor(3300),
+      '<div class="ftext dim">' + text + '</div><div class="fpane">' + mark + '<p class="u"' + d(1900) + ">Risk Continuum</p></div>",
+      '<div class="fread"><div class="ftext"><div>' + text + '</div></div><p class="fclock"><b>0.0</b> seconds</p></div>',
+      '<ul class="fwait">' + row(200, "Heart attack or stroke", "<strong>" + num(parts[1]) + "</strong> in 10 years <strong>" + num(parts[2]) + "</strong> in 30 years") + row(1700, "CKM stage", "<strong>" + num(parts[0]) + "</strong>") + row(3000, "What is driving it", list(E.drivers, 4)) + row(4500, "Diagnosis considerations", list(E.diagnoses, 4)) + row(6000, "Plan considerations", E.lines.slice(0, 3).map(function (l) { return esc(l[1]); }).join(" &middot; ")) + "</ul>",
+      '<div class="fcurve"><svg viewBox="0 0 620 330"><line x1="20" x2="600" y1="290" y2="290"/><text x="20" y="322">Today</text><text x="600" y="322" text-anchor="end">30 years</text>' + curve(0, "a", 200) + curve(1, "b", 2900) + '</svg><div class="fto"><b class="f"' + d(1400) + ">" + pct(E.r30[0]) + '</b><b class="f"' + d(4100) + ">" + pct(E.r30[1]) + '</b><span>Heart attack or stroke, 30 years. Modeled.</span><div class="fchips"><i class="u"' + d(2400) + '>Statin</i><i class="u"' + d(2800) + ">Systolic BP to 120</i></div></div></div>",
+      '<div class="ftake"><p class="f"' + d(1500) + "><s>" + pct(E.r10[0]) + "</s> <b>" + pct(E.r10[1]) + '</b></p><span class="u"' + d(2100) + '>Heart attack or stroke, 10 years, with a statin and systolic BP at 120. Modeled.</span></div><div class="fphone"><img src="/assets/home/patient-phone.webp" alt="" decoding="async"></div>',
+      '<ul class="ford">' + orders.map(function (o, i) { return '<li class="r"' + d(400 + i * 480) + "><span>" + esc(o[0]) + '</span><em class="f"' + d(1000 + i * 480) + ">Ready</em></li>"; }).join("") + '</ul><div class="fsignrow"><span class="fsign p"' + d(4900) + ">Review and sign</span>" + cursor(3000) + "</div>",
+      '<div class="frep">' + T.ct.replace(/^([^:]*): /, "$1.|").split(/\||(?<=\.) /).map(function (x) { return '<p class="' + (/calcification/.test(x) ? "hit" : "") + '"' + d(2100) + ">" + esc(x) + "</p>"; }).join("") + '<small class="u"' + d(3300) + ">Read on this device. Kept on this device.</small><u" + d(500) + "></u></div>",
+      '<div class="fnew"><p class="u"' + d(1900) + ">New results in: <b>UACR " + esc(uacr) + '</b></p><div class="fswap"><div class="old"><b>' + num(E.before.summary.split(" · ")[1]) + "</b><span>Heart attack or stroke, 10 years. " + day(E.before.on) + '</span></div><div class="f"' + d(3300) + "><b>" + num(parts[1]) + "</b><span>Heart attack or stroke, 10 years. " + day(E.on) + "</span></div></div></div>",
+      "<canvas></canvas>", "<canvas></canvas>",
+      logo(200) + '<p class="fbig u"' + d(1000) + ">Prevention as it <em>should be.</em></p>"];
+    var win = document.createElement("div"); win.className = "fapp";
+    win.innerHTML = '<header><i></i><i></i><i></i><span class="ft-day">Schedule</span><span class="ft-pt"><b>Luis Herrera</b> 52</span><span class="ft-rep">Imaging report</span></header><nav><i></i><i></i><i></i><i></i><i></i></nav>'; stage.appendChild(win);
+    html.forEach(function (h, i) { var n = document.createElement("div"); n.className = "fs fs" + i + (script[i].w && script[i].w !== "dark" ? " in" : ""); n.innerHTML = h; stage.appendChild(n); });
     var cap = document.createElement("div"); cap.className = "fcap"; stage.appendChild(cap);
     var scenes = stage.querySelectorAll(".fs"), cur = 0, started = false, held = reduced, vis = false, raf = 0;
     script.forEach(function (s, i) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", s.h); b.innerHTML = "<span><i></i></span>"; b.style.setProperty("--t", s.t + "ms"); b.addEventListener("click", function () { if (!reduced) { held = false; box.classList.remove("still"); } started = true; show(i); sync(); }); bars.appendChild(b); });
     function dots() { // one patient, then everyone
-      cancelAnimationFrame(raf); var G = fit(scenes[8].firstChild), P = T.panel, N = P.length, C = ["#9E8288", "#74CD98", "#F0CC6E", "#F29142", "#FF5C72"], el = reduced ? 1e6 : 0, last = performance.now();
+      cancelAnimationFrame(raf); var G = fit(scenes[PANEL].firstChild), P = T.panel, N = P.length, C = ["#9E8288", "#74CD98", "#F0CC6E", "#F29142", "#FF5C72"], el = reduced ? 1e6 : 0, last = performance.now();
       (function f(now) {
-        if (cur !== 8) return; if (reduced || box.classList.contains("play")) el += Math.min(50, now - last); last = now;
-        var k = clamp((el - 900) / 4200), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, z = Math.exp(Math.log(22) * (1 - e)), u = Math.min(G.h * .92, G.w * .96) / 2 / Math.sqrt(N), cy = G.w < 600 ? G.h / 2 - 46 : G.h / 2, w = Math.min(1.7, G.w * .96 / (2 * u * Math.sqrt(N)));
+        if (cur !== PANEL) return; if (reduced || box.classList.contains("play")) el += Math.min(50, now - last); last = now;
+        var H = G.h - (G.w < 600 ? 110 : 120), k = clamp((el - 700) / 4200), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, z = Math.exp(Math.log(22) * (1 - e)), u = Math.min(H * .94, G.w * .96) / 2 / Math.sqrt(N), w = Math.min(2, G.w * .96 / (2 * u * Math.sqrt(N)));
         G.c.clearRect(0, 0, G.w, G.h);
-        for (var i = 0; i < N; i++) { var a = i * 2.39996, r = u * Math.sqrt(i) * z, x = G.w / 2 + Math.cos(a) * r * w, y = cy + Math.sin(a) * r, q = u * .52 * Math.pow(z, .82); if (x < -q || x > G.w + q || y < -q || y > G.h + q) continue; G.c.fillStyle = C[P[i][3]]; G.c.beginPath(); G.c.arc(x, y, q, 0, 7); G.c.fill(); }
+        for (var i = 0; i < N; i++) { var a = i * 2.39996, r = u * Math.sqrt(i) * z, x = G.w / 2 + Math.cos(a) * r * w, y = 12 + H / 2 + Math.sin(a) * r, q = u * .56 * Math.pow(z, .82); if (x < -q || x > G.w + q || y < -q || y > G.h + q) continue; G.c.fillStyle = C[P[i][3]]; G.c.beginPath(); G.c.arc(x, y, q, 0, 7); G.c.fill(); }
         if (k < 1) raf = requestAnimationFrame(f);
+      })(last);
+    }
+    function sorted() { // the same patients, moved into their 10-year risk category
+      cancelAnimationFrame(raf); var G = fit(scenes[SORT].firstChild), P = T.panel, N = P.length, small = G.w < 600, H = G.h - (small ? 110 : 120), el = reduced ? 1e6 : 0, last = performance.now();
+      var K = [[1, "Low", "#74CD98"], [2, "Borderline", "#F0CC6E"], [3, "Intermediate", "#F29142"], [4, "High", "#FF5C72"]], m = K.map(function (k) { return P.map(function (p, i) { return p[3] === k[0] ? i : -1; }).filter(function (i) { return i >= 0; }); });
+      var u = Math.min(H * .94, G.w * .96) / 2 / Math.sqrt(N), w = Math.min(2, G.w * .96 / (2 * u * Math.sqrt(N))), L = G.w * (small ? .05 : .09), cw = (G.w - 2 * L) / 4, top = small ? 84 : 120, most = Math.max.apply(null, m.map(function (x) { return x.length; })), per = Math.max(4, Math.round(Math.sqrt(most * cw * .84 / (H - top)))), pitch = Math.min(cw * .84 / per, (H - top) / Math.ceil(most / per));
+      (function f(now) {
+        if (cur !== SORT) return; if (reduced || box.classList.contains("play")) el += Math.min(50, now - last); last = now; G.c.clearRect(0, 0, G.w, G.h); G.c.textAlign = "center";
+        K.forEach(function (k, c) {
+          var cx = L + cw * (c + .5);
+          m[c].forEach(function (i, j) { var a = i * 2.39996, r = u * Math.sqrt(i), x0 = G.w / 2 + Math.cos(a) * r * w, y0 = 12 + H / 2 + Math.sin(a) * r, x1 = cx + (j % per - (per - 1) / 2) * pitch, y1 = H - Math.floor(j / per) * pitch - pitch / 2, t = clamp((el - 500 - c * 260 - (j % 60) * 7) / 1500), q = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; G.c.fillStyle = k[2]; G.c.beginPath(); G.c.arc(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, u * .56 + (pitch * .38 - u * .56) * q, 0, 7); G.c.fill(); });
+          G.c.globalAlpha = clamp((el - 2200 - c * 260) / 600); var ty = H - Math.ceil(m[c].length / per) * pitch - 16; G.c.fillStyle = "#fff"; G.c.font = "500 " + (small ? 34 : 54) + "px Jost, sans-serif"; G.c.fillText(m[c].length, cx, ty - (small ? 20 : 28)); G.c.fillStyle = k[2]; G.c.font = (small ? "14px" : "19px") + " 'Instrument Sans', sans-serif"; G.c.fillText(k[1], cx, ty); G.c.globalAlpha = 1;
+        });
+        if (el < 4200) requestAnimationFrame(f);
       })(last);
     }
     function clock() { // the measured time, at real speed: about 0.3 s to read, 0.6 s to assess
       var b = stage.querySelector(".fclock b"), el = reduced ? 1e6 : -700, last = performance.now();
-      (function f(now) { if (cur !== 2) return; if (reduced || box.classList.contains("play")) el += Math.min(50, now - last); last = now; b.textContent = (clamp(el / 900) * .9).toFixed(1); if (el < 900) requestAnimationFrame(f); })(last);
+      (function f(now) { if (cur !== CLOCK) return; if (reduced || box.classList.contains("play")) el += Math.min(50, now - last); last = now; b.textContent = (clamp(el / 900) * .9).toFixed(1); if (el < 900) requestAnimationFrame(f); })(last);
     }
     function show(i) {
-      cur = i; scenes.forEach(function (n, k) { n.classList.toggle("on", false); }); void stage.offsetWidth; scenes[i].classList.add("on");
-      cap.hidden = !script[i].s; cap.innerHTML = "<b>" + esc(script[i].h) + "</b><span>" + esc(script[i].s) + "</span>";
+      cur = i; scenes.forEach(function (n) { n.classList.remove("on"); }); stage.dataset.w = script[i].w; void stage.offsetWidth; scenes[i].classList.add("on");
+      cap.hidden = !script[i].s; cap.innerHTML = '<i>' + ("0" + i).slice(-2) + "</i><div><b>" + esc(script[i].h) + "</b><span>" + esc(script[i].s) + "</span></div>" + logo();
       [].forEach.call(bars.children, function (b, k) { b.className = k < i ? "past" : ""; }); void bars.offsetWidth; bars.children[i].className = "cur";
       [].forEach.call(bars.children, function (b, k) { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-      if (i === 2) clock(); if (i === 8) dots();
+      if (i === CLOCK) clock(); if (i === PANEL) dots(); if (i === SORT) sorted();
     }
-    function sync() { var on = vis && !held; box.classList.toggle("play", on); play.setAttribute("aria-label", held ? "Play the film" : "Pause the film"); }
-    bars.addEventListener("animationend", function (e) { if (e.animationName !== "f-bar") return; if (cur < script.length - 1) show(cur + 1); else { held = true; sync(); } });
-    play.addEventListener("click", function () { if (reduced) { show((cur + 1) % script.length); return; } box.classList.remove("still"); held = !held; if (!held && (cur === script.length - 1 || !started)) { started = true; show(0); } sync(); });
+    function sync() { var on = vis && !held; box.classList.toggle("play", on); play.setAttribute("aria-label", reduced ? "Next scene" : held ? "Play the film" : "Pause the film"); }
+    bars.addEventListener("animationend", function (e) { if (e.animationName !== "f-bar") return; if (cur < END) show(cur + 1); else { held = true; sync(); } });
+    play.addEventListener("click", function () { if (reduced) { show((cur + 1) % script.length); return; } box.classList.remove("still"); held = !held; if (!held && (cur === END || !started)) { started = true; show(0); } sync(); });
     show(0); seen(stage, function (v) { vis = v; if (v && !started && !held) { started = true; box.classList.remove("still"); show(0); } sync(); }, "-25% 0px -25% 0px");
   })();
 

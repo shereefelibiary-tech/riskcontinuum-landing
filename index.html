@@ -150,41 +150,24 @@
     </ol>
     <div class="film-go">
       <p><b>For your practice</b><span>See it on a demo patient now.</span><a class="btn btn-primary" href="https://app.riskcontinuum.health/try">Try a demo case</a></p>
-      <p><b>For your health system</b><span>See it on your workflow, your clinics, your questions.</span><a class="btn btn-ghost" href="/health-systems#pilot">Discuss a pilot</a></p>
+      <p><b>For your health system</b><span>Start small, with a few interested clinicians.</span><a class="btn btn-ghost" href="/health-systems#pilot">Discuss a pilot</a></p>
     </div>
     <p class="ins-note">Demo patients throughout. Copy and paste works today, beside any EHR. SMART on FHIR starts when your organization connects it. <a class="go" href="/partners#ehr">Connect your EHR</a></p>
   </div>
 </section>
 
-<section class="band powers" aria-label="What makes it powerful">
-  <ul class="wrap">
-    <li><h3>Instant</h3><p>Pasted chart to full assessment in 0.9 seconds.</p></li>
-    <li><h3>Automatic</h3><p>One chart in. The stage, the risk, the drivers and the considerations out.</p></li>
-    <li><h3>Precise</h3><p>PREVENT, matched to the AHA&rsquo;s own code in 725 test patients.</p></li>
-    <li><h3>Constant</h3><p>Same inputs. Same answer. Every time.</p></li>
-    <li><h3>Always available</h3><p>Any browser, beside any EHR. The chart stays on your device.</p></li>
-    <li><h3>Always updating</h3><p>Next: every new result, the moment it lands.</p></li>
-  </ul>
-</section>
-
-<!-- WHERE THIS GOES -->
-<section class="pan" id="panel" aria-labelledby="pan-h2">
+<section class="band powers" id="scaffold" aria-labelledby="sc-h2">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2" id="pan-h2">One patient today. Every&nbsp;patient&nbsp;next.</h2>
-      <p class="lede">Next: your whole panel, at a glance.</p>
+      <h2 class="h2" id="sc-h2">A clinical scaffold for&nbsp;prevention.</h2>
+      <p class="lede">The patient&rsquo;s years, the evidence and the opportunities to prevent, already connected. You don&rsquo;t need to know what to look for. You decide what to do.</p>
     </div>
-    <div class="pan-tabs" id="pan-tabs" role="group" aria-label="Sort the panel by"></div>
-    <div class="pan-stage"><canvas id="pan-dots" role="img" aria-label=""></canvas><ul class="pan-cols" id="pan-cols"></ul></div>
-    <p class="limits" id="pan-cap"></p>
-    <div class="next">
-      <h3>This is the beginning.</h3>
-      <ul>
-        <li><b>Next: every patient you care for</b><p>The whole practice in one view. The biggest opportunities first.</p></li>
-        <li><b>Next: AI that never leaves your device</b><p>It will read the hardest reports where they already are. Fixed rules keep doing the clinical math.</p></li>
-        <li><b>Next: an assessment that stays current</b><p>A new result arrives. The picture will already have it.</p></li>
-      </ul>
-    </div>
+    <ul>
+      <li><h3>Instant</h3><p>Pasted chart to full assessment in 0.9 seconds.</p></li>
+      <li><h3>Automatic</h3><p>One chart in. The stage, the risk, the drivers and the considerations out.</p></li>
+      <li><h3>Precise</h3><p>PREVENT, matched to the AHA&rsquo;s own code in 725 test patients.</p></li>
+      <li><h3>Unobtrusive</h3><p>Beside any EHR, in any browser. There when you want it, quiet when you don&rsquo;t.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -193,7 +176,7 @@
   <div class="wrap read-grid">
     <div class="read-head">
       <h2 class="h2" id="read-h2">Years of chart. One&nbsp;clear&nbsp;picture.</h2>
-      <p class="lede">George is 73. Watch 110 lines of chart become seven answers.</p>
+      <p class="lede">George is 73. Watch 110 lines of chart connect to seven events worth preventing.</p>
     </div>
     <div class="read-chart" aria-hidden="true"><div class="read-lines" id="read-lines"></div><span class="read-beam"></span></div>
     <div class="read-out">
@@ -207,7 +190,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h2" id="eco-h2">What are we trying to prevent?</h2>
-      <p class="lede">A heart attack. A stroke. Dialysis. A broken hip. An advanced cancer. One chart shows where the patient stands on each, and the options to change it.</p>
+      <p class="lede">A heart attack. A stroke. Dialysis. A broken hip. An advanced cancer. One chart shows where the patient stands on each. Opportunities to prevent, not boxes to check.</p>
     </div>
     <!-- samples:events --><div class="ev-tabs" role="tablist" aria-label="Demo patients"><button type="button" role="tab" id="ev-t0" aria-controls="ev-p0" aria-selected="true">Teresa Vance, 57</button><button type="button" role="tab" id="ev-t1" aria-controls="ev-p1" aria-selected="false" tabindex="-1">Omar Haddix, 49</button><button type="button" role="tab" id="ev-t2" aria-controls="ev-p2" aria-selected="false" tabindex="-1">Kevin Moriarty, 56</button><button type="button" role="tab" id="ev-t3" aria-controls="ev-p3" aria-selected="false" tabindex="-1">George Whitaker, 73</button></div>
       <div class="ev-board" role="tabpanel" id="ev-p0" aria-labelledby="ev-t0"><div class="ev-lead"><p class="rv-pair"><span class="rv-alone">Chest CT, no pneumonia</span> <b class="rv-whole">Coronary calcium</b></p><p class="rv-said">Mild coronary artery calcification was incidentally noted. Plaque is present, with a 10-year risk of 2%. A moderate-intensity statin is reasonable.</p></div><ul class="ev-list"><li class="est"><h3>Heart attack and stroke</h3><p>LDL-C 134. Moderate-intensity statin reasonable. 30-year risk 12%.</p><span class="ev-n"><b>2%</b><small>10-year risk</small></span></li><li class="est"><h3>Heart failure</h3><p>About 1% with systolic BP at 120.</p><span class="ev-n"><b>2%</b><small>10-year risk</small></span></li><li class="ok"><h3>Kidney failure</h3><span class="ev-s">Up to date</span><p>eGFR and UACR stable.</p></li><li class="ok"><h3>Cancer</h3><span class="ev-s">Up to date</span><p>Breast up to date, next 9/2027; colorectal up to date, next 6/2031.</p></li><li class="due"><h3>Liver disease</h3><span class="ev-s">Due</span><p>No hepatitis C test on the chart. Once for adults 18 to 79.</p></li><li class="miss"><h3>What&rsquo;s missing</h3><p>Lp(a)</p></li></ul><p class="ev-off">Doesn&rsquo;t apply at this visit: fracture and falls, aortic aneurysm.</p></div>
@@ -388,7 +371,7 @@ Management Considerations:
       <figure class="sx green"><figcaption><h3>Know what a test would change</h3><p>Every possible result, and what it would change, before you order it.</p></figcaption><div class="sx-img"><img src="/assets/home/next-test.webp" width="1200" height="1334" loading="lazy" decoding="async" alt="Each calcium score and ApoB range with the change in management it would bring" /></div></figure>
       <figure class="sx rose"><figcaption><h3>What is driving the risk</h3><p>Every signal stacked and weighed.</p></figcaption><div class="sx-img"><img src="/assets/home/signals.webp" width="1200" height="987" loading="lazy" decoding="async" alt="Risk Signal Score of 40, with A1c, triglycerides, blood pressure, albuminuria and eGFR as contributors" /></div></figure>
       <figure class="sx "><figcaption><h3>A decade in one glance</h3><p>Dated results become a direction.</p></figcaption><div class="sx-img"><img src="/assets/home/trends.webp" width="1200" height="1256" loading="lazy" decoding="async" alt="Ten trends for a demo patient, from A1c to weight, each marked improving, stable or worsening" /></div></figure>
-      <figure class="sx "><figcaption><h3>Diagnoses the data supports</h3><p>Considerations with codes, for your review.</p></figcaption><div class="sx-img"><img src="/assets/home/diagnoses.webp" width="1200" height="919" loading="lazy" decoding="async" alt="Established diagnoses and diagnosis considerations with ICD-10 codes" /></div></figure>
+      <figure class="sx "><figcaption><h3>Diagnoses the data supports</h3><p>Considerations for your review, each with the result behind it.</p></figcaption><div class="sx-img"><img src="/assets/home/diagnoses.webp" width="1200" height="919" loading="lazy" decoding="async" alt="Established diagnoses and diagnosis considerations with ICD-10 codes" /></div></figure>
       <figure class="sx dark"><figcaption><h3>Beyond the heart</h3><p>Fracture, cancer screening, aortic aneurysm and liver, from the same chart.</p></figcaption><div class="sx-img"><img src="/assets/home/checklist.webp" width="1200" height="869" loading="lazy" decoding="async" alt="Checklist for a demo patient: fracture, vascular event and cancer screening" /></div></figure>
     </div>
     <p class="wall-more"><b>Also in the note:</b> incidental imaging findings that ask for follow-up, medication safety with kidney function, and the guideline behind each step. <a class="go" href="/how-it-works">See how it works</a></p>
@@ -440,6 +423,27 @@ Management Considerations:
   </div>
 </section>
 
+<!-- WHERE THIS GOES -->
+<section class="pan" id="panel" aria-labelledby="pan-h2">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="pan-h2">One patient today. Every&nbsp;patient&nbsp;next.</h2>
+      <p class="lede">Next: the same careful look, for everyone in your care. Every dot is a person, and every decision stays with their clinician.</p>
+    </div>
+    <div class="pan-tabs" id="pan-tabs" role="group" aria-label="Sort the panel by"></div>
+    <div class="pan-stage"><canvas id="pan-dots" role="img" aria-label=""></canvas><ul class="pan-cols" id="pan-cols"></ul></div>
+    <p class="limits" id="pan-cap"></p>
+    <div class="next">
+      <h3>This is the beginning.</h3>
+      <ul>
+        <li><b>Next: from one practice to a health system</b><p>The biggest opportunities to prevent, first. Across every clinic, in one view.</p></li>
+        <li><b>Next: AI that never leaves your device</b><p>It will read the hardest reports where they already are. Fixed rules keep doing the clinical math.</p></li>
+        <li><b>Next: an assessment that stays current</b><p>A new result arrives. The picture will already have it.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- CLINICAL TRUST -->
 <section data-analytics-section="guidelines" class="band trusted" id="trust" aria-labelledby="trust-h2">
   <div class="wrap">
@@ -453,7 +457,7 @@ Management Considerations:
       <li><h3>Private</h3><p>The chart is read in your browser and stays on your device.</p></li>
     </ul>
     <p class="trust-more" id="faq"><a class="go" href="/methods.html">Methods and evidence</a><a class="go" href="/how-it-works#guidelines">Guidelines applied</a><a class="go" href="/faq.html">FAQs</a></p>
-    <p class="trust-next">Bring it to your clinics. Measure what changes.</p>
+    <p class="limits">Risk and treatment benefits here are modeled estimates, not demonstrated outcomes. A pilot is how your clinics measure what changes.</p>
   </div>
 </section>
 <!-- WHO IT IS FOR -->
@@ -463,13 +467,13 @@ Management Considerations:
     <div class="who-two">
       <div>
         <h3>In your practice</h3>
-        <p>Open a demo case, then run your own patient. You get the assessment, the note and plan considerations your patient can take home. Always free for individual clinicians.</p>
+        <p>Start now. Open a demo case with no account, then run your own patient. Always free for individual clinicians.</p>
         <p class="who-act"><a class="btn btn-primary" href="https://app.riskcontinuum.health/try">Try a demo case</a></p>
       </div>
       <div>
         <h3>Across your clinics</h3>
-        <p>The same preventive checks for every patient, personalized at the point of care, with the clinician deciding. Start with a demo, then agree on the clinics, the questions and what would count as success.</p>
-        <p class="who-act"><a class="btn btn-ghost" href="/health-systems">Explore a clinical pilot</a></p>
+        <p>Start small. A short demo, a few interested clinicians, read-only, inside the workflow they already have. You choose the questions and what counts as success.</p>
+        <p class="who-act"><a class="btn btn-ghost" href="/health-systems#pilot">Discuss a pilot</a></p>
       </div>
     </div>
     <p class="who-more" id="partners">Building an EHR or a healthcare AI product? <a class="go" href="/partners#ehr">For EHR companies</a> <a class="go" href="/partners#ai">For healthcare AI companies</a></p>

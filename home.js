@@ -241,14 +241,14 @@
     }
     function sorted() { // the same patients, moved into their 10-year risk category
       cancelAnimationFrame(raf); var G = fit(scenes[SORT].firstChild), P = T.panel, N = P.length, small = G.w < 600, H = G.h - (small ? 110 : 120), el = reduced ? 1e6 : 0, last = performance.now();
-      var K = [[1, "Low", "#74CD98"], [2, "Borderline", "#F0CC6E"], [3, "Intermediate", "#F29142"], [4, "High", "#FF5C72"]], m = K.map(function (k) { return P.map(function (p, i) { return p[3] === k[0] ? i : -1; }).filter(function (i) { return i >= 0; }); });
-      var u = Math.min(H * .94, G.w * .96) / 2 / Math.sqrt(N), w = Math.min(2, G.w * .96 / (2 * u * Math.sqrt(N))), L = G.w * (small ? .05 : .09), cw = (G.w - 2 * L) / 4, top = small ? 84 : 120, most = Math.max.apply(null, m.map(function (x) { return x.length; })), per = Math.max(4, Math.round(Math.sqrt(most * cw * .84 / (H - top)))), pitch = Math.min(cw * .84 / per, (H - top) / Math.ceil(most / per));
+      var K = [[0, "No estimate", "#B79AA0"], [1, "Low", "#74CD98"], [2, "Borderline", "#F0CC6E"], [3, "Intermediate", "#F29142"], [4, "High", "#FF5C72"]], m = K.map(function (k) { return P.map(function (p, i) { return p[3] === k[0] ? i : -1; }).filter(function (i) { return i >= 0; }); });
+      var u = Math.min(H * .94, G.w * .96) / 2 / Math.sqrt(N), w = Math.min(2, G.w * .96 / (2 * u * Math.sqrt(N))), L = G.w * (small ? .015 : .07), cw = (G.w - 2 * L) / K.length, top = small ? 84 : 120, most = Math.max.apply(null, m.map(function (x) { return x.length; })), per = Math.max(4, Math.round(Math.sqrt(most * cw * .84 / (H - top)))), pitch = Math.min(cw * .84 / per, (H - top) / Math.ceil(most / per));
       (function f(now) {
         if (cur !== SORT) return; if (reduced || box.classList.contains("play")) el += Math.min(50, now - last); last = now; G.c.clearRect(0, 0, G.w, G.h); G.c.textAlign = "center";
         K.forEach(function (k, c) {
           var cx = L + cw * (c + .5);
           m[c].forEach(function (i, j) { var a = i * 2.39996, r = u * Math.sqrt(i), x0 = G.w / 2 + Math.cos(a) * r * w, y0 = 12 + H / 2 + Math.sin(a) * r, x1 = cx + (j % per - (per - 1) / 2) * pitch, y1 = H - Math.floor(j / per) * pitch - pitch / 2, t = clamp((el - 500 - c * 260 - (j % 60) * 7) / 1500), q = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; G.c.fillStyle = k[2]; G.c.beginPath(); G.c.arc(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, u * .56 + (pitch * .38 - u * .56) * q, 0, 7); G.c.fill(); });
-          G.c.globalAlpha = clamp((el - 2200 - c * 260) / 600); var ty = H - Math.ceil(m[c].length / per) * pitch - 16; G.c.fillStyle = "#fff"; G.c.font = "500 " + (small ? 34 : 54) + "px Jost, sans-serif"; G.c.fillText(m[c].length, cx, ty - (small ? 20 : 28)); G.c.fillStyle = k[2]; G.c.font = (small ? "14px" : "19px") + " 'Instrument Sans', sans-serif"; G.c.fillText(k[1], cx, ty); G.c.globalAlpha = 1;
+          G.c.globalAlpha = clamp((el - 2200 - c * 260) / 600); var ty = H - Math.ceil(m[c].length / per) * pitch - 16; G.c.fillStyle = "#fff"; G.c.font = "500 " + (small ? 34 : 54) + "px Jost, sans-serif"; G.c.fillText(m[c].length, cx, ty - (small ? 20 : 28)); G.c.fillStyle = k[2]; G.c.font = (small ? "12.5px" : "19px") + " 'Instrument Sans', sans-serif"; G.c.fillText(k[1], cx, ty); G.c.globalAlpha = 1;
         });
         if (el < 4200) requestAnimationFrame(f);
       })(last);

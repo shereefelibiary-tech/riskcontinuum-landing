@@ -1255,3 +1255,11 @@ footer .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 
 .trust-more, .cta-more { display: flex; flex-wrap: wrap; gap: 14px 36px; margin-top: 40px; }
 .cta-more { justify-content: center; margin-top: 32px; }
 @media (max-width: 760px) { .trust { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* Health systems: what is already built */
+.built-band { background: radial-gradient(120% 130% at 85% 0%, #861327 0%, #5A0B1B 48%, #35050F 100%); border: 0; }
+.built-band .h2 { color: #fff; } .built-band .lede { color: #F3D5DA; }
+.built { margin-top: 44px; background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.18); }
+.built .stat { background: #4C0917; }
+.built .stat-num { color: #fff; font-size: clamp(42px, 4.6vw, 60px); letter-spacing: -.02em; white-space: nowrap; }
+.built .stat p { color: #F3D5DA; }

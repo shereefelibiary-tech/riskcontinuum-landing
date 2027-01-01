@@ -447,7 +447,7 @@ def blocks(d: dict) -> dict[str, dict[str, str]]:
         lib += "\n      </ul>\n      </details>" if fold else "\n      </ul>"
     return {
         "index.html": {
-            "events": f'{cases}\n      ', "morechecks": f'<ul class="c4">{home_checks}\n    </ul>',
+            "events": f'{cases}\n      ',
             "walk-drivers": "".join(f"<li>{esc(x)}</li>" for x in drivers),
             "walk-note": note, "walk-plan": plan, "library": lib,
             "trend-data": f'<script type="application/json" id="trend-data">{compact(d["trend"])}</script>',

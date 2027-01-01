@@ -66,7 +66,10 @@
       <summary>Menu</summary>
       <nav aria-label="Site menu">
         <a href="#walkthrough">See it run</a>
-        <a href="#visit-view">Visit view</a>
+        <a href="#read">How it reads a chart</a>
+        <a href="#visit-view">What you get</a>
+        <a href="#film">Inside the EHR</a>
+        <a href="#panel">The whole panel</a>
         <a href="#showcase">Demo cases</a>
         <a href="#ecosystem">What it brings together</a>
         <a href="/how-it-works#patient-view">Show patient</a>
@@ -93,75 +96,120 @@
   </div>
 </header>
 <main id="main">
-<!-- 1. HERO -->
-<section data-analytics-section="hero" class="hero hx" aria-labelledby="hero-h1">
-  <div class="hx-sky" aria-hidden="true"><svg class="hx-fan" viewBox="0 0 1440 560" preserveAspectRatio="none"><defs><linearGradient id="fan-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset="0" stop-color="#F3B9C2" stop-opacity=".05"/><stop offset=".62" stop-color="#F3B9C2" stop-opacity=".34"/><stop offset="1" stop-color="#F3B9C2" stop-opacity=".62"/></linearGradient></defs><g><path d="M-20 560 C 420 552, 860 556, 1460 552"/><path d="M-20 559 C 420 550, 860 550, 1460 536"/><path d="M-20 558 C 420 548, 860 541, 1460 517"/><path d="M-20 557 C 420 546, 860 532, 1460 496"/><path d="M-20 556 C 420 544, 860 522, 1460 474"/><path d="M-20 555 C 420 542, 860 512, 1460 451"/><path d="M-20 554 C 420 540, 860 502, 1460 428"/><path d="M-20 553 C 420 538, 860 491, 1460 404"/><path d="M-20 552 C 420 535, 860 480, 1460 379"/><path d="M-20 551 C 420 533, 860 469, 1460 354"/><path d="M-20 550 C 420 531, 860 458, 1460 329"/><path d="M-20 549 C 420 529, 860 447, 1460 303"/><path d="M-20 548 C 420 527, 860 435, 1460 277"/><path d="M-20 547 C 420 525, 860 424, 1460 250"/><path d="M-20 546 C 420 523, 860 412, 1460 223"/><path d="M-20 544 C 420 521, 860 400, 1460 196"/><path d="M-20 543 C 420 519, 860 388, 1460 168"/><path d="M-20 542 C 420 517, 860 376, 1460 141"/><path d="M-20 541 C 420 515, 860 363, 1460 113"/><path d="M-20 540 C 420 513, 860 351, 1460 85"/><path d="M-20 539 C 420 511, 860 338, 1460 56"/><path d="M-20 538 C 420 509, 860 326, 1460 28"/><path d="M-20 537 C 420 506, 860 313, 1460 -1"/><path d="M-20 536 C 420 504, 860 300, 1460 -30"/><path d="M-20 535 C 420 502, 860 287, 1460 -59"/><path d="M-20 534 C 420 500, 860 275, 1460 -89"/><path d="M-20 533 C 420 498, 860 262, 1460 -118"/><path d="M-20 532 C 420 496, 860 248, 1460 -148"/><path d="M-20 531 C 420 494, 860 235, 1460 -178"/><path d="M-20 530 C 420 492, 860 222, 1460 -208"/></g></svg></div>
-  <div class="wrap">
-    <div class="hero-lockup">
-        <svg class="logo hero-mark" viewBox="0 0 900 300" role="img" aria-label="Risk Continuum Health"><use href="#rc-logo"/></svg>
-      </div>
-    <div class="hx-head">
+<!-- 1. HERO: every line is one made-up patient's PREVENT risk, from the engine -->
+<section data-analytics-section="hero" class="hero hz" id="top" aria-labelledby="hero-h1">
+  <canvas class="hz-lines" id="hz-lines" aria-hidden="true"></canvas>
+  <div class="wrap hz-in">
+    <div class="hz-copy">
+      <div class="hero-lockup"><svg class="logo hero-mark" viewBox="0 0 900 300" role="img" aria-label="Risk Continuum Health"><use href="#rc-logo"/></svg></div>
       <h1 id="hero-h1">Make prevention <span class="soft">visible.</span></h1>
-      <p class="hx-tag">Curated clinical insight at the point of care.</p>
-      <div class="hx-intro">
-        <p class="hx-lead">Comprehensive preventive care, personalized to every patient.</p>
-        <p class="hx-sub">Risk Continuum brings years of the patient&rsquo;s results together, shows where their risk stands and what matters most, and helps you and your patient build the plan.</p>
-        <div class="hero-ctas">
-          <a href="https://app.riskcontinuum.health/try" class="btn btn-primary">Try a demo case</a>
-          <a href="https://app.riskcontinuum.health/sign-up" class="btn btn-ghost">Use RC in your practice</a>
-        </div>
-        <p class="privacy-note"><span aria-hidden="true">🔒</span> Free for clinicians. No account needed to try it. Chart text never leaves your device.</p>
+      <p class="hz-tag">Curated clinical insight at the point of care.</p>
+      <p class="hz-sub">Instant. Automatic. Precise. Always on.</p>
+      <div class="hero-ctas">
+        <a href="https://app.riskcontinuum.health/try" class="btn btn-primary">Try a demo case</a>
+        <a href="https://app.riskcontinuum.health/sign-up" class="btn btn-ghost">Use RC in your practice</a>
       </div>
+      <p class="privacy-note">Free for clinicians. No account needed to try it.</p>
     </div>
-
-    <!-- Generated data: scripts/refresh-hero.py writes the block below from the Risk Continuum engine. Do not edit by hand. -->
+    <div class="hz-room" id="hz-room"></div>
+    <div class="hz-bar">
+      <p class="hz-q">One 57-year-old&rsquo;s chance of a heart attack or stroke over 30 years</p>
+      <p class="hz-num" id="hz-num" aria-live="polite"><b class="now">25%</b></p>
+      <div class="hz-chips" id="hz-chips" role="group" aria-label="Plan considerations"></div>
+    </div>
+    <!-- Generated data: scripts/refresh-hero.py and scripts/refresh-story.py write the blocks below from the Risk Continuum engine. Do not edit by hand. -->
     <script type="application/json" id="hero-data">{"case":"ckd_albuminuria","assessment_date":"2026-11-01","age":57,"facts":{"bp":"142/86","uacr":48,"ldl":126,"egfr":64},"options":[{"id":"bp","clinician":"Systolic BP to 120","patient":"Lower blood pressure"},{"id":"statin","clinician":"Start a statin","patient":"Start a statin"}],"states":{"none":{"r10":6.72,"r30":24.7,"cat10":"intermediate","now100":25,"plan100":25,"fewer":0,"fewer_lo":0,"fewer_hi":0},"bp":{"r10":4.35,"r30":16.6,"cat10":"borderline","now100":25,"plan100":17,"fewer":8,"fewer_lo":7,"fewer_hi":10},"statin":{"r10":5.11,"r30":19.26,"cat10":"intermediate","now100":25,"plan100":19,"fewer":6,"fewer_lo":5,"fewer_hi":6},"both":{"r10":3.3,"r30":12.79,"cat10":"borderline","now100":25,"plan100":13,"fewer":12,"fewer_lo":11,"fewer_hi":13}},"steps":[{"label":"Blood pressure","headline":"Intensify antihypertensive therapy if sustained","cite":"AHA/ACC 2025 §5.2.2 Rec 1","grade":"COR 1, LOE A"},{"label":"Lipid lowering","headline":"Moderate-intensity statin recommended","cite":"ACC/AHA 2026 §4.2.3.7 Rec 5","grade":"COR 1, LOE A"},{"label":"Kidney protection","headline":"Continue ACEi/ARB","cite":"KDIGO 2024 Rec 3.6.2","grade":"Grade 2C"},{"label":"Plaque","headline":"Consider CAC","cite":"ACC/AHA 2026 §4.2.3.6 Rec 1","grade":"COR 1, LOE B-R"}]}</script>
-    <div class="hx-stage" id="hx-stage">
-      <div class="hx-col hx-you">
-        <p class="hx-colh">What you get</p>
-        <p class="hx-colsub">The patient&rsquo;s chart, read and checked against the guidelines.</p>
-        <ul class="hx-facts" id="hx-facts" aria-label="Read from the patient's chart"></ul>
-        <ol class="hx-steps" id="hx-steps" aria-label="Guideline steps that apply"></ol>
-        <p class="hx-coln">Each step cites its recommendation. The note is ready to paste.</p>
-      </div>
-      <div class="hx-center">
-        <p class="hx-title">Chance of a heart attack or stroke <span>over the next 30 years</span></p>
-        <div class="hx-chips" id="hx-chips" role="group" aria-label="Build the patient's plan"></div>
-        <div class="hx-plot">
-          <svg id="hx-curve" class="hx-curve" viewBox="0 0 760 450" role="img" aria-label=""><line class="axis" x1="56" y1="372" x2="590" y2="372"/><text class="tick" x="56" y="402">Age 57, today</text><text class="tick" x="590" y="402" text-anchor="end">Age 87</text><path class="today" d="M56 372 C 127.2 372, 184.2 319.7, 234.0 291.5 C 283.8 263.3, 472.5 173.0, 590 76"/><circle cx="590" cy="76" r="9" fill="#861327"/><text class="val r" x="610" y="91">25%</text><text class="lbl r" x="612" y="114">today&rsquo;s path</text></svg>
-        </div>
-        <p class="hx-win" id="hx-win" aria-live="polite"></p>
-        <p class="hx-ten" id="hx-ten"></p>
-      </div>
-      <div class="hx-col hx-them">
-        <p class="hx-colh">What the patient sees</p>
-        <p class="hx-colsub">Red is a heart attack or stroke. Green is what the plan could prevent.</p>
-        <svg id="hx-people" class="hx-people" viewBox="0 0 300 330" role="img" aria-label=""></svg>
-        <p class="hx-count" id="hx-count"></p>
-        <p class="hx-coln">On the patient&rsquo;s phone too, if they want a copy.</p>
-      </div>
-    </div>
-    <div class="hx-foot">
-      <p class="hx-noscript">A 57-year-old with treated high blood pressure and protein in the urine: in the model, the risk of a heart attack or stroke over 30 years is 25% on today&rsquo;s path, and 13% with blood pressure at goal and a statin, if treatment is kept up.</p>
-      <p class="hx-cap">Every number is Risk Continuum engine output: PREVENT 30-year estimates, modeled, if treatment is kept up. <button type="button" class="hx-replay" id="hx-replay">Replay</button></p>
-    </div>
-    <p class="hero-access"><a href="/health-systems">Explore health system pilots</a> &middot; <a href="#walkthrough">See it run &darr;</a> &middot; <a href="/how-it-works#patient-view">See the patient view</a> &middot; <a href="https://app.riskcontinuum.health/">Sign in</a></p>
+    <p class="hx-noscript">A 57-year-old with treated high blood pressure and protein in the urine: in the model, the risk of a heart attack or stroke over 30 years is 25% on today&rsquo;s path, and 13% with blood pressure at goal and a statin, if treatment is kept up.</p>
+    <!-- samples:story-data --><script type="application/json" id="story-data">{"panel":[[45,4.3,20.5,2,2,2,1],[58,7.5,25.8,3,2,2,1],[71,16.9,0,4,2,2,1],[44,4.3,19.6,2,2,2,1],[57,7.4,24.4,3,2,2,1],[70,12.9,0,4,2,2,1],[43,5.3,23.6,3,2,2,1],[56,9.1,30.8,3,2,2,1],[69,15.3,0,4,2,2,1],[42,5.7,24.4,3,2,2,1],[55,9.9,32.1,3,2,2,1],[68,13.6,0,4,2,2,1],[41,6.3,27.0,3,2,2,1],[54,8.6,30.0,3,2,2,1],[67,14.9,0,4,2,2,1],[40,5.0,22.2,2,2,2,1],[53,8.7,30.1,3,2,2,1],[66,12.2,0,4,2,2,1],[39,4.0,18.0,2,2,2,1],[52,9.2,32.6,3,2,2,1],[65,15.0,0,4,2,2,1],[38,5.7,24.3,3,2,2,1],[51,7.8,27.8,3,2,2,1],[64,12.8,0,4,2,2,1],[77,26.0,0,4,1,2,1],[50,8.3,31.0,3,2,2,1],[63,12.9,0,4,2,2,1],[76,19.4,0,4,1,2,1],[49,6.5,24.8,3,2,2,1],[62,12.1,0,4,2,2,1],[75,23.5,0,4,2,2,1],[48,6.3,25.5,3,2,2,1],[61,11.2,0,4,2,2,1],[74,18.5,0,4,2,2,1],[47,7.7,28.9,3,2,2,1],[60,11.1,0,4,2,2,1],[73,21.9,0,4,2,2,1],[46,6.6,26.5,3,2,2,1],[59,13.1,34.1,4,2,2,1],[72,17.9,0,4,2,2,1],[45,8.2,31.2,3,2,2,1],[58,10.4,31.4,4,2,2,1],[71,16.3,0,4,2,2,1],[44,6.8,27.6,3,2,2,1],[57,9.1,26.9,3,2,2,1],[70,15.6,0,4,2,2,1],[43,5.0,21.0,2,2,2,1],[56,9.8,31.4,3,2,2,1],[69,17.4,0,4,2,2,1],[42,6.2,27.8,3,2,2,1],[52,2.9,16.0,1,2,2,0],[65,7.7,0,3,2,2,0],[38,1.4,8.8,1,1,2,0],[51,3.7,17.6,2,1,2,0],[64,6.3,0,3,2,2,0],[77,15.2,0,4,1,2,0],[50,2.7,15.1,1,1,2,0],[63,8.1,0,3,2,2,0],[76,13.3,0,4,1,2,0],[49,3.1,15.3,2,1,2,0],[62,6.3,0,3,2,2,0],[75,14.6,0,4,2,2,0],[48,2.8,15.6,1,1,2,0],[61,6.8,0,3,2,2,0],[74,12.4,0,4,1,2,0],[47,3.7,18.0,2,1,2,0],[60,5.7,0,3,2,2,0],[73,14.2,0,4,1,2,0],[46,2.2,12.9,1,1,2,0],[59,6.7,22.4,3,2,2,0],[72,11.4,0,4,1,2,0],[45,3.2,16.2,2,1,2,0],[58,5.3,21.7,3,2,2,1],[71,13.2,0,4,2,2,1],[44,2.6,14.7,1,1,2,1],[57,6.6,23.4,3,2,2,1],[70,10.1,0,4,2,2,1],[43,2.7,14.3,1,1,2,1],[56,4.3,18.8,2,1,2,1],[69,12.0,0,4,2,2,1],[42,2.0,11.7,1,1,2,1],[55,5.2,19.5,3,2,2,1],[68,9.7,0,3,2,2,1],[41,2.8,14.6,1,1,2,1],[54,4.4,20.0,2,1,2,1],[67,11.4,0,4,2,2,1],[40,1.7,10.1,1,1,2,1],[53,5.0,20.2,3,2,2,1],[66,8.4,0,3,2,2,1],[39,2.0,10.2,1,1,2,1],[52,4.0,19.1,2,1,2,1],[65,9.8,0,3,2,2,1],[38,1.9,10.8,1,1,2,1],[51,4.5,18.7,2,1,2,1],[64,8.3,0,3,2,2,1],[77,17.1,0,4,1,2,1],[50,3.5,17.4,2,1,2,1],[63,8.3,0,3,2,2,1],[76,15.4,0,4,1,2,1],[49,3.0,15.6,1,1,2,0],[59,4.5,19.0,2,1,1,0],[72,7.2,0,3,2,2,0],[45,1.7,11.3,1,1,1,0],[58,3.4,16.5,2,1,1,0],[71,11.5,0,4,2,2,0],[44,1.2,8.3,1,1,1,0],[57,5.3,23.3,3,2,1,0],[70,6.9,0,3,2,2,0],[43,1.8,11.4,1,1,2,0],[56,3.4,16.5,2,1,2,0],[69,9.6,0,3,2,2,0],[42,1.8,11.7,1,1,2,0],[55,4.7,21.2,2,1,2,0],[68,7.5,0,3,2,2,0],[41,1.5,9.9,1,1,1,0],[54,2.7,14.2,1,1,1,0],[67,9.3,0,3,2,2,0],[40,1.5,9.7,1,0,1,0],[53,4.0,19.2,2,1,1,0],[66,6.4,0,3,2,2,0],[39,1.9,11.7,1,1,1,0],[52,2.6,14.3,1,1,1,0],[65,7.3,0,3,2,2,1],[38,1.4,8.6,1,1,2,1],[51,3.0,15.0,2,1,2,1],[64,6.3,0,3,2,2,1],[77,14.2,0,4,1,2,1],[50,3.0,16.4,2,1,2,1],[63,7.8,0,3,2,2,1],[76,12.1,0,4,1,2,1],[49,2.4,13.7,1,1,2,1],[62,4.9,0,2,1,2,1],[75,15.1,0,4,2,2,1],[48,2.1,11.9,1,1,2,1],[61,6.5,0,3,2,2,1],[74,10.5,0,4,2,2,1],[47,2.7,14.3,1,1,2,1],[60,4.3,0,2,1,2,1],[73,13.9,0,4,2,2,1],[46,2.2,12.6,1,1,2,1],[59,5.8,20.8,3,2,2,1],[72,9.5,0,3,2,2,1],[45,2.4,13.8,1,1,2,1],[58,4.7,20.3,2,1,2,1],[71,11.2,0,4,2,2,1],[44,2.0,12.3,1,1,2,1],[57,5.4,21.9,3,2,2,1],[70,9.0,0,3,2,2,1],[43,2.6,14.5,1,1,2,1],[56,2.8,14.5,1,1,1,0],[66,7.8,0,3,2,2,0],[39,3.1,17.6,2,2,1,0],[52,4.5,20.6,2,2,1,0],[65,11.4,0,4,2,2,0],[38,2.6,14.9,1,2,1,0],[51,6.0,25.9,3,2,2,0],[64,8.3,0,3,2,2,0],[77,18.9,0,4,1,2,0],[50,5.3,24.1,3,2,2,0],[63,11.1,0,4,2,2,0],[76,13.2,0,4,1,2,0],[49,6.2,26.6,3,2,2,0],[62,7.7,0,3,2,2,0],[75,19.7,0,4,2,2,0],[48,4.1,20.3,2,2,1,0],[61,8.9,0,3,2,2,0],[74,12.5,0,4,2,2,0],[47,5.2,25.0,3,2,1,0],[60,6.4,0,3,2,2,0],[73,16.6,0,4,2,2,0],[46,3.8,19.6,2,2,1,0],[59,9.6,29.3,3,2,2,0],[72,11.8,0,4,2,2,0],[45,5.4,25.3,3,2,2,0],[58,6.8,24.4,3,2,2,0],[71,15.7,0,4,2,2,0],[44,3.8,20.2,2,2,2,0],[57,9.4,30.1,3,2,2,0],[70,10.2,0,4,2,2,0],[43,4.0,20.9,2,2,1,0],[56,5.4,21.9,3,2,2,0],[69,13.4,0,4,2,2,0],[42,3.4,18.8,2,2,1,0],[55,8.1,28.6,3,2,2,0],[68,10.7,0,4,2,2,0],[41,3.8,20.8,2,2,1,0],[54,5.7,23.9,3,2,2,0],[67,13.2,0,4,2,2,0],[40,3.0,16.5,1,2,2,0],[53,7.6,28.1,3,2,2,0],[66,9.2,0,3,2,2,0],[39,3.5,18.8,2,2,2,0],[52,4.3,19.7,2,2,1,0],[65,11.7,0,4,2,2,0],[38,2.6,15.2,1,2,1,0],[51,5.8,24.3,3,2,2,0],[64,8.6,0,3,2,2,0],[77,20.6,0,4,1,2,0],[50,4.7,22.1,2,2,1,0],[63,11.1,0,4,2,2,0],[73,12.2,0,4,2,2,0],[46,1.7,11.3,1,1,1,0],[59,4.8,20.7,2,1,1,0],[72,7.8,0,3,2,2,0],[45,2.0,12.8,1,1,1,0],[58,3.1,15.0,2,1,1,0],[71,8.6,0,3,2,2,0],[44,1.5,10.1,1,1,1,0],[57,4.5,19.3,2,1,2,0],[70,7.0,0,3,2,2,0],[43,1.9,12.0,1,1,2,0],[56,3.2,16.6,2,1,2,0],[69,9.8,0,3,2,2,0],[42,1.9,12.1,1,1,2,0],[55,3.9,19.3,2,1,1,0],[68,5.5,0,3,2,2,0],[41,1.6,11.0,1,1,1,0],[54,2.5,13.9,1,1,1,0],[67,7.8,0,3,2,2,0],[40,0.9,6.4,1,0,1,0],[53,3.5,18.6,2,1,1,0],[66,6.0,0,3,2,2,0],[39,1.6,10.5,1,1,2,0],[52,2.4,13.7,1,1,2,0],[65,8.7,0,3,2,2,0],[38,1.0,6.6,1,0,2,0],[51,3.8,19.6,2,1,2,0],[64,5.5,0,3,2,2,0],[77,13.3,0,4,1,2,0],[50,1.9,11.3,1,1,1,0],[63,6.4,0,3,2,2,0],[76,9.1,0,3,1,2,0],[49,2.4,14.0,1,1,1,0],[62,4.4,0,2,1,2,0],[75,13.4,0,4,2,2,0],[48,2.0,12.4,1,1,1,0],[61,6.6,0,3,1,2,0],[74,9.1,0,3,1,2,0],[47,2.2,12.8,1,1,2,0],[60,4.4,0,2,1,2,0],[73,12.2,0,4,2,2,0],[46,1.8,11.3,1,1,2,0],[59,4.6,19.5,2,1,1,0],[72,7.4,0,3,1,2,0],[45,1.6,9.8,1,1,1,0],[58,3.4,16.8,2,1,1,0],[71,10.9,0,4,2,2,0],[44,1.6,10.7,1,1,1,0],[57,3.8,16.6,2,1,1,0],[70,7.3,0,3,1,2,0],[40,1.0,7.9,1,2,1,0],[53,3.2,18.5,2,2,1,0],[66,4.8,0,2,2,2,0],[39,1.6,11.9,1,2,1,0],[52,2.0,12.5,1,2,1,0],[65,5.2,0,3,2,2,0],[38,1.3,9.2,1,2,1,0],[51,3.7,20.4,2,2,1,0],[64,4.5,0,2,2,2,0],[77,15.0,0,4,0,2,0],[50,1.9,12.3,1,2,2,0],[63,6.7,0,3,2,2,0],[76,11.1,0,4,0,2,0],[49,2.7,15.6,1,2,2,0],[62,5.1,0,3,2,2,0],[75,10.4,0,4,2,2,0],[48,1.7,11.2,1,2,1,0],[61,4.3,0,2,2,1,0],[74,8.9,0,3,2,2,0],[47,1.6,10.4,1,2,1,0],[60,3.4,0,2,2,1,0],[73,9.1,0,3,2,2,0],[46,1.4,9.5,1,2,2,1],[59,3.9,16.4,2,2,2,1],[72,10.3,0,4,2,2,1],[45,3.2,19.9,2,2,2,1],[58,4.8,22.0,2,2,2,1],[71,13.4,0,4,2,2,1],[44,1.1,7.9,1,2,2,1],[57,5.2,22.2,3,2,2,1],[70,7.3,0,3,2,2,1],[43,2.6,16.8,1,2,2,1],[56,4.0,19.6,2,2,2,1],[69,8.0,0,3,2,2,1],[42,1.8,11.8,1,2,2,1],[55,4.6,21.0,2,2,2,1],[68,6.9,0,3,2,2,1],[41,1.9,12.3,1,2,2,1],[54,3.8,19.3,2,2,2,1],[67,8.9,0,3,2,2,1],[40,1.5,9.8,1,2,2,1],[53,5.5,25.1,3,2,2,1],[66,6.6,0,3,2,2,1],[39,1.2,8.4,1,2,2,1],[52,3.1,16.7,2,2,2,1],[65,8.8,0,3,2,2,1],[38,1.2,8.1,1,2,2,1],[51,4.2,21.8,2,2,2,1],[64,5.7,0,3,2,2,1],[77,16.5,0,4,0,2,0],[47,4.3,20.7,2,1,2,0],[60,7.8,0,3,1,2,0],[73,18.6,0,4,2,2,0],[46,3.7,18.5,2,2,2,0],[59,10.3,30.9,4,2,2,0],[72,12.4,0,4,2,2,0],[45,4.0,18.6,2,2,2,0],[58,9.0,30.6,3,1,2,0],[71,18.8,0,4,2,2,0],[44,4.4,21.1,2,1,2,0],[57,11.2,33.2,4,2,2,0],[70,13.5,0,4,2,2,0],[43,4.6,20.4,2,1,2,0],[56,8.8,30.7,3,1,2,0],[69,15.2,0,4,2,2,0],[42,4.5,21.8,2,1,2,0],[55,7.2,24.4,3,1,2,0],[68,13.3,0,4,2,2,0],[41,4.8,21.6,2,1,2,0],[54,7.8,28.8,3,1,2,0],[67,14.8,0,4,2,2,0],[40,4.1,19.9,2,1,2,0],[53,6.8,23.8,3,2,2,1],[66,12.4,0,4,2,2,1],[39,4.2,19.6,2,2,2,1],[52,7.8,29.9,3,2,2,1],[65,12.8,0,4,2,2,1],[38,6.2,27.4,3,2,2,1],[51,7.8,28.1,3,2,2,1],[64,11.8,0,4,2,2,1],[77,22.1,0,4,1,2,1],[50,7.0,28.4,3,2,2,1],[63,11.3,0,4,2,2,1],[76,17.7,0,4,1,2,1],[49,5.8,21.5,3,2,2,1],[62,11.4,0,4,2,2,1],[75,20.5,0,4,2,2,1],[48,6.5,27.2,3,2,2,1],[61,10.9,0,4,2,2,1],[74,17.7,0,4,2,2,1],[47,7.8,29.8,3,2,2,1],[60,11.4,0,4,2,2,1],[73,21.2,0,4,2,2,1],[46,6.1,26.4,3,2,2,1],[59,9.8,26.4,3,2,2,1],[72,15.3,0,4,2,2,1],[45,7.0,28.4,3,2,2,1],[58,8.8,28.2,3,2,2,1],[71,20.5,0,4,2,2,1],[44,4.8,23.7,2,1,2,0],[54,0,0,0,1,1,2],[67,0,0,0,1,1,2],[40,0,0,0,1,1,2],[53,0,0,0,1,1,2],[66,0,0,0,1,1,2],[39,0,0,0,1,1,2],[52,0,0,0,1,1,2],[65,0,0,0,1,1,2],[38,0,0,0,1,2,2],[51,0,0,0,1,2,2],[64,0,0,0,1,2,2],[77,0,0,0,1,2,2],[50,0,0,0,1,2,2],[63,0,0,0,1,2,2],[76,0,0,0,1,1,2],[49,0,0,0,1,1,2],[62,0,0,0,1,1,2],[75,0,0,0,1,1,2],[48,0,0,0,1,1,2],[61,0,0,0,1,1,2],[74,0,0,0,1,1,2],[47,0,0,0,1,1,2],[60,0,0,0,1,2,2],[73,0,0,0,1,2,2],[46,0,0,0,1,2,2],[59,0,0,0,1,2,2],[72,0,0,0,1,2,2],[45,0,0,0,1,2,2],[58,0,0,0,1,2,2],[71,0,0,0,1,2,2],[44,0,0,0,1,2,2],[57,0,0,0,1,2,2],[70,0,0,0,1,2,2],[43,0,0,0,1,2,2],[56,0,0,0,1,2,2],[69,0,0,0,1,2,2],[42,0,0,0,1,2,2],[55,0,0,0,1,2,2],[68,0,0,0,1,2,2],[41,0,0,0,1,2,2],[54,0,0,0,1,2,2],[67,0,0,0,1,2,2],[40,0,0,0,1,2,2],[53,0,0,0,1,2,2],[66,0,0,0,1,2,2],[39,0,0,0,1,2,2],[52,0,0,0,1,2,2],[65,0,0,0,1,2,2],[38,0,0,0,1,2,2],[51,0,0,0,2,1,2],[61,5.2,0,3,2,2,0],[74,10.7,0,4,2,2,0],[47,3.0,17.4,1,1,2,0],[60,5.9,0,3,2,2,0],[73,14.8,0,4,2,2,0],[46,2.1,12.6,1,1,2,0],[59,5.0,18.9,2,1,2,0],[72,10.6,0,4,2,2,0],[45,3.2,18.1,2,1,2,0],[58,5.9,23.5,3,2,2,0],[71,15.0,0,4,2,2,0],[44,2.6,15.2,1,1,2,0],[57,5.3,20.3,3,2,2,0],[70,10.3,0,4,2,2,0],[43,1.9,11.7,1,1,2,0],[56,4.2,18.7,2,2,2,0],[69,10.5,0,4,2,2,0],[42,1.7,10.0,1,1,2,0],[55,4.7,19.4,2,1,2,0],[68,9.8,0,3,2,2,0],[41,2.3,13.7,1,1,2,0],[54,4.5,19.9,2,2,2,0],[67,11.7,0,4,2,2,1],[40,1.9,11.1,1,1,2,1],[53,4.8,20.0,2,2,2,1],[66,8.5,0,3,2,2,1],[39,2.8,15.9,1,1,2,1],[52,4.9,22.0,2,2,2,1],[65,10.1,0,4,2,2,1],[38,1.4,8.0,1,1,2,1],[51,4.7,21.2,2,2,2,1],[64,7.6,0,3,2,2,1],[77,17.7,0,4,1,2,1],[50,3.6,17.5,2,2,2,1],[63,8.9,0,3,2,2,1],[76,15.0,0,4,1,2,1],[49,3.7,17.3,2,2,2,1],[62,7.5,0,3,2,2,1],[75,17.0,0,4,2,2,1],[48,3.9,18.9,2,2,2,1],[61,7.6,0,3,2,2,1],[74,14.3,0,4,2,2,1],[47,3.6,17.5,2,2,2,1],[60,5.8,0,3,2,2,1],[73,16.5,0,4,2,2,1],[46,2.6,13.5,1,2,2,1],[59,8.0,26.4,3,2,2,1],[72,13.0,0,4,2,2,1],[45,4.0,19.7,2,2,2,1],[58,4.8,20.6,2,2,2,0],[68,5.2,0,3,2,2,0],[41,1.6,11.3,1,2,1,0],[54,3.2,17.3,2,2,1,0],[67,8.9,0,3,2,2,0],[40,1.4,9.1,1,2,1,0],[53,3.9,20.1,2,2,1,0],[66,5.7,0,3,2,2,0],[39,1.9,12.0,1,2,1,0],[52,2.9,15.8,1,2,2,0],[65,9.8,0,3,2,2,0],[38,1.6,10.3,1,2,2,0],[51,4.2,21.4,2,2,2,0],[64,6.3,0,3,2,2,0],[77,18.7,0,4,2,2,0],[50,2.8,15.8,1,2,1,0],[63,8.0,0,3,2,2,0],[76,10.6,0,4,2,2,0],[49,3.6,19.5,2,2,1,0],[62,5.0,0,3,2,1,0],[75,16.8,0,4,2,2,0],[48,2.5,14.9,1,2,1,0],[61,8.2,0,3,2,2,0],[74,10.5,0,4,2,2,1],[47,3.5,18.5,2,2,2,1],[60,5.8,0,3,2,2,1],[73,14.9,0,4,2,2,1],[46,2.7,15.8,1,2,2,1],[59,8.1,27.9,3,2,2,1],[72,8.7,0,3,2,2,1],[45,3.4,19.4,2,2,2,1],[58,3.9,17.7,2,2,2,1],[71,13.6,0,4,2,2,1],[44,2.0,12.0,1,2,2,1],[57,6.4,24.3,3,2,2,1],[70,8.3,0,3,2,2,1],[43,2.8,16.8,1,2,2,1],[56,4.2,19.4,2,2,2,1],[69,12.9,0,4,2,2,1],[42,2.1,12.4,1,2,2,1],[55,6.2,25.2,3,2,2,1],[68,8.4,0,3,2,2,1],[41,3.0,17.4,2,2,2,1],[54,3.3,16.4,2,2,2,1],[67,11.0,0,4,2,2,1],[40,1.9,11.5,1,2,2,1],[53,5.0,22.1,2,2,2,1],[66,7.0,0,3,2,2,1],[39,2.2,12.9,1,2,2,1],[52,3.6,18.3,2,2,2,1],[65,8.8,0,3,2,2,0],[45,2.6,15.5,1,2,0,0],[56,4.0,18.2,2,1,0,1],[67,8.6,0,3,2,2,0],[48,6.0,25.8,3,2,2,0],[59,0,0,0,2,2,0],[70,10.9,0,4,2,2,1],[51,6.2,25.7,3,2,0,0],[62,7.7,0,3,2,2,0],[73,12.9,0,4,2,2,0],[54,0,0,0,2,2,1],[65,9.3,0,3,2,2,0],[46,2.5,15.0,1,2,0,0],[57,9.8,30.7,3,2,2,1],[68,10.9,0,4,2,2,1],[49,0,0,0,2,2,0],[60,10.8,0,4,2,2,0],[71,9.0,0,3,0,2,0],[52,4.6,20.1,2,2,2,1],[63,11.2,0,4,2,2,0],[74,0,0,0,2,2,0],[55,4.5,21.5,2,2,2,0],[66,14.1,0,4,2,2,1],[47,3.3,17.4,2,2,2,0],[58,5.0,21.8,3,2,2,0],[69,0,0,0,2,2,0],[45,1.9,12.2,1,2,0,0],[56,3.5,16.3,2,2,0,1],[67,5.7,0,3,2,2,0],[48,0,0,0,2,2,0],[59,3.5,17.6,2,2,2,0],[70,12.6,0,4,2,2,1],[51,4.2,20.5,2,2,0,0],[62,0,0,0,2,2,0],[73,8.8,0,3,2,2,0],[54,6.8,23.2,3,2,2,1],[65,4.7,0,2,2,2,0],[46,0,0,0,2,0,0],[57,6.4,23.0,3,2,2,1],[68,12.0,0,4,2,2,1],[49,2.2,13.6,1,2,2,0],[60,0,0,0,2,2,0],[71,5.6,0,3,2,2,0],[52,3.1,14.9,2,2,2,1],[63,7.0,0,3,2,2,0],[74,0,0,0,2,2,0],[55,2.6,15.2,1,2,2,0],[66,16.3,0,4,2,2,1],[47,1.6,9.3,1,2,2,0],[58,0,0,0,2,1,0],[69,8.5,0,3,2,2,0],[38,1.2,8.6,1,1,0,0],[45,1.3,9.1,1,1,0,0],[52,2.7,14.1,1,1,1,0],[59,6.0,21.5,3,2,2,0],[42,1.9,11.6,1,1,2,0],[49,2.8,15.6,1,1,2,0],[56,4.5,18.6,2,1,0,0],[39,1.1,7.7,1,1,1,0],[46,2.0,12.2,1,1,1,0],[53,4.7,20.8,2,1,2,0],[60,6.1,0,3,2,2,0],[43,1.5,9.7,1,1,0,0],[50,3.3,17.0,2,1,1,0],[57,3.4,17.0,2,1,1,0],[40,1.8,11.8,1,1,2,0],[47,4.2,20.8,2,1,2,0],[54,3.3,16.7,2,1,1,0],[61,4.6,0,2,1,1,0],[44,2.8,16.0,1,1,1,0],[51,2.9,16.3,1,1,2,0],[58,5.5,22.2,3,2,2,0],[41,2.0,12.3,1,1,1,0],[48,2.7,15.7,1,1,1,0],[55,3.8,18.9,2,1,1,0],[38,2.3,14.5,1,1,2,0],[45,0,0,0,2,0,0],[56,0,0,0,1,0,1],[67,0,0,0,1,1,0],[48,0,0,0,2,2,0],[59,0,0,0,1,0,0],[70,0,0,0,1,2,1],[51,0,0,0,2,0,0],[62,0,0,0,2,0,0],[73,0,0,0,1,1,0],[54,0,0,0,2,2,1],[65,0,0,0,1,0,0],[46,0,0,0,1,0,0],[57,0,0,0,2,2,1],[68,0,0,0,1,0,1],[49,0,0,0,1,2,0],[60,0,0,0,1,2,0],[71,0,0,0,1,0,0],[52,0,0,0,1,2,1],[63,0,0,0,2,2,0],[74,0,0,0,1,0,0],[55,0,0,0,1,2,0],[66,0,0,0,2,2,1],[47,0,0,0,2,0,0],[58,0,0,0,2,1,0],[69,0,0,0,1,2,0],[48,2.9,17.4,1,2,0,0],[53,2.5,14.1,1,1,0,0],[58,7.6,25.5,3,1,2,0],[49,2.1,12.8,1,1,1,0],[54,9.1,26.3,3,2,0,1],[59,10.5,27.7,4,2,0,1],[42,2.0,11.7,1,2,0,0],[50,0,0,0,2,0,0],[60,6.2,0,3,2,2,0],[51,2.2,13.2,1,1,1,0],[56,6.5,23.8,3,1,2,0],[61,4.8,0,2,1,2,0],[52,8.6,26.2,3,2,0,1],[57,9.8,27.4,3,2,0,1],[42,2.0,11.6,1,2,0,0],[50,0,0,0,2,0,0],[58,6.0,24.5,3,2,1,0],[49,2.1,12.7,1,1,1,0],[54,6.0,23.6,3,2,0,0],[59,3.9,17.7,2,1,0,0],[50,8.1,25.9,3,2,0,1],[55,9.6,28.3,3,2,0,1],[42,2.0,11.7,1,2,0,0],[50,0,0,0,2,0,0],[56,4.9,22.3,2,2,0,0]],"chart":{"who":"George Whitaker","lines":["Demo patient. Visit 07/08/2026.","Age: 73 y.o.","Sex: male","Tobacco Use","    Smoking status: Former","    Quit date: 2012","    Packs/day: 1.0   Years: 36   Pack years: 36","    Smokeless tobacco: Never","BP Readings from Last 6 Encounters:","07/08/26\t130/74","08/07/24\t128/74","05/25/22\t132/76","04/29/20\t134/78","03/21/18\t136/80","02/03/16\t138/82","Body mass index is 22.24 kg/m².","Wt Readings from Last 6 Encounters:","07/08/26\t70.3 kg (155 lb)","08/07/24\t69.4 kg (153 lb)","05/25/22\t73.5 kg (162 lb)","04/29/20\t74.8 kg (165 lb)","03/21/18\t76.2 kg (168 lb)","02/03/16\t77.6 kg (171 lb)","Clinical ASCVD: No","Family History:","Premature ASCVD in first-degree relative: No","Lab Results","Component\tValue\tDate","\tNA\t138\t07/08/2026","\tK\t4.4\t07/08/2026","\tCO2\t26\t07/08/2026","\tBUN\t18\t07/08/2026","\tCREATININE\t1.09\t07/08/2026","\tGLUCOSE\t109\t07/08/2026","\tCALCIUM\t9.5\t07/08/2026","Lab Results","Component\tValue\tDate","\tCREATININE\t1.09\t07/08/2026","\tCREATININE\t1.02\t08/07/2024","\tCREATININE\t1.08\t05/25/2022","\tCREATININE\t1.05\t04/29/2020","\tCREATININE\t1.04\t03/21/2018","\tCREATININE\t1.02\t02/03/2016","Lab Results","Component\tValue\tDate","\tAST\t22\t07/08/2026","\tALT\t20\t07/08/2026","\tPLT\t231\t07/08/2026","Lab Results","Component\tValue\tDate","\tHGB\t12.4\t08/07/2024","Lab Results","Component\tValue\tDate","\tCHOL\t154\t07/08/2026","\tCHOL\t152\t05/25/2022","\tCHOL\t158\t03/21/2018","\tCHOL\t196\t02/03/2016","\tTRIG\t108\t07/08/2026","\tTRIG\t112\t05/25/2022","\tTRIG\t118\t03/21/2018","\tTRIG\t128\t02/03/2016","\tHDL\t49\t07/08/2026","\tHDL\t48\t05/25/2022","\tHDL\t47\t03/21/2018","\tHDL\t46\t02/03/2016","\tLDL\t82\t07/08/2026","\tLDL\t84\t05/25/2022","\tLDL\t88\t03/21/2018","\tLDL\t124\t02/03/2016","Hemoglobin A1C","Date\tValue\tRef Range\tStatus","07/08/2026\t5.6\t0 - 5.6 %\tFinal","05/25/2022\t5.7 (H)\t0 - 5.6 %\tFinal","03/21/2018\t5.6\t0 - 5.6 %\tFinal","02/03/2016\t5.6\t0 - 5.6 %\tFinal","eGFR:","Lab Results","Component\tValue\tDate","\tLABGLOM\t72\t07/08/2026","\tLABGLOM\t79\t08/07/2024","\tLABGLOM\t74\t05/25/2022","\tLABGLOM\t78\t04/29/2020","\tLABGLOM\t80\t03/21/2018","\tLABGLOM\t83\t02/03/2016","Urine ACR:","Lab Results","Component\tValue\tDate","\tALBCREAT\t13\t07/08/2026","\tALBCREAT\t12\t05/25/2022","Units: mg/g creatinine","VITD25: 34 ng/mL 07/08/2026","Coronary artery calcium (CAC) score: Unknown","Medications:","Current Outpatient Medications","Medication\tInstructions","•\tamlodipine (NORVASC)\t5 mg, Oral, DAILY","•\tatorvastatin (LIPITOR)\t20 mg, Oral, DAILY","•\tcholecalciferol (VITAMIN D3)\t2,000 units, Oral, DAILY","Medication reconciliation completed 07/08/2026. Patient reports taking the medications listed above as prescribed. Atorvastatin has been taken continuously since 03/01/2017, including when the most recent lipid panel was obtained.","Problem list:","Patient Active Problem List","Diagnosis","•\tEssential hypertension","•\tHyperlipidemia","•\tHistory of left hip fracture, fragility (05/2024), s/p fixation","•\tVitamin D deficiency","Procedures","Colonoscopy 06/19/2018: normal, no polyps. Repeat in 10 years.","Lab results","HEPCAB\tNonreactive\t02/03/2016"],"reads":[[6,"Aortic aneurysm"],[9,"Heart failure"],[65,"Heart attack and stroke"],[78,"Kidney failure"],[87,"Kidney failure"],[104,"Fracture and falls"],[107,"Cancer"],[109,"Liver disease"]]},"ehr":{"summary":"CKM stage 2 · 10-yr ASCVD 11.4% · 30-yr 33.1%","level":"Level 3C | Compounding drivers","lines":[["Lipid lowering","High-intensity statin recommended"],["Plaque","Consider CAC"],["Kidney protection","Optimize kidney protection"],["Blood pressure","Intensify antihypertensive therapy; home average 137/84 confirms"]],"draft":[["A1c above goal on current therapy: review the regimen","safety",false],["Colorectal cancer screening","screening",false],["Lp(a)","tests",true],["Coronary artery calcium (CAC) scan","tests",false],["Aldosterone and renin (ARR), same draw","tests",false],["ApoB","tests",false],["Creatinine/eGFR and potassium, 2-4 weeks after an ACEi/ARB start","tests",false],["Blood pressure regimen: discuss intensifying","medications",false],["GLP-1 RA (diabetes with high cardiovascular risk): discuss","medications",false],["Statin: discuss starting","medications",false],["ACE inhibitor or ARB: discuss starting","medications",false],["SGLT2 inhibitor: discuss starting","medications",false]],"drivers":["A1c 7.8%","TG 231 mg/dL","140/86 mmHg; treated","UACR 148 mg/g"],"diagnoses":["T2DM with CKD G2A2","Hypertension with CKD","Obesity, BMI 35.1","Elevated triglycerides","Elevated transaminases"],"on":"2026-10-13","before":{"on":"2025-06-10","summary":"CKM stage 2 · 10-yr ASCVD 9.6% · 30-yr 30.6%"},"r10":[11.39,6.3],"r30":[33.12,19.46]},"ct":"CT chest without contrast 02/18/2026: No pneumonia or nodule. Mild coronary artery calcification is present.","day":[["Carol Nakamura",53,"0","1.9%","low"],["Luis Herrera",52,"2","11.4%","high"],["George Whitaker",73,"2","9.6%","intermediate"],["Joyce Freeman",37,"0","0.2%","low"]]}</script><!-- /samples:story-data -->
+    <p class="hz-cap">Each line is a made-up patient assessed by Risk Continuum. PREVENT estimates; plan effects are modeled, if treatment is kept up. <button type="button" id="hz-replay">Replay</button></p>
   </div>
 </section>
 
-<ul class="proof wrap" aria-label="Why you can trust it">
-  <li><b>Built by</b> a practicing, board-certified internist.</li>
-  <li><b>Guidelines cited</b> at each step.</li>
-  <li><b>PREVENT matches</b> the AHA&rsquo;s own code in 725 test patients.</li>
-  <li><b>The chart stays</b> on your device.</li>
-</ul>
+<!-- THE FILM: one visit, told in motion. Built in the page from #story-data and #trend-data (home.js); scenes that start "Next" are not built yet. -->
+<section data-analytics-section="film" class="inside" id="film" aria-labelledby="film-h2">
+  <div class="wrap">
+    <h2 class="h2" id="film-h2">What does that look like?</h2>
+    <div class="film still" id="film-box">
+      <div class="film-stage" id="film-stage" aria-hidden="true"></div>
+      <div class="film-ui"><button type="button" class="film-play" id="film-play" aria-label="Play the film"></button><div class="film-bars" id="film-bars" role="group" aria-label="Jump to a part of the film"></div></div>
+    </div>
+    <ol class="film-script" id="film-script">
+      <li data-t="3800" data-w=""><b>Prevention, inside the chart.</b></li>
+      <li data-t="6600" data-w="day"><b>Next: when does it begin?</b><span>Before the first patient. The whole day, already assessed.</span></li>
+      <li data-t="5000" data-w="chart"><b>Where does it live?</b><span>In the chart. SMART on FHIR opens it with the patient.</span></li>
+      <li data-t="4600" data-w="chart"><b>How long does it take?</b><span>0.9 seconds from chart text to assessment. Real speed.</span></li>
+      <li data-t="10500" data-w="chart"><b>What is waiting?</b><span>The risk, the drivers and the considerations.</span></li>
+      <li data-t="6800" data-w="chart"><b>Can the risk change?</b><span>Choose together. Watch the curve move.</span></li>
+      <li data-t="5800" data-w="chart"><b>Can the patient take it home?</b><span>On their own phone, by QR code.</span></li>
+      <li data-t="6600" data-w="chart"><b>Next: who prepares the orders?</b><span>They will be waiting. You review. You sign.</span></li>
+      <li data-t="6400" data-w="report"><b>Next: who reads the long report?</b><span>AI on the device. The report never leaves.</span></li>
+      <li data-t="6800" data-w="chart"><b>Next: what about tomorrow&rsquo;s results?</b><span>They land. The picture will have them.</span></li>
+      <li data-t="6000" data-w="dark"><b>Next: what about every other patient?</b><span>The whole panel, at a glance.</span></li>
+      <li data-t="7000" data-w="dark"><b>Next: where does a health system begin?</b><span>Where the risk is. In one view.</span></li>
+      <li data-t="5400" data-w=""><b>Prevention as it should be.</b></li>
+    </ol>
+    <div class="film-go">
+      <p><b>For your practice</b><span>See it on a demo patient now.</span><a class="btn btn-primary" href="https://app.riskcontinuum.health/try">Try a demo case</a></p>
+      <p><b>For your health system</b><span>See it on your workflow, your clinics, your questions.</span><a class="btn btn-ghost" href="/health-systems#pilot">Discuss a pilot</a></p>
+    </div>
+    <p class="ins-note">Demo patients throughout. Copy and paste works today, beside any EHR. SMART on FHIR starts when your organization connects it. <a class="go" href="/partners#ehr">Connect your EHR</a></p>
+  </div>
+</section>
 
-<!-- 2. SEE IT RUN -->
+<section class="band powers" aria-label="What makes it powerful">
+  <ul class="wrap">
+    <li><h3>Instant</h3><p>Pasted chart to full assessment in 0.9 seconds.</p></li>
+    <li><h3>Automatic</h3><p>One chart in. The stage, the risk, the drivers and the considerations out.</p></li>
+    <li><h3>Precise</h3><p>PREVENT, matched to the AHA&rsquo;s own code in 725 test patients.</p></li>
+    <li><h3>Constant</h3><p>Same inputs. Same answer. Every time.</p></li>
+    <li><h3>Always available</h3><p>Any browser, beside any EHR. The chart stays on your device.</p></li>
+    <li><h3>Always updating</h3><p>Next: every new result, the moment it lands.</p></li>
+  </ul>
+</section>
+
+<!-- WHERE THIS GOES -->
+<section class="pan" id="panel" aria-labelledby="pan-h2">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="pan-h2">One patient today. Every&nbsp;patient&nbsp;next.</h2>
+      <p class="lede">Next: your whole panel, at a glance.</p>
+    </div>
+    <div class="pan-tabs" id="pan-tabs" role="group" aria-label="Sort the panel by"></div>
+    <div class="pan-stage"><canvas id="pan-dots" role="img" aria-label=""></canvas><ul class="pan-cols" id="pan-cols"></ul></div>
+    <p class="limits" id="pan-cap"></p>
+    <div class="next">
+      <h3>This is the beginning.</h3>
+      <ul>
+        <li><b>Next: every patient you care for</b><p>The whole practice in one view. The biggest opportunities first.</p></li>
+        <li><b>Next: AI that never leaves your device</b><p>It will read the hardest reports where they already are. Fixed rules keep doing the clinical math.</p></li>
+        <li><b>Next: an assessment that stays current</b><p>A new result arrives. The picture will already have it.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2. THE CHART, READ -->
+<section class="read" id="read" aria-labelledby="read-h2">
+  <div class="read-pin">
+    <div class="wrap read-grid">
+      <div class="read-head">
+        <h2 class="h2" id="read-h2">Years of chart. One&nbsp;clear&nbsp;picture.</h2>
+        <p class="lede">George is 73. Watch 110 lines of chart become seven answers.</p>
+      </div>
+      <div class="read-chart" aria-hidden="true"><div class="read-lines" id="read-lines"></div><span class="read-beam"></span></div>
+      <div class="read-out">
+        <p class="read-count"><b id="read-n">0</b> lines read</p>
+        <ul class="read-list" id="read-list" aria-label="What the chart shows for each event"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section data-analytics-section="how" class="band events" id="ecosystem" aria-labelledby="eco-h2">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h2" id="eco-h2">What are we trying to prevent?</h2>
-      <p class="lede">A heart attack. A stroke. Dialysis. A broken hip. An advanced cancer. Risk Continuum reads the patient&rsquo;s chart and shows where their risk stands on each, and the options to consider.</p>
+      <p class="lede">A heart attack. A stroke. Dialysis. A broken hip. An advanced cancer. One chart shows where the patient stands on each, and the options to change it.</p>
     </div>
     <!-- samples:events --><div class="ev-tabs" role="tablist" aria-label="Demo patients"><button type="button" role="tab" id="ev-t0" aria-controls="ev-p0" aria-selected="true">Teresa Vance, 57</button><button type="button" role="tab" id="ev-t1" aria-controls="ev-p1" aria-selected="false" tabindex="-1">Omar Haddix, 49</button><button type="button" role="tab" id="ev-t2" aria-controls="ev-p2" aria-selected="false" tabindex="-1">Kevin Moriarty, 56</button><button type="button" role="tab" id="ev-t3" aria-controls="ev-p3" aria-selected="false" tabindex="-1">George Whitaker, 73</button></div>
       <div class="ev-board" role="tabpanel" id="ev-p0" aria-labelledby="ev-t0"><div class="ev-lead"><p class="rv-pair"><span class="rv-alone">Chest CT, no pneumonia</span> <b class="rv-whole">Coronary calcium</b></p><p class="rv-said">Mild coronary artery calcification was incidentally noted. Plaque is present, with a 10-year risk of 2%. A moderate-intensity statin is reasonable.</p></div><ul class="ev-list"><li class="est"><h3>Heart attack and stroke</h3><p>LDL-C 134. Moderate-intensity statin reasonable. 30-year risk 12%.</p><span class="ev-n"><b>2%</b><small>10-year risk</small></span></li><li class="est"><h3>Heart failure</h3><p>About 1% with systolic BP at 120.</p><span class="ev-n"><b>2%</b><small>10-year risk</small></span></li><li class="ok"><h3>Kidney failure</h3><span class="ev-s">Up to date</span><p>eGFR and UACR stable.</p></li><li class="ok"><h3>Cancer</h3><span class="ev-s">Up to date</span><p>Breast up to date, next 9/2027; colorectal up to date, next 6/2031.</p></li><li class="due"><h3>Liver disease</h3><span class="ev-s">Due</span><p>No hepatitis C test on the chart. Once for adults 18 to 79.</p></li><li class="miss"><h3>What&rsquo;s missing</h3><p>Lp(a)</p></li></ul><p class="ev-off">Doesn&rsquo;t apply at this visit: fracture and falls, aortic aneurysm.</p></div>
@@ -181,7 +229,7 @@
     </details>
       <!-- /samples:events -->
     <p class="limits">Demo patients. Risk estimates come from PREVENT. Underlined names open in the full app.</p>
-    <p class="ev-next"><b>Heart attack and stroke, heart failure and kidney failure</b> each have a risk estimate and a plan to try. <b>Fracture, cancer screening, liver disease and AAA screening</b> show what&rsquo;s due and why. <a class="go" href="/how-it-works#checklist">How each event works</a></p>
+    <p class="ev-next"><b>Heart attack and stroke, heart failure and kidney failure</b> each have a risk estimate and plan considerations. <b>Fracture, cancer screening, liver disease and AAA screening</b> show what&rsquo;s due and why. <a class="go" href="/how-it-works#checklist">How each event works</a></p>
   </div>
 </section>
 <!-- 5. CHANGES OVER TIME -->
@@ -207,29 +255,29 @@
     </div>
 </section>
 
-<section class="band checks4" aria-labelledby="more-h2">
-  <div class="wrap">
-    <div class="c4-head">
-      <h2 class="h2" id="more-h2">Four more checks.</h2>
-      <p class="lede">Each appears when there&rsquo;s something worth reviewing, and adds one line to the note.</p>
+<!-- THE CONVERSATION -->
+<section class="band tog" id="together" aria-labelledby="tog-h2">
+  <div class="wrap tog-grid">
+    <div class="tog-copy">
+      <h2 class="h2" id="tog-h2">Show them what could change.</h2>
+      <p class="lede">Turn the screen around. Patients see their own risk in people, not percentiles, and watch it move as you choose a plan together.</p>
+      <div class="hz-chips tog-chips" id="tog-chips" role="group" aria-label="Choose a plan"></div>
+      <p class="tog-num" id="tog-num" aria-live="polite"></p>
+      <p class="limits">The same 57-year-old, over 30 years. Red is a heart attack or stroke. Green is what the plan could prevent, if treatment is kept up.</p>
     </div>
-    <!-- samples:morechecks --><ul class="c4">
-      <li><h3>Blood pressure</h3><b>Potassium 3.2</b><p>With resistant hypertension, aldosterone and renin are worth checking.</p><a class="go" href="https://app.riskcontinuum.health/try?case=denise-carter">Denise Carter, 57</a></li>
-      <li><h3>Atrial fibrillation</h3><b>CHA₂DS₂-VASc 3</b><p>Anticoagulation is worth discussing. Aspirin doesn’t replace it.</p><a class="go" href="https://app.riskcontinuum.health/try?case=linda-kowalski">Linda Kowalski, 68</a></li>
-      <li><h3>Kidney</h3><b>eGFR 24</b><p>A nephrology referral is worth considering.</p><a class="go" href="https://app.riskcontinuum.health/try?case=harold-jennings">Harold Jennings, 71</a></li>
-      <li><h3>Liver</h3><b>FIB-4 1.95</b><p>Elastography or an ELF blood test could help.</p><a class="go" href="https://app.riskcontinuum.health/try?case=kevin-moriarty">Kevin Moriarty, 56</a></li>
-    </ul><!-- /samples:morechecks -->
+    <svg class="tog-people" id="tog-people" viewBox="0 0 300 330" role="img" aria-label=""></svg>
+    <figure class="phone"><img src="/assets/home/patient-phone.webp" width="780" height="1336" loading="lazy" decoding="async" alt="The patient view on a phone for a 52-year-old demo patient: 10-year risk goes from 11% to 6% with a statin and lower blood pressure" /><figcaption>Their own copy, sent by QR code.</figcaption></figure>
   </div>
 </section>
 
 <section data-analytics-section="walkthrough" class="wt" id="walkthrough" aria-labelledby="wt-h2">
   <div class="wrap">
     <div class="wt-head">
-      <h2 class="h2" id="wt-h2">From chart text to a plan in about a minute.</h2>
+      <h2 class="h2" id="wt-h2">From chart to plan considerations. Instantly.</h2>
       <p class="lede">Here is the heart and kidney side of a visit: paste, apply, assess, review, and try a plan when there&rsquo;s a decision to make.</p>
     </div>
     <div class="wt-body">
-      <ol class="wt-rail"><li><button type="button" class="wt-step" data-i="0" aria-controls="wt-panel-0"><span class="wt-n">01</span><span class="wt-t"><b>Copy from the EMR</b><i class="wt-short">Paste</i><span>Paste de-identified chart text or your SmartPhrase.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="1" aria-controls="wt-panel-1"><span class="wt-n">02</span><span class="wt-t"><b>Parse and apply</b><i class="wt-short">Apply</i><span>A rule-based parser fills the worksheet and shows each value it found, and what is missing.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="2" aria-controls="wt-panel-2"><span class="wt-n">03</span><span class="wt-t"><b>Start Assessment</b><i class="wt-short">Assess</i><span>Level, PREVENT and staging, back in seconds from a deterministic engine.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="3" aria-controls="wt-panel-3"><span class="wt-n">04</span><span class="wt-t"><b>Check it against your read</b><i class="wt-short">Review</i><span>The note is ready to paste.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="4" aria-controls="wt-panel-4"><span class="wt-n">05</span><span class="wt-t"><b>Try a plan, if there&#x27;s a decision</b><i class="wt-short">Try a plan</i><span>Run the simulator, tap Show patient to hand them the screen, and add the plan you agree on to the note.</span></span><span class="wt-bar"><i></i></span></button></li></ol>
+      <ol class="wt-rail"><li><button type="button" class="wt-step" data-i="0" aria-controls="wt-panel-0"><span class="wt-n">01</span><span class="wt-t"><b>Copy from the EMR</b><i class="wt-short">Paste</i><span>Paste de-identified chart text or your SmartPhrase.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="1" aria-controls="wt-panel-1"><span class="wt-n">02</span><span class="wt-t"><b>Parse and apply</b><i class="wt-short">Apply</i><span>A rule-based parser fills the worksheet and shows each value it found, and what is missing.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="2" aria-controls="wt-panel-2"><span class="wt-n">03</span><span class="wt-t"><b>Start Assessment</b><i class="wt-short">Assess</i><span>Level, PREVENT and staging, back instantly, the same way every time.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="3" aria-controls="wt-panel-3"><span class="wt-n">04</span><span class="wt-t"><b>Check it against your read</b><i class="wt-short">Review</i><span>The note is ready to paste.</span></span><span class="wt-bar"><i></i></span></button></li><li><button type="button" class="wt-step" data-i="4" aria-controls="wt-panel-4"><span class="wt-n">05</span><span class="wt-t"><b>Try a plan, if there&#x27;s a decision</b><i class="wt-short">Try a plan</i><span>Run the simulator, tap Show patient to hand them the screen, and add the plan you agree on to the note.</span></span><span class="wt-bar"><i></i></span></button></li></ol>
       <div class="wt-win">
         <div class="wt-chrome"><span></span><span></span><span></span><b class="wt-crumb">Risk Continuum &middot; Paste</b><button type="button" class="wt-play" aria-label="Pause walkthrough">Pause</button></div>
         <div class="wt-stage"><div class="wt-panel" id="wt-panel-0" data-i="0" role="tabpanel" aria-label="Paste"><pre class="wt-paste" tabindex="0" aria-label="Example chart text"><code>Example Epic SmartPhrase. Not real patient data.
@@ -323,28 +371,29 @@ Management Considerations:
 - Family: Lp(a) 168 nmol/L is inherited: offer first-degree relatives a one-time Lp(a) test.">Copy</button></div><pre class="wt-note" tabindex="0" aria-label="Clinical note"><span class="ln" style="--i:0">Risk Continuum™</span><span class="ln" style="--i:1">PREVENT ASCVD: 10y 14.5% (High), 30y 37.1% (Elevated) | Total CVD: 10y 22.9%, 30y 53.7% | Model: full (UACR + HbA1c)</span><span class="ln" style="--i:2">CKM 3 (total CVD ≥20%) | G3aA2 | CAC Not Measured</span><span class="ln" style="--i:3">Risk Continuum summary: Level 3C | Compounding drivers</span><span class="ln" style="--i:4">&nbsp;</span><span class="ln" style="--i:5">Assessment (ICD-10):</span><span class="ln" style="--i:6">- T2DM with CKD G3aA2 (E11.22, N18.31)</span><span class="ln" style="--i:7">- Hypertension with CKD (I12.9)</span><span class="ln" style="--i:8">- Metabolic dysfunction-associated steatotic liver disease (K76.0)</span><span class="ln" style="--i:9">- Obstructive sleep apnea (G47.33)</span><span class="ln" style="--i:10">&nbsp;</span><span class="ln" style="--i:11">Diagnosis Considerations:</span><span class="ln" style="--i:12">Elevated lipoprotein(a) | Obesity, BMI 35.6 | Elevated triglycerides | Elevated transaminases</span><span class="ln" style="--i:13">&nbsp;</span><span class="ln" style="--i:14">Risk Drivers:</span><span class="ln" style="--i:15">ApoB 116 mg/dL | T2DM with CKD G3aA2 | Lp(a) 168 nmol/L | hsCRP 2.8 mg/L (dated 2026-10-22; 10 days before assessment; single measurement; confirm persistence/context) | UACR 52 → 126 (since 10/2025) | A1c 6.8 → 7.5% (since 10/2025)</span><span class="ln" style="--i:16">&nbsp;</span><span class="ln" style="--i:17">Management Considerations:</span><span class="ln" style="--i:18">- Lipids: Currently receiving atorvastatin 20 mg. Intensify to high-intensity or maximally tolerated statin therapy based on the independent risk indication. LDL-C 126; target &lt;70. If still above goal on maximally tolerated statin, consider add-on nonstatin therapy.</span><span class="ln" style="--i:19">- Plaque: Consider CAC.</span><span class="ln" style="--i:20">- Kidney: Optimize kidney protection. SGLT2i recommended unless contraindicated (T2D with CKD; eGFR 56; UACR 126). ACEi/ARB active. Finerenone can be considered with the SGLT2i start (K 4.6); K/eGFR at baseline and 4 weeks. G3a/A2 kidney-risk pattern.</span><span class="ln" style="--i:21">- BP: Confirm BP; optimize RAAS if persistent. Current BP 138/84 mmHg. Aldosterone/renin for primary aldosteronism (indication: obstructive sleep apnea).</span><span class="ln" style="--i:22">- Metabolic: Diabetes control worsening. A1c 7.5%, worsened from 7.1%; above goal; on current therapy; review regimen; Recommend GLP-1/GLP-1-GIP for glycemic, cardiovascular, cardiorenal, and weight benefits; continue metformin; annual eGFR; B12 due (none on file).</span><span class="ln" style="--i:23">- Aspirin: Not indicated.</span><span class="ln" style="--i:24">- Family: Lp(a) 168 nmol/L is inherited: offer first-degree relatives a one-time Lp(a) test.</span></pre><!-- /samples:walk-note --></div><div class="wt-panel" id="wt-panel-4" data-i="4" role="tabpanel" aria-label="Try a plan" hidden><!-- samples:walk-plan --><div class="wt-sim-head">Try a plan <span class="wt-hint">Tap to combine</span></div><p class="wt-lane">Heart attack or stroke &middot; next 10 years</p><div class="wt-levers"><button type="button" class="wt-lever pick" style="--i:0" data-id="diet" aria-pressed="true"><span class="wt-box" aria-hidden="true"></span><span class="wt-lt"><b>Mediterranean eating</b><span>14.5% &rarr; 10.4%</span></span></button><button type="button" class="wt-lever pick" style="--i:1" data-id="intensify" aria-pressed="true"><span class="wt-box" aria-hidden="true"></span><span class="wt-lt"><b>High-intensity statin</b><span>14.5% &rarr; 11.4%</span></span></button></div><p class="wt-lane">Heart failure &middot; next 10 years</p><div class="wt-levers"><button type="button" class="wt-lever pick" style="--i:2" data-id="bp_hf" aria-pressed="true"><span class="wt-box" aria-hidden="true"></span><span class="wt-lt"><b>Systolic BP to 120</b><span>16.6% &rarr; 8.9%</span></span></button><button type="button" class="wt-lever pick" style="--i:3" data-id="sglt2" aria-pressed="true"><span class="wt-box" aria-hidden="true"></span><span class="wt-lt"><b>SGLT2 medicine</b><span>16.6% &rarr; 11.8%</span></span></button></div><p class="wt-key"><b>Kidney failure, next 5 years.</b> Finerenone: 20% lower.</p><div class="wt-sim-out"><div><small>Heart attack or stroke, 10 yr</small><b><s>14.5%</s> &rarr; <span class="wt-t10">8.1%</span></b></div><div><small>Heart failure, 10 yr</small><b><s>16.6%</s> &rarr; <span class="wt-thf">6.2%</span></b></div></div><a class="wt-btn ghost wt-show" href="/how-it-works#patient-view">Show patient &rarr;</a><div class="wt-plan-note"><small>Added to the note &middot; Risk Reduction Discussed</small><p class="wt-plan-line">High-intensity statin and Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 8.1%, 30y 37.1% → 22.2% (trial-based estimate; not a treatment order). Heart failure: modeled PREVENT 10y 16.6% → 6.2% (trial-based estimate; not a treatment order). Also discussed: systolic BP 120 mmHg (heart failure only), SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate).</p></div><script type="application/json" id="wt-combos">{"order":["diet","intensify","bp_hf","sglt2"],"now":{"r10":14.46,"r30":37.08,"hf":16.63},"combos":{"diet":{"r10":10.36,"r30":27.7,"hf":16.63,"note":"Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 10.4%, 30y 37.1% → 27.7% (trial-based estimate; not a treatment order)."},"intensify":{"r10":11.37,"r30":30.1,"hf":16.63,"note":"High-intensity statin: modeled PREVENT ASCVD 10y 14.5% → 11.4%, 30y 37.1% → 30.1% (trial-based estimate; not a treatment order)."},"bp_hf":{"r10":14.46,"r30":37.08,"hf":8.88,"note":"Also discussed: systolic BP 120 mmHg (heart failure only) (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"sglt2":{"r10":14.46,"r30":37.08,"hf":11.79,"note":"Heart failure: modeled PREVENT 10y 16.6% → 11.8% (trial-based estimate; not a treatment order). Also discussed: SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"diet+intensify":{"r10":8.1,"r30":22.17,"hf":16.63,"note":"High-intensity statin and Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 8.1%, 30y 37.1% → 22.2% (trial-based estimate; not a treatment order)."},"diet+bp_hf":{"r10":10.36,"r30":27.7,"hf":8.88,"note":"Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 10.4%, 30y 37.1% → 27.7% (trial-based estimate; not a treatment order). Also discussed: systolic BP 120 mmHg (heart failure only) (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"diet+sglt2":{"r10":10.36,"r30":27.7,"hf":11.79,"note":"Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 10.4%, 30y 37.1% → 27.7% (trial-based estimate; not a treatment order). Heart failure: modeled PREVENT 10y 16.6% → 11.8% (trial-based estimate; not a treatment order). Also discussed: SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"intensify+bp_hf":{"r10":11.37,"r30":30.1,"hf":8.88,"note":"High-intensity statin: modeled PREVENT ASCVD 10y 14.5% → 11.4%, 30y 37.1% → 30.1% (trial-based estimate; not a treatment order). Also discussed: systolic BP 120 mmHg (heart failure only) (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"intensify+sglt2":{"r10":11.37,"r30":30.1,"hf":11.79,"note":"High-intensity statin: modeled PREVENT ASCVD 10y 14.5% → 11.4%, 30y 37.1% → 30.1% (trial-based estimate; not a treatment order). Heart failure: modeled PREVENT 10y 16.6% → 11.8% (trial-based estimate; not a treatment order). Also discussed: SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"bp_hf+sglt2":{"r10":14.46,"r30":37.08,"hf":6.22,"note":"Heart failure: modeled PREVENT 10y 16.6% → 6.2% (trial-based estimate; not a treatment order). Also discussed: systolic BP 120 mmHg (heart failure only), SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"diet+intensify+bp_hf":{"r10":8.1,"r30":22.17,"hf":8.88,"note":"High-intensity statin and Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 8.1%, 30y 37.1% → 22.2% (trial-based estimate; not a treatment order). Also discussed: systolic BP 120 mmHg (heart failure only) (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"diet+intensify+sglt2":{"r10":8.1,"r30":22.17,"hf":11.79,"note":"High-intensity statin and Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 8.1%, 30y 37.1% → 22.2% (trial-based estimate; not a treatment order). Heart failure: modeled PREVENT 10y 16.6% → 11.8% (trial-based estimate; not a treatment order). Also discussed: SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"diet+bp_hf+sglt2":{"r10":10.36,"r30":27.7,"hf":6.22,"note":"Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 10.4%, 30y 37.1% → 27.7% (trial-based estimate; not a treatment order). Heart failure: modeled PREVENT 10y 16.6% → 6.2% (trial-based estimate; not a treatment order). Also discussed: systolic BP 120 mmHg (heart failure only), SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"intensify+bp_hf+sglt2":{"r10":11.37,"r30":30.1,"hf":6.22,"note":"High-intensity statin: modeled PREVENT ASCVD 10y 14.5% → 11.4%, 30y 37.1% → 30.1% (trial-based estimate; not a treatment order). Heart failure: modeled PREVENT 10y 16.6% → 6.2% (trial-based estimate; not a treatment order). Also discussed: systolic BP 120 mmHg (heart failure only), SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate)."},"diet+intensify+bp_hf+sglt2":{"r10":8.1,"r30":22.17,"hf":6.22,"note":"High-intensity statin and Mediterranean eating: modeled PREVENT ASCVD 10y 14.5% → 8.1%, 30y 37.1% → 22.2% (trial-based estimate; not a treatment order). Heart failure: modeled PREVENT 10y 16.6% → 6.2% (trial-based estimate; not a treatment order). Also discussed: systolic BP 120 mmHg (heart failure only), SGLT2 medicine (estimated on its own outcome; not part of the heart attack and stroke estimate)."}}}</script><!-- /samples:walk-plan --></div></div>
       </div>
     </div>
-    <p class="wt-src">Demo patient, 58M, Level 3C (Compounding drivers). Modeled plan estimates are for clinician review. Your time will vary with the chart.</p>
+    <p class="wt-src">Demo patient, 58M, Level 3C (Compounding drivers). Modeled plan estimates are for clinician review.</p>
     <p class="wt-src"><b>About the blood pressure option:</b> it shows heart failure, where lowering BP has the clearest benefit in people with both CKD and type 2 diabetes.</p>
     <p class="wt-more"><a class="go" href="/how-it-works">See each part up close</a> &nbsp;&middot;&nbsp; <a class="go" href="https://app.riskcontinuum.health/try">Open the full app</a></p>
   </div>
 </section>
 
-<!-- VISIT VIEW -->
-<section class="band vv" id="visit-view" aria-labelledby="vv-h2">
-  <div class="wrap shot-grid">
-    <div>
-      <h2 class="h2" id="vv-h2">One screen for the visit.</h2>
-      <p class="lede">Visit view puts the whole conversation in one place: the curve, the findings, and the note.</p>
-      <ul class="plain">
-        <li><b>High-priority findings.</b> A red dot highlights findings for your review, such as metformin with an eGFR below 30.</li>
-        <li><b>Cardiovascular and kidney risk.</b> Heart attack and stroke, heart failure, and kidney failure each have their own risk estimate.</li>
-        <li><b>Everything else that&rsquo;s due.</b> Bone density, cancer screening, AAA screening and liver items sit on the same screen.</li>
-        <li><b>What a test could change.</b> See whether an ApoB or calcium score would alter the plan before you order it.</li>
-        <li><b>Something to take home.</b> A QR code opens the plan on the patient&rsquo;s phone.</li>
-      </ul>
-      <a class="go" href="https://app.riskcontinuum.health/try?case=luis-herrera">Open this patient, then tap Visit view</a>
+<!-- WHAT ONE ASSESSMENT GIVES YOU -->
+<section class="band wall" id="visit-view" aria-labelledby="wall-h2">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="wall-h2">One chart in. Seven views out.</h2>
+      <p class="lede">The visit, the stage, the next test, the drivers, the trends, the diagnoses and the checklist. Real screens, demo patients.</p>
     </div>
-    <figure class="shot"><img src="/assets/app/visit-view.webp" width="1140" height="1410" loading="lazy" decoding="async" alt="Visit view for a 52-year-old demo patient. With a statin and systolic blood pressure at 120, the 10-year heart attack and stroke risk goes from 11.39% to 6.30%." /></figure>
+    <div class="shots6" tabindex="0" role="group" aria-label="Screens from the app">
+      <figure class="sx tall"><figcaption><h3>The whole visit on one screen</h3><p>The curve, the findings and the plan considerations.</p></figcaption><div class="sx-img"><img src="/assets/home/visit-view.webp" width="1200" height="1925" loading="lazy" decoding="async" alt="Visit view: 10-year risk goes from 11% to 6% with a statin and systolic blood pressure at 120" /></div></figure>
+      <figure class="sx wide gold"><figcaption><h3>Heart and kidney, staged together</h3><p>CKM stage and KDIGO risk, each with its reason.</p></figcaption><div class="sx-img"><img src="/assets/home/staging.webp" width="1200" height="748" loading="lazy" decoding="async" alt="CKM stage 3 and KDIGO G4A3, very high risk, for a demo patient" /></div></figure>
+      <figure class="sx green"><figcaption><h3>Know what a test would change</h3><p>Every possible result, and what it would change, before you order it.</p></figcaption><div class="sx-img"><img src="/assets/home/next-test.webp" width="1200" height="1334" loading="lazy" decoding="async" alt="Each calcium score and ApoB range with the change in management it would bring" /></div></figure>
+      <figure class="sx rose"><figcaption><h3>What is driving the risk</h3><p>Every signal stacked and weighed.</p></figcaption><div class="sx-img"><img src="/assets/home/signals.webp" width="1200" height="987" loading="lazy" decoding="async" alt="Risk Signal Score of 40, with A1c, triglycerides, blood pressure, albuminuria and eGFR as contributors" /></div></figure>
+      <figure class="sx "><figcaption><h3>A decade in one glance</h3><p>Dated results become a direction.</p></figcaption><div class="sx-img"><img src="/assets/home/trends.webp" width="1200" height="1256" loading="lazy" decoding="async" alt="Ten trends for a demo patient, from A1c to weight, each marked improving, stable or worsening" /></div></figure>
+      <figure class="sx "><figcaption><h3>Diagnoses the data supports</h3><p>Considerations with codes, for your review.</p></figcaption><div class="sx-img"><img src="/assets/home/diagnoses.webp" width="1200" height="919" loading="lazy" decoding="async" alt="Established diagnoses and diagnosis considerations with ICD-10 codes" /></div></figure>
+      <figure class="sx dark"><figcaption><h3>Beyond the heart</h3><p>Fracture, cancer screening, aortic aneurysm and liver, from the same chart.</p></figcaption><div class="sx-img"><img src="/assets/home/checklist.webp" width="1200" height="869" loading="lazy" decoding="async" alt="Checklist for a demo patient: fracture, vascular event and cancer screening" /></div></figure>
+    </div>
+    <p class="wall-more"><b>Also in the note:</b> incidental imaging findings that ask for follow-up, medication safety with kidney function, and the guideline behind each step. <a class="go" href="/how-it-works">See how it works</a></p>
   </div>
 </section>
 
@@ -400,13 +449,13 @@ Management Considerations:
       <h2 class="h2" id="trust-h2">Engineered for clinical trust.</h2>
     </div>
     <ul class="trust">
-      <li><h3>Fixed rules</h3><p>The same confirmed inputs, in the same version, always give the same assessment. AI isn&rsquo;t used.</p></li>
+      <li><h3>Fixed rules</h3><p>The same confirmed inputs, in the same version, always give the same assessment.</p></li>
       <li><h3>Cited guidelines</h3><p>ACC/AHA, ADA, KDIGO, USPSTF and bone health guidance, with the source beside each step.</p></li>
       <li><h3>Checked before release</h3><p>More than 15,000 automated software tests, and PREVENT results that match the AHA&rsquo;s own code for 725 test patients.</p></li>
       <li><h3>Private</h3><p>The chart is read in your browser and stays on your device.</p></li>
     </ul>
     <p class="trust-more" id="faq"><a class="go" href="/methods.html">Methods and evidence</a><a class="go" href="/how-it-works#guidelines">Guidelines applied</a><a class="go" href="/faq.html">FAQs</a></p>
-    <p class="trust-next">These checks cover the software and its calculations. Results in everyday practice are what a pilot measures.</p>
+    <p class="trust-next">Bring it to your clinics. Measure what changes.</p>
   </div>
 </section>
 <!-- WHO IT IS FOR -->
@@ -416,12 +465,12 @@ Management Considerations:
     <div class="who-two">
       <div>
         <h3>In your practice</h3>
-        <p>Open a demo case, then run your own patient. You get the assessment, the note and a plan your patient can take home. Always free for individual clinicians.</p>
+        <p>Open a demo case, then run your own patient. You get the assessment, the note and plan considerations your patient can take home. Always free for individual clinicians.</p>
         <p class="who-act"><a class="btn btn-primary" href="https://app.riskcontinuum.health/try">Try a demo case</a></p>
       </div>
       <div>
         <h3>Across your clinics</h3>
-        <p>The same preventive checks for every patient, personalized at the point of care, with the clinician deciding. Start with a 15-minute demo, then agree on the clinics, the questions and what would count as success.</p>
+        <p>The same preventive checks for every patient, personalized at the point of care, with the clinician deciding. Start with a demo, then agree on the clinics, the questions and what would count as success.</p>
         <p class="who-act"><a class="btn btn-ghost" href="/health-systems">Explore a clinical pilot</a></p>
       </div>
     </div>
@@ -459,8 +508,8 @@ Management Considerations:
   <svg class="cta-dots" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="90" cy="372" r="22"/><circle cx="268" cy="372" r="52"/><circle cx="520" cy="372" r="96"/><circle cx="850" cy="372" r="150"/><circle cx="1270" cy="372" r="216"/></svg>
   <div class="wrap">
     <svg class="logo cta-mark" viewBox="0 0 900 300" aria-hidden="true"><use href="#rc-logo"/></svg>
-    <h2 id="cta-h2">Try it yourself, or bring it to your team.</h2>
-    <p class="lede">Create a free account and run your first case in minutes, or talk with us about a pilot. No credit card.</p>
+    <h2 id="cta-h2">The future of prevention starts with one chart.</h2>
+    <p class="lede">Yours. Free for clinicians. No credit card.</p>
     <div class="hero-ctas">
       <a href="https://app.riskcontinuum.health/sign-up" class="btn btn-primary">Create a free account</a>
       <a href="/health-systems#pilot" class="btn btn-ghost">Discuss a pilot</a>

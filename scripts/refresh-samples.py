@@ -45,7 +45,7 @@ SCORES = [("prediabetes_insulin_resistance", "52F"), ("high_intensity_add_on_dis
 # Each case lists the chart and engine text it was written from; the script stops if any of it is gone.
 EVENT_CASES = [
     ("Heart attack and stroke", "teresa-vance", "Chest CT, no pneumonia", "Coronary calcium",
-     "Mild coronary artery calcification was incidentally noted. Plaque is present, with a 10-year risk of 2%. A moderate-intensity statin is reasonable.",
+     "Mild coronary artery calcification was incidentally noted. Plaque is present, with a 10-year heart attack or stroke risk of 2%. A moderate-intensity statin is reasonable.",
      [r"No pneumonia or nodule\. Mild coronary artery calcification is present", r"10y 2\.4% \(Low\)", "plaque present, which supports treatment even with a low risk estimate", "Moderate-intensity statin reasonable"]),
     ("Heart attack and stroke", "nora-bellamy", "LDL-C 146", "Father\u2019s MI at 47",
      "LDL-C has run 138 to 146 for ten years. The family history sits in a 2016 note. A one-time Lp(a) could add to the picture.",
@@ -54,7 +54,7 @@ EVENT_CASES = [
      "PREVENT doesn\u2019t include Lp(a). A moderate-intensity statin is reasonable, with an LDL-C goal under 100. A one-time Lp(a) test is an option for first-degree relatives.",
      [r"Lp\(a\) 188 nmol/L is inherited: offer first-degree relatives a one-time Lp\(a\) test", r"Moderate-intensity statin reasonable\. LDL-C 136\. If treatment is selected: LDL-C goal <100"]),
     ("Heart attack and stroke", "robert-lindqvist", "LDL-C 132", "CAC score 0",
-     "10-year risk is 3.5%. With a calcium score of 0, deferring a statin is reasonable.",
+     "10-year heart attack or stroke risk is 3.5%. With a calcium score of 0, deferring a statin is reasonable.",
      [r"10y 3\.5% \(Borderline\)", "CAC 0", r"Defer statin therapy\. LDL-C 132"]),
     ("Heart attack and stroke", "renee-colbert", "BP 126/78", "A1c 6.2%, in 2024",
      "Two years ago, in the prediabetes range, with no repeat on the chart. A repeat A1c and a first UACR are worth considering.",

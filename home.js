@@ -134,7 +134,7 @@
 
   /* ---- The chart, read line by line. Rows are the same engine rows as George's board below. ---- */
   (function () {
-    var sec = $("read"), box = $("read-lines"), list = $("read-list"), n = $("read-n"), C = T.chart, lines = [], rows = {}, last = -1, lh = 26;
+    var sec = $("read"), box = $("read-lines"), list = $("read-list"), n = $("read-n"), C = T.chart, lines = [], rows = {}, last = -1, lh = 26, at = 0;
     C.lines.forEach(function (t) { var s = document.createElement("span"); s.textContent = t.replace(/^\t/, "  "); box.appendChild(s); lines.push(s); });
     document.querySelectorAll("#ev-p3 .ev-list > li").forEach(function (li) {
       var c = li.cloneNode(true), name = c.querySelector("h3").textContent;
@@ -143,42 +143,48 @@
     });
     C.reads.slice().sort(function (x, y) { return x[0] - y[0]; }).forEach(function (q) { if (!rows[q[1]].parentNode) list.appendChild(rows[q[1]]); }); // in the order the chart gives them, so the list fills from the top
     var small = function () { return window.innerWidth <= 720; };
-    if (reduced) {
-      sec.classList.add("still"); lines.forEach(function (s) { s.classList.add("seen"); });
-      C.reads.forEach(function (r) { lines[r[0]].classList.add("hit"); rows[r[1]].classList.add("in"); });
-      n.textContent = lines.length; box.style.transform = "translateY(" + -C.reads[0][0] * lh + "px)"; return;
-    }
     function fly(from, to, text) {
       var a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), f = document.createElement("div");
-      if (!f.animate || small()) return;
+      if (!f.animate || small() || reduced) return;
       f.className = "read-fly"; f.textContent = text.trim().replace(/\t/g, "  "); f.style.left = a.left + "px"; f.style.top = a.top + "px"; document.body.appendChild(f);
       f.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + (b.left - a.left) + "px," + (b.top - a.top + 6) + "px) scale(.86)", opacity: .15 }], { duration: 620, easing: "cubic-bezier(.3,.7,.2,1)" }).onfinish = function () { f.remove(); };
     }
-    // Plays by itself once in view: the first result lands at 0.35 s and the last about 3 s later, however far apart their lines are.
+    // Plays by itself once in view: the first result lands at 0.35 s, then one about every 0.9 s, however far apart their lines are. The slider moves through the same time, both ways.
     var beam = sec.querySelector(".read-beam"), N = lines.length, keys = [[0, 0]], t = 350, half = 0;
-    C.reads.map(function (q) { return q[0]; }).sort(function (x, y) { return x - y; }).forEach(function (k) { if (k > keys[keys.length - 1][1]) { keys.push([t, k]); t += 430; } });
+    C.reads.map(function (q) { return q[0]; }).sort(function (x, y) { return x - y; }).forEach(function (k) { if (k > keys[keys.length - 1][1]) { keys.push([t, k]); t += 900; } });
     if (keys[keys.length - 1][1] < N - 1) keys.push([t, N - 1]);
     var END = keys[keys.length - 1][0];
     function size() { lh = lines[0].offsetHeight; half = Math.min((N - 1) / 2, box.parentNode.clientHeight / 2 / lh - 1); }
     function place(at) { var p = clamp((at - half) / (N - 1 - 2 * half)) * (N - 1 - 2 * half) + half; box.style.transform = "translateY(" + (-p * lh).toFixed(1) + "px)"; beam.style.transform = "translateY(" + ((at - p) * lh).toFixed(1) + "px)"; }
-    function read(i) {
-      for (var k = last + 1; k <= i; k++) lines[k].classList.add("seen");
+    var go = $("read-go"), bar = $("read-bar"), el = 0, prev = 0, raf = 0, begun = false, held = false, vis = false;
+    function read(i, live) {
+      lines.forEach(function (s, k) { s.classList.toggle("seen", k <= i); });
       C.reads.forEach(function (q) {
-        if (q[0] > i || q[0] <= last) return;
-        var row = rows[q[1]]; lines[q[0]].classList.add("hit"); fly(lines[q[0]], row, C.lines[q[0]]); row.classList.add("in"); row.classList.remove("now"); void row.offsetWidth; row.classList.add("now");
+        var row = rows[q[1]], on = q[0] <= i, fresh = on && q[0] > last;
+        lines[q[0]].classList.toggle("hit", on);
+        if (fresh && live) { fly(lines[q[0]], row, C.lines[q[0]]); row.classList.remove("now"); void row.offsetWidth; row.classList.add("now"); }
+        row.classList.toggle("in", C.reads.some(function (x) { return x[1] === q[1] && x[0] <= i; }));   // an event can rest on two lines
       });
       n.textContent = i + 1; last = i;
     }
-    var el = 0, at = 0, prev = 0, running = false;
-    function frame(now) {
-      el += Math.min(50, now - prev); prev = now;
+    function draw(live) {
       for (var k = 1; k < keys.length - 1 && el > keys[k][0]; k++);
       var a = keys[k - 1], b = keys[k]; at = a[1] + (b[1] - a[1]) * clamp((el - a[0]) / (b[0] - a[0]));
-      place(at); var i = Math.floor(at + .001); if (i > last) read(i);
-      if (el < END) requestAnimationFrame(frame);
+      place(at); var i = Math.floor(at + .001); if (i !== last) read(i, live);
+      bar.value = Math.round(el); bar.style.setProperty("--p", el / END * 100 + "%"); bar.setAttribute("aria-valuetext", i + 1 + " of " + N + " lines read, " + list.querySelectorAll(".in").length + " of " + list.children.length + " results");
     }
-    size(); place(0); window.addEventListener("resize", function () { size(); place(at); });
-    seen(box.parentNode, function (v) { if (!v || running) return; running = true; size(); prev = performance.now(); requestAnimationFrame(frame); }, small() ? "0px 0px -20% 0px" : "0px 0px -40% 0px");
+    function frame(now) { raf = 0; el = Math.min(END, el + Math.min(50, now - prev)); prev = now; draw(true); sync(); }
+    function sync() {   // one place decides whether it is moving and what the button offers
+      var on = begun && !held && el < END, w = el >= END ? "Replay" : on ? "Pause" : "Play";
+      if (go.textContent !== w) { go.textContent = w; go.className = "read-go " + w.toLowerCase(); }
+      if (on && vis) { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame); } } else { cancelAnimationFrame(raf); raf = 0; }
+    }
+    bar.max = END; if (reduced) { begun = true; el = END; }
+    size(); draw(); sync(); window.addEventListener("resize", function () { size(); place(at); });
+    go.addEventListener("click", function () { if (el >= END) { el = 0; held = false; draw(); } else held = begun && !held; begun = true; sync(); });
+    bar.addEventListener("input", function () { begun = held = true; el = +bar.value; draw(); sync(); });
+    seen(sec.querySelector(".read-grid"), function (v) { vis = v; sync(); });   // waits when scrolled away, so nothing plays unseen
+    seen(list.children[Math.min(3, list.children.length - 1)], function (v) { if (v && !begun) { begun = true; size(); sync(); } });   // starts once the results are on screen, not just the chart
   })();
 
   /* ---- The conversation: the same patient as 100 people. ---- */
@@ -220,7 +226,7 @@
     var row = function (ms, q, a) { return '<li class="u"' + d(ms) + "><b>" + q + "</b><span>" + a + "</span></li>"; }, list = function (x, n) { return x.slice(0, n).map(esc).join(" &middot; "); };
     var html = [
       logo(200) + '<p class="fbig u"' + d(1100) + ">Prevention, <em>inside the chart.</em></p>",
-      '<ul class="fday">' + T.day.map(function (r, i) { return '<li class="' + (r[0].indexOf("Luis") ? "" : "pick") + '"' + d(4600) + "><small>" + ["8:40", "9:00", "9:20", "9:40"][i] + "</small><b>" + esc(r[0]) + " <i>" + r[1] + '</i></b><span class="r"' + d(1500 + i * 420) + ">CKM stage " + r[2] + '</span><strong class="r ' + r[4] + '"' + d(1650 + i * 420) + ">" + r[3] + "</strong></li>"; }).join("") + "</ul>" + cursor(3300),
+      '<ul class="fday"><li class="fh"><span>Patient</span><span>10-year risk of<br>heart attack or stroke</span></li>' + T.day.map(function (r, i) { return '<li class="' + (r[0].indexOf("Luis") ? "" : "pick") + '"' + d(4600) + "><small>" + ["8:40", "9:00", "9:20", "9:40"][i] + "</small><b>" + esc(r[0]) + " <i>" + r[1] + '</i></b><span class="r"' + d(1500 + i * 420) + ">CKM stage " + r[2] + '</span><strong class="r ' + r[4] + '"' + d(1650 + i * 420) + ">" + r[3] + "</strong></li>"; }).join("") + "</ul>" + cursor(3300),
       '<div class="ftext dim">' + text + '</div><div class="fpane">' + mark + '<p class="u"' + d(1900) + ">Risk Continuum</p></div>",
       '<div class="fread"><div class="ftext"><div>' + text + '</div></div><p class="fclock"><b>0.0</b> seconds</p></div>',
       '<ul class="fwait">' + row(200, "Heart attack or stroke", "<strong>" + num(parts[1]) + "</strong> in 10 years <strong>" + num(parts[2]) + "</strong> in 30 years") + row(1700, "CKM stage", "<strong>" + num(parts[0]) + "</strong>") + row(3000, "What is driving it", list(E.drivers, 4)) + row(4500, "Diagnosis considerations", list(E.diagnoses, 4)) + row(6000, "Plan considerations", E.lines.slice(0, 3).map(function (l) { return esc(l[1]); }).join(" &middot; ")) + "</ul>",
@@ -250,9 +256,9 @@
     function sorted() { // the same patients, moved into their 10-year risk category
       cancelAnimationFrame(raf); var G = fit(scenes[SORT].firstChild), P = T.panel, N = P.length, small = G.w < 600, H = G.h - (small ? 110 : 120), el = reduced ? 1e6 : 0, last = performance.now();
       var K = [[0, "No estimate", "#B79AA0"], [1, "Low", "#74CD98"], [2, "Borderline", "#F0CC6E"], [3, "Intermediate", "#F29142"], [4, "High", "#FF5C72"]], m = K.map(function (k) { return P.map(function (p, i) { return p[3] === k[0] ? i : -1; }).filter(function (i) { return i >= 0; }); });
-      var u = Math.min(H * .94, G.w * .96) / 2 / Math.sqrt(N), w = Math.min(2, G.w * .96 / (2 * u * Math.sqrt(N))), L = G.w * (small ? .015 : .07), cw = (G.w - 2 * L) / K.length, top = small ? 84 : 120, most = Math.max.apply(null, m.map(function (x) { return x.length; })), per = Math.max(4, Math.round(Math.sqrt(most * cw * .84 / (H - top)))), pitch = Math.min(cw * .84 / per, (H - top) / Math.ceil(most / per));
+      var u = Math.min(H * .94, G.w * .96) / 2 / Math.sqrt(N), w = Math.min(2, G.w * .96 / (2 * u * Math.sqrt(N))), L = G.w * (small ? .015 : .07), cw = (G.w - 2 * L) / K.length, top = small ? 108 : 150, most = Math.max.apply(null, m.map(function (x) { return x.length; })), per = Math.max(4, Math.round(Math.sqrt(most * cw * .84 / (H - top)))), pitch = Math.min(cw * .84 / per, (H - top) / Math.ceil(most / per));
       (function f(now) {
-        if (cur !== SORT) return; if (reduced || box.classList.contains("play")) el += Math.min(50, now - last); last = now; G.c.clearRect(0, 0, G.w, G.h); G.c.textAlign = "center";
+        if (cur !== SORT) return; if (reduced || box.classList.contains("play")) el += Math.min(50, now - last); last = now; G.c.clearRect(0, 0, G.w, G.h); G.c.textAlign = "center"; G.c.globalAlpha = clamp((el - 1400) / 600); G.c.fillStyle = "#F7DDE1"; G.c.font = (small ? "500 15px" : "500 22px") + " 'Instrument Sans', sans-serif"; G.c.fillText("Patients by 10-year risk of heart attack or stroke", G.w / 2, small ? 34 : 46); G.c.globalAlpha = 1;
         K.forEach(function (k, c) {
           var cx = L + cw * (c + .5);
           m[c].forEach(function (i, j) { var a = i * 2.39996, r = u * Math.sqrt(i), x0 = G.w / 2 + Math.cos(a) * r * w, y0 = 12 + H / 2 + Math.sin(a) * r, x1 = cx + (j % per - (per - 1) / 2) * pitch, y1 = H - Math.floor(j / per) * pitch - pitch / 2, t = clamp((el - 500 - c * 260 - (j % 60) * 7) / 1500), q = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; G.c.fillStyle = k[2]; G.c.beginPath(); G.c.arc(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, u * .56 + (pitch * .38 - u * .56) * q, 0, 7); G.c.fill(); });
@@ -287,7 +293,7 @@
       { t: "Everyone", f: 3, one: true, g: [["Low", GREEN, 1], ["Borderline", GOLD, 2], ["Intermediate", ORANGE, 3], ["High", RED, 4], ["", GREY, 0]] },
       { t: "Heart attack and stroke", f: 3, g: [["Low", GREEN, 1], ["Borderline", GOLD, 2], ["Intermediate", ORANGE, 3], ["High", RED, 4], ["Not estimated", GREY, 0]] },
       { t: "Cholesterol", f: 4, g: STEP }, { t: "Blood pressure", f: 5, g: STEP }, { t: "Kidneys", f: 6, g: STEP }];
-    $("pan-cap").textContent = N + " made-up patients, each one assessed by Risk Continuum. Color shows 10-year risk of a heart attack or stroke, or the step Risk Continuum would raise.";
+    $("pan-cap").textContent = N + " made-up patients, each one assessed by Risk Continuum. Each dot is one patient, and each number counts them. Color shows 10-year risk of a heart attack or stroke, or the step Risk Continuum would raise.";
     function place(v) {
       var out = new Array(N), d = V[v], i;
       if (d.one) {

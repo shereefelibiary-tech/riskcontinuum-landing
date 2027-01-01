@@ -137,6 +137,9 @@ def main() -> None:
         text, count = re.subn(r'(<p class="hx-noscript">).*?(</p>)', lambda m: m.group(1) + noscript_summary(values) + m.group(2), text, flags=re.S)
         if count != 1:
             raise SystemExit(f"{name} must hold exactly one hx-noscript paragraph.")
+        if name == "index.html":  # the homepage draws its curve from hero-data
+            page.write_text(text, encoding="utf-8")
+            continue
         text, count = re.subn(r'(<svg id="hx-curve"[^>]*>).*?(</svg>)', lambda m: m.group(1) + today_curve(values) + m.group(2), text, flags=re.S)
         if count != 1:
             raise SystemExit(f"{name} must hold exactly one hx-curve graph.")

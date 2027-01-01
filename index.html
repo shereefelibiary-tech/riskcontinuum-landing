@@ -66,7 +66,10 @@
       <summary>Menu</summary>
       <nav aria-label="Site menu">
         <a href="#walkthrough">See it run</a>
-        <a href="#visit-view">Visit view</a>
+        <a href="#read">How it reads a chart</a>
+        <a href="#visit-view">What you get</a>
+        <a href="#inside">Inside the EHR</a>
+        <a href="#panel">The whole panel</a>
         <a href="#showcase">Demo cases</a>
         <a href="#ecosystem">What it brings together</a>
         <a href="/how-it-works#patient-view">Show patient</a>
@@ -93,59 +96,32 @@
   </div>
 </header>
 <main id="main">
-<!-- 1. HERO -->
-<section data-analytics-section="hero" class="hero hx" aria-labelledby="hero-h1">
-  <div class="hx-sky" aria-hidden="true"><svg class="hx-fan" viewBox="0 0 1440 560" preserveAspectRatio="none"><defs><linearGradient id="fan-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset="0" stop-color="#F3B9C2" stop-opacity=".05"/><stop offset=".62" stop-color="#F3B9C2" stop-opacity=".34"/><stop offset="1" stop-color="#F3B9C2" stop-opacity=".62"/></linearGradient></defs><g><path d="M-20 560 C 420 552, 860 556, 1460 552"/><path d="M-20 559 C 420 550, 860 550, 1460 536"/><path d="M-20 558 C 420 548, 860 541, 1460 517"/><path d="M-20 557 C 420 546, 860 532, 1460 496"/><path d="M-20 556 C 420 544, 860 522, 1460 474"/><path d="M-20 555 C 420 542, 860 512, 1460 451"/><path d="M-20 554 C 420 540, 860 502, 1460 428"/><path d="M-20 553 C 420 538, 860 491, 1460 404"/><path d="M-20 552 C 420 535, 860 480, 1460 379"/><path d="M-20 551 C 420 533, 860 469, 1460 354"/><path d="M-20 550 C 420 531, 860 458, 1460 329"/><path d="M-20 549 C 420 529, 860 447, 1460 303"/><path d="M-20 548 C 420 527, 860 435, 1460 277"/><path d="M-20 547 C 420 525, 860 424, 1460 250"/><path d="M-20 546 C 420 523, 860 412, 1460 223"/><path d="M-20 544 C 420 521, 860 400, 1460 196"/><path d="M-20 543 C 420 519, 860 388, 1460 168"/><path d="M-20 542 C 420 517, 860 376, 1460 141"/><path d="M-20 541 C 420 515, 860 363, 1460 113"/><path d="M-20 540 C 420 513, 860 351, 1460 85"/><path d="M-20 539 C 420 511, 860 338, 1460 56"/><path d="M-20 538 C 420 509, 860 326, 1460 28"/><path d="M-20 537 C 420 506, 860 313, 1460 -1"/><path d="M-20 536 C 420 504, 860 300, 1460 -30"/><path d="M-20 535 C 420 502, 860 287, 1460 -59"/><path d="M-20 534 C 420 500, 860 275, 1460 -89"/><path d="M-20 533 C 420 498, 860 262, 1460 -118"/><path d="M-20 532 C 420 496, 860 248, 1460 -148"/><path d="M-20 531 C 420 494, 860 235, 1460 -178"/><path d="M-20 530 C 420 492, 860 222, 1460 -208"/></g></svg></div>
-  <div class="wrap">
-    <div class="hero-lockup">
-        <svg class="logo hero-mark" viewBox="0 0 900 300" role="img" aria-label="Risk Continuum Health"><use href="#rc-logo"/></svg>
-      </div>
-    <div class="hx-head">
+<!-- 1. HERO: every line is one made-up patient's PREVENT risk, from the engine -->
+<section data-analytics-section="hero" class="hero hz" id="top" aria-labelledby="hero-h1">
+  <canvas class="hz-lines" id="hz-lines" aria-hidden="true"></canvas>
+  <div class="wrap hz-in">
+    <div class="hz-copy">
+      <div class="hero-lockup"><svg class="logo hero-mark" viewBox="0 0 900 300" role="img" aria-label="Risk Continuum Health"><use href="#rc-logo"/></svg></div>
       <h1 id="hero-h1">Make prevention <span class="soft">visible.</span></h1>
-      <p class="hx-tag">Curated clinical insight at the point of care.</p>
-      <div class="hx-intro">
-        <p class="hx-lead">Comprehensive preventive care, personalized to every patient.</p>
-        <p class="hx-sub">Risk Continuum brings years of the patient&rsquo;s results together, shows where their risk stands and what matters most, and helps you and your patient build the plan.</p>
-        <div class="hero-ctas">
-          <a href="https://app.riskcontinuum.health/try" class="btn btn-primary">Try a demo case</a>
-          <a href="https://app.riskcontinuum.health/sign-up" class="btn btn-ghost">Use RC in your practice</a>
-        </div>
-        <p class="privacy-note"><span aria-hidden="true">🔒</span> Free for clinicians. No account needed to try it. Chart text never leaves your device.</p>
+      <p class="hz-tag">Curated clinical insight at the point of care.</p>
+      <p class="hz-sub">Risk Continuum brings years of the patient&rsquo;s results together, shows where their risk is heading, and helps you and your patient change it.</p>
+      <div class="hero-ctas">
+        <a href="https://app.riskcontinuum.health/try" class="btn btn-primary">Try a demo case</a>
+        <a href="https://app.riskcontinuum.health/sign-up" class="btn btn-ghost">Use RC in your practice</a>
       </div>
+      <p class="privacy-note">Free for clinicians. No account needed to try it.</p>
     </div>
-
-    <!-- Generated data: scripts/refresh-hero.py writes the block below from the Risk Continuum engine. Do not edit by hand. -->
+    <div class="hz-room" id="hz-room"></div>
+    <div class="hz-bar">
+      <p class="hz-q">One 57-year-old&rsquo;s chance of a heart attack or stroke over 30 years</p>
+      <p class="hz-num" id="hz-num" aria-live="polite"><b class="now">25%</b></p>
+      <div class="hz-chips" id="hz-chips" role="group" aria-label="Build the patient&rsquo;s plan"></div>
+    </div>
+    <!-- Generated data: scripts/refresh-hero.py and scripts/refresh-story.py write the blocks below from the Risk Continuum engine. Do not edit by hand. -->
     <script type="application/json" id="hero-data">{"case":"ckd_albuminuria","assessment_date":"2026-11-01","age":57,"facts":{"bp":"142/86","uacr":48,"ldl":126,"egfr":64},"options":[{"id":"bp","clinician":"Systolic BP to 120","patient":"Lower blood pressure"},{"id":"statin","clinician":"Start a statin","patient":"Start a statin"}],"states":{"none":{"r10":6.72,"r30":24.7,"cat10":"intermediate","now100":25,"plan100":25,"fewer":0,"fewer_lo":0,"fewer_hi":0},"bp":{"r10":4.35,"r30":16.6,"cat10":"borderline","now100":25,"plan100":17,"fewer":8,"fewer_lo":7,"fewer_hi":10},"statin":{"r10":5.11,"r30":19.26,"cat10":"intermediate","now100":25,"plan100":19,"fewer":6,"fewer_lo":5,"fewer_hi":6},"both":{"r10":3.3,"r30":12.79,"cat10":"borderline","now100":25,"plan100":13,"fewer":12,"fewer_lo":11,"fewer_hi":13}},"steps":[{"label":"Blood pressure","headline":"Intensify antihypertensive therapy if sustained","cite":"AHA/ACC 2025 §5.2.2 Rec 1","grade":"COR 1, LOE A"},{"label":"Lipid lowering","headline":"Moderate-intensity statin recommended","cite":"ACC/AHA 2026 §4.2.3.7 Rec 5","grade":"COR 1, LOE A"},{"label":"Kidney protection","headline":"Continue ACEi/ARB","cite":"KDIGO 2024 Rec 3.6.2","grade":"Grade 2C"},{"label":"Plaque","headline":"Consider CAC","cite":"ACC/AHA 2026 §4.2.3.6 Rec 1","grade":"COR 1, LOE B-R"}]}</script>
-    <div class="hx-stage" id="hx-stage">
-      <div class="hx-col hx-you">
-        <p class="hx-colh">What you get</p>
-        <p class="hx-colsub">The patient&rsquo;s chart, read and checked against the guidelines.</p>
-        <ul class="hx-facts" id="hx-facts" aria-label="Read from the patient's chart"></ul>
-        <ol class="hx-steps" id="hx-steps" aria-label="Guideline steps that apply"></ol>
-        <p class="hx-coln">Each step cites its recommendation. The note is ready to paste.</p>
-      </div>
-      <div class="hx-center">
-        <p class="hx-title">Chance of a heart attack or stroke <span>over the next 30 years</span></p>
-        <div class="hx-chips" id="hx-chips" role="group" aria-label="Build the patient's plan"></div>
-        <div class="hx-plot">
-          <svg id="hx-curve" class="hx-curve" viewBox="0 0 760 450" role="img" aria-label=""><line class="axis" x1="56" y1="372" x2="590" y2="372"/><text class="tick" x="56" y="402">Age 57, today</text><text class="tick" x="590" y="402" text-anchor="end">Age 87</text><path class="today" d="M56 372 C 127.2 372, 184.2 319.7, 234.0 291.5 C 283.8 263.3, 472.5 173.0, 590 76"/><circle cx="590" cy="76" r="9" fill="#861327"/><text class="val r" x="610" y="91">25%</text><text class="lbl r" x="612" y="114">today&rsquo;s path</text></svg>
-        </div>
-        <p class="hx-win" id="hx-win" aria-live="polite"></p>
-        <p class="hx-ten" id="hx-ten"></p>
-      </div>
-      <div class="hx-col hx-them">
-        <p class="hx-colh">What the patient sees</p>
-        <p class="hx-colsub">Red is a heart attack or stroke. Green is what the plan could prevent.</p>
-        <svg id="hx-people" class="hx-people" viewBox="0 0 300 330" role="img" aria-label=""></svg>
-        <p class="hx-count" id="hx-count"></p>
-        <p class="hx-coln">On the patient&rsquo;s phone too, if they want a copy.</p>
-      </div>
-    </div>
-    <div class="hx-foot">
-      <p class="hx-noscript">A 57-year-old with treated high blood pressure and protein in the urine: in the model, the risk of a heart attack or stroke over 30 years is 25% on today&rsquo;s path, and 13% with blood pressure at goal and a statin, if treatment is kept up.</p>
-      <p class="hx-cap">Every number is Risk Continuum engine output: PREVENT 30-year estimates, modeled, if treatment is kept up. <button type="button" class="hx-replay" id="hx-replay">Replay</button></p>
-    </div>
-    <p class="hero-access"><a href="/health-systems">Explore health system pilots</a> &middot; <a href="#walkthrough">See it run &darr;</a> &middot; <a href="/how-it-works#patient-view">See the patient view</a> &middot; <a href="https://app.riskcontinuum.health/">Sign in</a></p>
+    <p class="hx-noscript">A 57-year-old with treated high blood pressure and protein in the urine: in the model, the risk of a heart attack or stroke over 30 years is 25% on today&rsquo;s path, and 13% with blood pressure at goal and a statin, if treatment is kept up.</p>
+    <!-- samples:story-data --><script type="application/json" id="story-data">{"panel":[[45,4.3,20.5,2,2,2,1],[58,7.5,25.8,3,2,2,1],[71,16.9,0,4,2,2,1],[44,4.3,19.6,2,2,2,1],[57,7.4,24.4,3,2,2,1],[70,12.9,0,4,2,2,1],[43,5.3,23.6,3,2,2,1],[56,9.1,30.8,3,2,2,1],[69,15.3,0,4,2,2,1],[42,5.7,24.4,3,2,2,1],[55,9.9,32.1,3,2,2,1],[68,13.6,0,4,2,2,1],[41,6.3,27.0,3,2,2,1],[54,8.6,30.0,3,2,2,1],[67,14.9,0,4,2,2,1],[40,5.0,22.2,2,2,2,1],[53,8.7,30.1,3,2,2,1],[66,12.2,0,4,2,2,1],[39,4.0,18.0,2,2,2,1],[52,9.2,32.6,3,2,2,1],[65,15.0,0,4,2,2,1],[38,5.7,24.3,3,2,2,1],[51,7.8,27.8,3,2,2,1],[64,12.8,0,4,2,2,1],[77,26.0,0,4,1,2,1],[50,8.3,31.0,3,2,2,1],[63,12.9,0,4,2,2,1],[76,19.4,0,4,1,2,1],[49,6.5,24.8,3,2,2,1],[62,12.1,0,4,2,2,1],[75,23.5,0,4,2,2,1],[48,6.3,25.5,3,2,2,1],[61,11.2,0,4,2,2,1],[74,18.5,0,4,2,2,1],[47,7.7,28.9,3,2,2,1],[60,11.1,0,4,2,2,1],[73,21.9,0,4,2,2,1],[46,6.6,26.5,3,2,2,1],[59,13.1,34.1,4,2,2,1],[72,17.9,0,4,2,2,1],[45,8.2,31.2,3,2,2,1],[58,10.4,31.4,4,2,2,1],[71,16.3,0,4,2,2,1],[44,6.8,27.6,3,2,2,1],[57,9.1,26.9,3,2,2,1],[70,15.6,0,4,2,2,1],[43,5.0,21.0,2,2,2,1],[56,9.8,31.4,3,2,2,1],[69,17.4,0,4,2,2,1],[42,6.2,27.8,3,2,2,1],[52,2.9,16.0,1,2,2,0],[65,7.7,0,3,2,2,0],[38,1.4,8.8,1,1,2,0],[51,3.7,17.6,2,1,2,0],[64,6.3,0,3,2,2,0],[77,15.2,0,4,1,2,0],[50,2.7,15.1,1,1,2,0],[63,8.1,0,3,2,2,0],[76,13.3,0,4,1,2,0],[49,3.1,15.3,2,1,2,0],[62,6.3,0,3,2,2,0],[75,14.6,0,4,2,2,0],[48,2.8,15.6,1,1,2,0],[61,6.8,0,3,2,2,0],[74,12.4,0,4,1,2,0],[47,3.7,18.0,2,1,2,0],[60,5.7,0,3,2,2,0],[73,14.2,0,4,1,2,0],[46,2.2,12.9,1,1,2,0],[59,6.7,22.4,3,2,2,0],[72,11.4,0,4,1,2,0],[45,3.2,16.2,2,1,2,0],[58,5.3,21.7,3,2,2,1],[71,13.2,0,4,2,2,1],[44,2.6,14.7,1,1,2,1],[57,6.6,23.4,3,2,2,1],[70,10.1,0,4,2,2,1],[43,2.7,14.3,1,1,2,1],[56,4.3,18.8,2,1,2,1],[69,12.0,0,4,2,2,1],[42,2.0,11.7,1,1,2,1],[55,5.2,19.5,3,2,2,1],[68,9.7,0,3,2,2,1],[41,2.8,14.6,1,1,2,1],[54,4.4,20.0,2,1,2,1],[67,11.4,0,4,2,2,1],[40,1.7,10.1,1,1,2,1],[53,5.0,20.2,3,2,2,1],[66,8.4,0,3,2,2,1],[39,2.0,10.2,1,1,2,1],[52,4.0,19.1,2,1,2,1],[65,9.8,0,3,2,2,1],[38,1.9,10.8,1,1,2,1],[51,4.5,18.7,2,1,2,1],[64,8.3,0,3,2,2,1],[77,17.1,0,4,1,2,1],[50,3.5,17.4,2,1,2,1],[63,8.3,0,3,2,2,1],[76,15.4,0,4,1,2,1],[49,3.0,15.6,1,1,2,0],[59,4.5,19.0,2,1,1,0],[72,7.2,0,3,2,2,0],[45,1.7,11.3,1,1,1,0],[58,3.4,16.5,2,1,1,0],[71,11.5,0,4,2,2,0],[44,1.2,8.3,1,1,1,0],[57,5.3,23.3,3,2,1,0],[70,6.9,0,3,2,2,0],[43,1.8,11.4,1,1,2,0],[56,3.4,16.5,2,1,2,0],[69,9.6,0,3,2,2,0],[42,1.8,11.7,1,1,2,0],[55,4.7,21.2,2,1,2,0],[68,7.5,0,3,2,2,0],[41,1.5,9.9,1,1,1,0],[54,2.7,14.2,1,1,1,0],[67,9.3,0,3,2,2,0],[40,1.5,9.7,1,0,1,0],[53,4.0,19.2,2,1,1,0],[66,6.4,0,3,2,2,0],[39,1.9,11.7,1,1,1,0],[52,2.6,14.3,1,1,1,0],[65,7.3,0,3,2,2,1],[38,1.4,8.6,1,1,2,1],[51,3.0,15.0,2,1,2,1],[64,6.3,0,3,2,2,1],[77,14.2,0,4,1,2,1],[50,3.0,16.4,2,1,2,1],[63,7.8,0,3,2,2,1],[76,12.1,0,4,1,2,1],[49,2.4,13.7,1,1,2,1],[62,4.9,0,2,1,2,1],[75,15.1,0,4,2,2,1],[48,2.1,11.9,1,1,2,1],[61,6.5,0,3,2,2,1],[74,10.5,0,4,2,2,1],[47,2.7,14.3,1,1,2,1],[60,4.3,0,2,1,2,1],[73,13.9,0,4,2,2,1],[46,2.2,12.6,1,1,2,1],[59,5.8,20.8,3,2,2,1],[72,9.5,0,3,2,2,1],[45,2.4,13.8,1,1,2,1],[58,4.7,20.3,2,1,2,1],[71,11.2,0,4,2,2,1],[44,2.0,12.3,1,1,2,1],[57,5.4,21.9,3,2,2,1],[70,9.0,0,3,2,2,1],[43,2.6,14.5,1,1,2,1],[56,2.8,14.5,1,1,1,0],[66,7.8,0,3,2,2,0],[39,3.1,17.6,2,2,1,0],[52,4.5,20.6,2,2,1,0],[65,11.4,0,4,2,2,0],[38,2.6,14.9,1,2,1,0],[51,6.0,25.9,3,2,2,0],[64,8.3,0,3,2,2,0],[77,18.9,0,4,1,2,0],[50,5.3,24.1,3,2,2,0],[63,11.1,0,4,2,2,0],[76,13.2,0,4,1,2,0],[49,6.2,26.6,3,2,2,0],[62,7.7,0,3,2,2,0],[75,19.7,0,4,2,2,0],[48,4.1,20.3,2,2,1,0],[61,8.9,0,3,2,2,0],[74,12.5,0,4,2,2,0],[47,5.2,25.0,3,2,1,0],[60,6.4,0,3,2,2,0],[73,16.6,0,4,2,2,0],[46,3.8,19.6,2,2,1,0],[59,9.6,29.3,3,2,2,0],[72,11.8,0,4,2,2,0],[45,5.4,25.3,3,2,2,0],[58,6.8,24.4,3,2,2,0],[71,15.7,0,4,2,2,0],[44,3.8,20.2,2,2,2,0],[57,9.4,30.1,3,2,2,0],[70,10.2,0,4,2,2,0],[43,4.0,20.9,2,2,1,0],[56,5.4,21.9,3,2,2,0],[69,13.4,0,4,2,2,0],[42,3.4,18.8,2,2,1,0],[55,8.1,28.6,3,2,2,0],[68,10.7,0,4,2,2,0],[41,3.8,20.8,2,2,1,0],[54,5.7,23.9,3,2,2,0],[67,13.2,0,4,2,2,0],[40,3.0,16.5,1,2,2,0],[53,7.6,28.1,3,2,2,0],[66,9.2,0,3,2,2,0],[39,3.5,18.8,2,2,2,0],[52,4.3,19.7,2,2,1,0],[65,11.7,0,4,2,2,0],[38,2.6,15.2,1,2,1,0],[51,5.8,24.3,3,2,2,0],[64,8.6,0,3,2,2,0],[77,20.6,0,4,1,2,0],[50,4.7,22.1,2,2,1,0],[63,11.1,0,4,2,2,0],[73,12.2,0,4,2,2,0],[46,1.7,11.3,1,1,1,0],[59,4.8,20.7,2,1,1,0],[72,7.8,0,3,2,2,0],[45,2.0,12.8,1,1,1,0],[58,3.1,15.0,2,1,1,0],[71,8.6,0,3,2,2,0],[44,1.5,10.1,1,1,1,0],[57,4.5,19.3,2,1,2,0],[70,7.0,0,3,2,2,0],[43,1.9,12.0,1,1,2,0],[56,3.2,16.6,2,1,2,0],[69,9.8,0,3,2,2,0],[42,1.9,12.1,1,1,2,0],[55,3.9,19.3,2,1,1,0],[68,5.5,0,3,2,2,0],[41,1.6,11.0,1,1,1,0],[54,2.5,13.9,1,1,1,0],[67,7.8,0,3,2,2,0],[40,0.9,6.4,1,0,1,0],[53,3.5,18.6,2,1,1,0],[66,6.0,0,3,2,2,0],[39,1.6,10.5,1,1,2,0],[52,2.4,13.7,1,1,2,0],[65,8.7,0,3,2,2,0],[38,1.0,6.6,1,0,2,0],[51,3.8,19.6,2,1,2,0],[64,5.5,0,3,2,2,0],[77,13.3,0,4,1,2,0],[50,1.9,11.3,1,1,1,0],[63,6.4,0,3,2,2,0],[76,9.1,0,3,1,2,0],[49,2.4,14.0,1,1,1,0],[62,4.4,0,2,1,2,0],[75,13.4,0,4,2,2,0],[48,2.0,12.4,1,1,1,0],[61,6.6,0,3,1,2,0],[74,9.1,0,3,1,2,0],[47,2.2,12.8,1,1,2,0],[60,4.4,0,2,1,2,0],[73,12.2,0,4,2,2,0],[46,1.8,11.3,1,1,2,0],[59,4.6,19.5,2,1,1,0],[72,7.4,0,3,1,2,0],[45,1.6,9.8,1,1,1,0],[58,3.4,16.8,2,1,1,0],[71,10.9,0,4,2,2,0],[44,1.6,10.7,1,1,1,0],[57,3.8,16.6,2,1,1,0],[70,7.3,0,3,1,2,0],[40,1.0,7.9,1,2,1,0],[53,3.2,18.5,2,2,1,0],[66,4.8,0,2,2,2,0],[39,1.6,11.9,1,2,1,0],[52,2.0,12.5,1,2,1,0],[65,5.2,0,3,2,2,0],[38,1.3,9.2,1,2,1,0],[51,3.7,20.4,2,2,1,0],[64,4.5,0,2,2,2,0],[77,15.0,0,4,0,2,0],[50,1.9,12.3,1,2,2,0],[63,6.7,0,3,2,2,0],[76,11.1,0,4,0,2,0],[49,2.7,15.6,1,2,2,0],[62,5.1,0,3,2,2,0],[75,10.4,0,4,2,2,0],[48,1.7,11.2,1,2,1,0],[61,4.3,0,2,2,1,0],[74,8.9,0,3,2,2,0],[47,1.6,10.4,1,2,1,0],[60,3.4,0,2,2,1,0],[73,9.1,0,3,2,2,0],[46,1.4,9.5,1,2,2,1],[59,3.9,16.4,2,2,2,1],[72,10.3,0,4,2,2,1],[45,3.2,19.9,2,2,2,1],[58,4.8,22.0,2,2,2,1],[71,13.4,0,4,2,2,1],[44,1.1,7.9,1,2,2,1],[57,5.2,22.2,3,2,2,1],[70,7.3,0,3,2,2,1],[43,2.6,16.8,1,2,2,1],[56,4.0,19.6,2,2,2,1],[69,8.0,0,3,2,2,1],[42,1.8,11.8,1,2,2,1],[55,4.6,21.0,2,2,2,1],[68,6.9,0,3,2,2,1],[41,1.9,12.3,1,2,2,1],[54,3.8,19.3,2,2,2,1],[67,8.9,0,3,2,2,1],[40,1.5,9.8,1,2,2,1],[53,5.5,25.1,3,2,2,1],[66,6.6,0,3,2,2,1],[39,1.2,8.4,1,2,2,1],[52,3.1,16.7,2,2,2,1],[65,8.8,0,3,2,2,1],[38,1.2,8.1,1,2,2,1],[51,4.2,21.8,2,2,2,1],[64,5.7,0,3,2,2,1],[77,16.5,0,4,0,2,0],[47,4.3,20.7,2,1,2,0],[60,7.8,0,3,1,2,0],[73,18.6,0,4,2,2,0],[46,3.7,18.5,2,2,2,0],[59,10.3,30.9,4,2,2,0],[72,12.4,0,4,2,2,0],[45,4.0,18.6,2,2,2,0],[58,9.0,30.6,3,1,2,0],[71,18.8,0,4,2,2,0],[44,4.4,21.1,2,1,2,0],[57,11.2,33.2,4,2,2,0],[70,13.5,0,4,2,2,0],[43,4.6,20.4,2,1,2,0],[56,8.8,30.7,3,1,2,0],[69,15.2,0,4,2,2,0],[42,4.5,21.8,2,1,2,0],[55,7.2,24.4,3,1,2,0],[68,13.3,0,4,2,2,0],[41,4.8,21.6,2,1,2,0],[54,7.8,28.8,3,1,2,0],[67,14.8,0,4,2,2,0],[40,4.1,19.9,2,1,2,0],[53,6.8,23.8,3,2,2,1],[66,12.4,0,4,2,2,1],[39,4.2,19.6,2,2,2,1],[52,7.8,29.9,3,2,2,1],[65,12.8,0,4,2,2,1],[38,6.2,27.4,3,2,2,1],[51,7.8,28.1,3,2,2,1],[64,11.8,0,4,2,2,1],[77,22.1,0,4,1,2,1],[50,7.0,28.4,3,2,2,1],[63,11.3,0,4,2,2,1],[76,17.7,0,4,1,2,1],[49,5.8,21.5,3,2,2,1],[62,11.4,0,4,2,2,1],[75,20.5,0,4,2,2,1],[48,6.5,27.2,3,2,2,1],[61,10.9,0,4,2,2,1],[74,17.7,0,4,2,2,1],[47,7.8,29.8,3,2,2,1],[60,11.4,0,4,2,2,1],[73,21.2,0,4,2,2,1],[46,6.1,26.4,3,2,2,1],[59,9.8,26.4,3,2,2,1],[72,15.3,0,4,2,2,1],[45,7.0,28.4,3,2,2,1],[58,8.8,28.2,3,2,2,1],[71,20.5,0,4,2,2,1],[44,4.8,23.7,2,1,2,0],[54,0,0,0,1,1,2],[67,0,0,0,1,1,2],[40,0,0,0,1,1,2],[53,0,0,0,1,1,2],[66,0,0,0,1,1,2],[39,0,0,0,1,1,2],[52,0,0,0,1,1,2],[65,0,0,0,1,1,2],[38,0,0,0,1,2,2],[51,0,0,0,1,2,2],[64,0,0,0,1,2,2],[77,0,0,0,1,2,2],[50,0,0,0,1,2,2],[63,0,0,0,1,2,2],[76,0,0,0,1,1,2],[49,0,0,0,1,1,2],[62,0,0,0,1,1,2],[75,0,0,0,1,1,2],[48,0,0,0,1,1,2],[61,0,0,0,1,1,2],[74,0,0,0,1,1,2],[47,0,0,0,1,1,2],[60,0,0,0,1,2,2],[73,0,0,0,1,2,2],[46,0,0,0,1,2,2],[59,0,0,0,1,2,2],[72,0,0,0,1,2,2],[45,0,0,0,1,2,2],[58,0,0,0,1,2,2],[71,0,0,0,1,2,2],[44,0,0,0,1,2,2],[57,0,0,0,1,2,2],[70,0,0,0,1,2,2],[43,0,0,0,1,2,2],[56,0,0,0,1,2,2],[69,0,0,0,1,2,2],[42,0,0,0,1,2,2],[55,0,0,0,1,2,2],[68,0,0,0,1,2,2],[41,0,0,0,1,2,2],[54,0,0,0,1,2,2],[67,0,0,0,1,2,2],[40,0,0,0,1,2,2],[53,0,0,0,1,2,2],[66,0,0,0,1,2,2],[39,0,0,0,1,2,2],[52,0,0,0,1,2,2],[65,0,0,0,1,2,2],[38,0,0,0,1,2,2],[51,0,0,0,2,1,2],[61,5.2,0,3,2,2,0],[74,10.7,0,4,2,2,0],[47,3.0,17.4,1,1,2,0],[60,5.9,0,3,2,2,0],[73,14.8,0,4,2,2,0],[46,2.1,12.6,1,1,2,0],[59,5.0,18.9,2,1,2,0],[72,10.6,0,4,2,2,0],[45,3.2,18.1,2,1,2,0],[58,5.9,23.5,3,2,2,0],[71,15.0,0,4,2,2,0],[44,2.6,15.2,1,1,2,0],[57,5.3,20.3,3,2,2,0],[70,10.3,0,4,2,2,0],[43,1.9,11.7,1,1,2,0],[56,4.2,18.7,2,2,2,0],[69,10.5,0,4,2,2,0],[42,1.7,10.0,1,1,2,0],[55,4.7,19.4,2,1,2,0],[68,9.8,0,3,2,2,0],[41,2.3,13.7,1,1,2,0],[54,4.5,19.9,2,2,2,0],[67,11.7,0,4,2,2,1],[40,1.9,11.1,1,1,2,1],[53,4.8,20.0,2,2,2,1],[66,8.5,0,3,2,2,1],[39,2.8,15.9,1,1,2,1],[52,4.9,22.0,2,2,2,1],[65,10.1,0,4,2,2,1],[38,1.4,8.0,1,1,2,1],[51,4.7,21.2,2,2,2,1],[64,7.6,0,3,2,2,1],[77,17.7,0,4,1,2,1],[50,3.6,17.5,2,2,2,1],[63,8.9,0,3,2,2,1],[76,15.0,0,4,1,2,1],[49,3.7,17.3,2,2,2,1],[62,7.5,0,3,2,2,1],[75,17.0,0,4,2,2,1],[48,3.9,18.9,2,2,2,1],[61,7.6,0,3,2,2,1],[74,14.3,0,4,2,2,1],[47,3.6,17.5,2,2,2,1],[60,5.8,0,3,2,2,1],[73,16.5,0,4,2,2,1],[46,2.6,13.5,1,2,2,1],[59,8.0,26.4,3,2,2,1],[72,13.0,0,4,2,2,1],[45,4.0,19.7,2,2,2,1],[58,4.8,20.6,2,2,2,0],[68,5.2,0,3,2,2,0],[41,1.6,11.3,1,2,1,0],[54,3.2,17.3,2,2,1,0],[67,8.9,0,3,2,2,0],[40,1.4,9.1,1,2,1,0],[53,3.9,20.1,2,2,1,0],[66,5.7,0,3,2,2,0],[39,1.9,12.0,1,2,1,0],[52,2.9,15.8,1,2,2,0],[65,9.8,0,3,2,2,0],[38,1.6,10.3,1,2,2,0],[51,4.2,21.4,2,2,2,0],[64,6.3,0,3,2,2,0],[77,18.7,0,4,2,2,0],[50,2.8,15.8,1,2,1,0],[63,8.0,0,3,2,2,0],[76,10.6,0,4,2,2,0],[49,3.6,19.5,2,2,1,0],[62,5.0,0,3,2,1,0],[75,16.8,0,4,2,2,0],[48,2.5,14.9,1,2,1,0],[61,8.2,0,3,2,2,0],[74,10.5,0,4,2,2,1],[47,3.5,18.5,2,2,2,1],[60,5.8,0,3,2,2,1],[73,14.9,0,4,2,2,1],[46,2.7,15.8,1,2,2,1],[59,8.1,27.9,3,2,2,1],[72,8.7,0,3,2,2,1],[45,3.4,19.4,2,2,2,1],[58,3.9,17.7,2,2,2,1],[71,13.6,0,4,2,2,1],[44,2.0,12.0,1,2,2,1],[57,6.4,24.3,3,2,2,1],[70,8.3,0,3,2,2,1],[43,2.8,16.8,1,2,2,1],[56,4.2,19.4,2,2,2,1],[69,12.9,0,4,2,2,1],[42,2.1,12.4,1,2,2,1],[55,6.2,25.2,3,2,2,1],[68,8.4,0,3,2,2,1],[41,3.0,17.4,2,2,2,1],[54,3.3,16.4,2,2,2,1],[67,11.0,0,4,2,2,1],[40,1.9,11.5,1,2,2,1],[53,5.0,22.1,2,2,2,1],[66,7.0,0,3,2,2,1],[39,2.2,12.9,1,2,2,1],[52,3.6,18.3,2,2,2,1],[65,8.8,0,3,2,2,0],[45,2.6,15.5,1,2,0,0],[56,4.0,18.2,2,1,0,1],[67,8.6,0,3,2,2,0],[48,6.0,25.8,3,2,2,0],[59,0,0,0,2,2,0],[70,10.9,0,4,2,2,1],[51,6.2,25.7,3,2,0,0],[62,7.7,0,3,2,2,0],[73,12.9,0,4,2,2,0],[54,0,0,0,2,2,1],[65,9.3,0,3,2,2,0],[46,2.5,15.0,1,2,0,0],[57,9.8,30.7,3,2,2,1],[68,10.9,0,4,2,2,1],[49,0,0,0,2,2,0],[60,10.8,0,4,2,2,0],[71,9.0,0,3,0,2,0],[52,4.6,20.1,2,2,2,1],[63,11.2,0,4,2,2,0],[74,0,0,0,2,2,0],[55,4.5,21.5,2,2,2,0],[66,14.1,0,4,2,2,1],[47,3.3,17.4,2,2,2,0],[58,5.0,21.8,3,2,2,0],[69,0,0,0,2,2,0],[45,1.9,12.2,1,2,0,0],[56,3.5,16.3,2,2,0,1],[67,5.7,0,3,2,2,0],[48,0,0,0,2,2,0],[59,3.5,17.6,2,2,2,0],[70,12.6,0,4,2,2,1],[51,4.2,20.5,2,2,0,0],[62,0,0,0,2,2,0],[73,8.8,0,3,2,2,0],[54,6.8,23.2,3,2,2,1],[65,4.7,0,2,2,2,0],[46,0,0,0,2,0,0],[57,6.4,23.0,3,2,2,1],[68,12.0,0,4,2,2,1],[49,2.2,13.6,1,2,2,0],[60,0,0,0,2,2,0],[71,5.6,0,3,2,2,0],[52,3.1,14.9,2,2,2,1],[63,7.0,0,3,2,2,0],[74,0,0,0,2,2,0],[55,2.6,15.2,1,2,2,0],[66,16.3,0,4,2,2,1],[47,1.6,9.3,1,2,2,0],[58,0,0,0,2,1,0],[69,8.5,0,3,2,2,0],[38,1.2,8.6,1,1,0,0],[45,1.3,9.1,1,1,0,0],[52,2.7,14.1,1,1,1,0],[59,6.0,21.5,3,2,2,0],[42,1.9,11.6,1,1,2,0],[49,2.8,15.6,1,1,2,0],[56,4.5,18.6,2,1,0,0],[39,1.1,7.7,1,1,1,0],[46,2.0,12.2,1,1,1,0],[53,4.7,20.8,2,1,2,0],[60,6.1,0,3,2,2,0],[43,1.5,9.7,1,1,0,0],[50,3.3,17.0,2,1,1,0],[57,3.4,17.0,2,1,1,0],[40,1.8,11.8,1,1,2,0],[47,4.2,20.8,2,1,2,0],[54,3.3,16.7,2,1,1,0],[61,4.6,0,2,1,1,0],[44,2.8,16.0,1,1,1,0],[51,2.9,16.3,1,1,2,0],[58,5.5,22.2,3,2,2,0],[41,2.0,12.3,1,1,1,0],[48,2.7,15.7,1,1,1,0],[55,3.8,18.9,2,1,1,0],[38,2.3,14.5,1,1,2,0],[45,0,0,0,2,0,0],[56,0,0,0,1,0,1],[67,0,0,0,1,1,0],[48,0,0,0,2,2,0],[59,0,0,0,1,0,0],[70,0,0,0,1,2,1],[51,0,0,0,2,0,0],[62,0,0,0,2,0,0],[73,0,0,0,1,1,0],[54,0,0,0,2,2,1],[65,0,0,0,1,0,0],[46,0,0,0,1,0,0],[57,0,0,0,2,2,1],[68,0,0,0,1,0,1],[49,0,0,0,1,2,0],[60,0,0,0,1,2,0],[71,0,0,0,1,0,0],[52,0,0,0,1,2,1],[63,0,0,0,2,2,0],[74,0,0,0,1,0,0],[55,0,0,0,1,2,0],[66,0,0,0,2,2,1],[47,0,0,0,2,0,0],[58,0,0,0,2,1,0],[69,0,0,0,1,2,0],[48,2.9,17.4,1,2,0,0],[53,2.5,14.1,1,1,0,0],[58,7.6,25.5,3,1,2,0],[49,2.1,12.8,1,1,1,0],[54,9.1,26.3,3,2,0,1],[59,10.5,27.7,4,2,0,1],[42,2.0,11.7,1,2,0,0],[50,0,0,0,2,0,0],[60,6.2,0,3,2,2,0],[51,2.2,13.2,1,1,1,0],[56,6.5,23.8,3,1,2,0],[61,4.8,0,2,1,2,0],[52,8.6,26.2,3,2,0,1],[57,9.8,27.4,3,2,0,1],[42,2.0,11.6,1,2,0,0],[50,0,0,0,2,0,0],[58,6.0,24.5,3,2,1,0],[49,2.1,12.7,1,1,1,0],[54,6.0,23.6,3,2,0,0],[59,3.9,17.7,2,1,0,0],[50,8.1,25.9,3,2,0,1],[55,9.6,28.3,3,2,0,1],[42,2.0,11.7,1,2,0,0],[50,0,0,0,2,0,0],[56,4.9,22.3,2,2,0,0]],"chart":{"who":"George Whitaker","lines":["Demo patient. Visit 07/08/2026.","Age: 73 y.o.","Sex: male","Tobacco Use","    Smoking status: Former","    Quit date: 2012","    Packs/day: 1.0   Years: 36   Pack years: 36","    Smokeless tobacco: Never","BP Readings from Last 6 Encounters:","07/08/26\t130/74","08/07/24\t128/74","05/25/22\t132/76","04/29/20\t134/78","03/21/18\t136/80","02/03/16\t138/82","Body mass index is 22.24 kg/m².","Wt Readings from Last 6 Encounters:","07/08/26\t70.3 kg (155 lb)","08/07/24\t69.4 kg (153 lb)","05/25/22\t73.5 kg (162 lb)","04/29/20\t74.8 kg (165 lb)","03/21/18\t76.2 kg (168 lb)","02/03/16\t77.6 kg (171 lb)","Clinical ASCVD: No","Family History:","Premature ASCVD in first-degree relative: No","Lab Results","Component\tValue\tDate","\tNA\t138\t07/08/2026","\tK\t4.4\t07/08/2026","\tCO2\t26\t07/08/2026","\tBUN\t18\t07/08/2026","\tCREATININE\t1.09\t07/08/2026","\tGLUCOSE\t109\t07/08/2026","\tCALCIUM\t9.5\t07/08/2026","Lab Results","Component\tValue\tDate","\tCREATININE\t1.09\t07/08/2026","\tCREATININE\t1.02\t08/07/2024","\tCREATININE\t1.08\t05/25/2022","\tCREATININE\t1.05\t04/29/2020","\tCREATININE\t1.04\t03/21/2018","\tCREATININE\t1.02\t02/03/2016","Lab Results","Component\tValue\tDate","\tAST\t22\t07/08/2026","\tALT\t20\t07/08/2026","\tPLT\t231\t07/08/2026","Lab Results","Component\tValue\tDate","\tHGB\t12.4\t08/07/2024","Lab Results","Component\tValue\tDate","\tCHOL\t154\t07/08/2026","\tCHOL\t152\t05/25/2022","\tCHOL\t158\t03/21/2018","\tCHOL\t196\t02/03/2016","\tTRIG\t108\t07/08/2026","\tTRIG\t112\t05/25/2022","\tTRIG\t118\t03/21/2018","\tTRIG\t128\t02/03/2016","\tHDL\t49\t07/08/2026","\tHDL\t48\t05/25/2022","\tHDL\t47\t03/21/2018","\tHDL\t46\t02/03/2016","\tLDL\t82\t07/08/2026","\tLDL\t84\t05/25/2022","\tLDL\t88\t03/21/2018","\tLDL\t124\t02/03/2016","Hemoglobin A1C","Date\tValue\tRef Range\tStatus","07/08/2026\t5.6\t0 - 5.6 %\tFinal","05/25/2022\t5.7 (H)\t0 - 5.6 %\tFinal","03/21/2018\t5.6\t0 - 5.6 %\tFinal","02/03/2016\t5.6\t0 - 5.6 %\tFinal","eGFR:","Lab Results","Component\tValue\tDate","\tLABGLOM\t72\t07/08/2026","\tLABGLOM\t79\t08/07/2024","\tLABGLOM\t74\t05/25/2022","\tLABGLOM\t78\t04/29/2020","\tLABGLOM\t80\t03/21/2018","\tLABGLOM\t83\t02/03/2016","Urine ACR:","Lab Results","Component\tValue\tDate","\tALBCREAT\t13\t07/08/2026","\tALBCREAT\t12\t05/25/2022","Units: mg/g creatinine","VITD25: 34 ng/mL 07/08/2026","Coronary artery calcium (CAC) score: Unknown","Medications:","Current Outpatient Medications","Medication\tInstructions","•\tamlodipine (NORVASC)\t5 mg, Oral, DAILY","•\tatorvastatin (LIPITOR)\t20 mg, Oral, DAILY","•\tcholecalciferol (VITAMIN D3)\t2,000 units, Oral, DAILY","Medication reconciliation completed 07/08/2026. Patient reports taking the medications listed above as prescribed. Atorvastatin has been taken continuously since 03/01/2017, including when the most recent lipid panel was obtained.","Problem list:","Patient Active Problem List","Diagnosis","•\tEssential hypertension","•\tHyperlipidemia","•\tHistory of left hip fracture, fragility (05/2024), s/p fixation","•\tVitamin D deficiency","Procedures","Colonoscopy 06/19/2018: normal, no polyps. Repeat in 10 years.","Lab results","HEPCAB\tNonreactive\t02/03/2016"],"reads":[[6,"Aortic aneurysm"],[9,"Heart failure"],[65,"Heart attack and stroke"],[78,"Kidney failure"],[87,"Kidney failure"],[104,"Fracture and falls"],[107,"Cancer"],[109,"Liver disease"]]},"ehr":{"summary":"CKM stage 2 · 10-yr ASCVD 11.4% · 30-yr 33.1%","level":"Level 3C | Compounding drivers","lines":[["Lipid lowering","High-intensity statin recommended"],["Plaque","Consider CAC"],["Kidney protection","Optimize kidney protection"],["Blood pressure","Intensify antihypertensive therapy; home average 137/84 confirms"]],"draft":[["A1c above goal on current therapy: review the regimen","safety",false],["Colorectal cancer screening","screening",false],["Lp(a)","tests",true],["Coronary artery calcium (CAC) scan","tests",false],["Aldosterone and renin (ARR), same draw","tests",false],["ApoB","tests",false],["Creatinine/eGFR and potassium, 2-4 weeks after an ACEi/ARB start","tests",false],["Blood pressure regimen: discuss intensifying","medications",false],["GLP-1 RA (diabetes with high cardiovascular risk): discuss","medications",false],["Statin: discuss starting","medications",false],["ACE inhibitor or ARB: discuss starting","medications",false],["SGLT2 inhibitor: discuss starting","medications",false]]}}</script><!-- /samples:story-data -->
+    <p class="hz-cap">Each line is a made-up patient assessed by Risk Continuum. PREVENT estimates; plan effects are modeled, if treatment is kept up. <button type="button" id="hz-replay">Replay</button></p>
   </div>
 </section>
 
@@ -156,7 +132,23 @@
   <li><b>The chart stays</b> on your device.</li>
 </ul>
 
-<!-- 2. SEE IT RUN -->
+<!-- 2. THE CHART, READ -->
+<section class="read" id="read" aria-labelledby="read-h2">
+  <div class="read-pin">
+    <div class="wrap read-grid">
+      <div class="read-head">
+        <h2 class="h2" id="read-h2">Years of chart. One&nbsp;clear&nbsp;picture.</h2>
+        <p class="lede">George is 73. Watch the chart become what matters for this patient.</p>
+      </div>
+      <div class="read-chart" aria-hidden="true"><div class="read-lines" id="read-lines"></div><span class="read-beam"></span></div>
+      <div class="read-out">
+        <p class="read-count"><b id="read-n">0</b> lines read</p>
+        <ul class="read-list" id="read-list" aria-label="What the chart shows for each event"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section data-analytics-section="how" class="band events" id="ecosystem" aria-labelledby="eco-h2">
   <div class="wrap">
     <div class="sec-head">
@@ -207,25 +199,25 @@
     </div>
 </section>
 
-<section class="band checks4" aria-labelledby="more-h2">
-  <div class="wrap">
-    <div class="c4-head">
-      <h2 class="h2" id="more-h2">Four more checks.</h2>
-      <p class="lede">Each appears when there&rsquo;s something worth reviewing, and adds one line to the note.</p>
+<!-- THE CONVERSATION -->
+<section class="band tog" id="together" aria-labelledby="tog-h2">
+  <div class="wrap tog-grid">
+    <div class="tog-copy">
+      <h2 class="h2" id="tog-h2">Show them what could change.</h2>
+      <p class="lede">Turn the screen around. Patients see their own risk in people, not percentiles, and watch it move as you choose a plan together.</p>
+      <div class="hz-chips tog-chips" id="tog-chips" role="group" aria-label="Choose a plan"></div>
+      <p class="tog-num" id="tog-num" aria-live="polite"></p>
+      <p class="limits">The same 57-year-old, over 30 years. Red is a heart attack or stroke. Green is what the plan could prevent, if treatment is kept up.</p>
     </div>
-    <!-- samples:morechecks --><ul class="c4">
-      <li><h3>Blood pressure</h3><b>Potassium 3.2</b><p>With resistant hypertension, aldosterone and renin are worth checking.</p><a class="go" href="https://app.riskcontinuum.health/try?case=denise-carter">Denise Carter, 57</a></li>
-      <li><h3>Atrial fibrillation</h3><b>CHA₂DS₂-VASc 3</b><p>Anticoagulation is worth discussing. Aspirin doesn’t replace it.</p><a class="go" href="https://app.riskcontinuum.health/try?case=linda-kowalski">Linda Kowalski, 68</a></li>
-      <li><h3>Kidney</h3><b>eGFR 24</b><p>A nephrology referral is worth considering.</p><a class="go" href="https://app.riskcontinuum.health/try?case=harold-jennings">Harold Jennings, 71</a></li>
-      <li><h3>Liver</h3><b>FIB-4 1.95</b><p>Elastography or an ELF blood test could help.</p><a class="go" href="https://app.riskcontinuum.health/try?case=kevin-moriarty">Kevin Moriarty, 56</a></li>
-    </ul><!-- /samples:morechecks -->
+    <svg class="tog-people" id="tog-people" viewBox="0 0 300 330" role="img" aria-label=""></svg>
+    <figure class="phone"><img src="/assets/home/patient-phone.webp" width="780" height="1336" loading="lazy" decoding="async" alt="The patient view on a phone for a 52-year-old demo patient: 10-year risk goes from 11% to 6% with a statin and lower blood pressure" /><figcaption>Their own copy, sent by QR code.</figcaption></figure>
   </div>
 </section>
 
 <section data-analytics-section="walkthrough" class="wt" id="walkthrough" aria-labelledby="wt-h2">
   <div class="wrap">
     <div class="wt-head">
-      <h2 class="h2" id="wt-h2">From chart text to a plan in about a minute.</h2>
+      <h2 class="h2" id="wt-h2">From the patient&rsquo;s chart to a plan in about a minute.</h2>
       <p class="lede">Here is the heart and kidney side of a visit: paste, apply, assess, review, and try a plan when there&rsquo;s a decision to make.</p>
     </div>
     <div class="wt-body">
@@ -329,22 +321,51 @@ Management Considerations:
   </div>
 </section>
 
-<!-- VISIT VIEW -->
-<section class="band vv" id="visit-view" aria-labelledby="vv-h2">
-  <div class="wrap shot-grid">
-    <div>
-      <h2 class="h2" id="vv-h2">One screen for the visit.</h2>
-      <p class="lede">Visit view puts the whole conversation in one place: the curve, the findings, and the note.</p>
-      <ul class="plain">
-        <li><b>High-priority findings.</b> A red dot highlights findings for your review, such as metformin with an eGFR below 30.</li>
-        <li><b>Cardiovascular and kidney risk.</b> Heart attack and stroke, heart failure, and kidney failure each have their own risk estimate.</li>
-        <li><b>Everything else that&rsquo;s due.</b> Bone density, cancer screening, AAA screening and liver items sit on the same screen.</li>
-        <li><b>What a test could change.</b> See whether an ApoB or calcium score would alter the plan before you order it.</li>
-        <li><b>Something to take home.</b> A QR code opens the plan on the patient&rsquo;s phone.</li>
-      </ul>
-      <a class="go" href="https://app.riskcontinuum.health/try?case=luis-herrera">Open this patient, then tap Visit view</a>
+<!-- EVERYTHING ONE ASSESSMENT GIVES YOU -->
+<section class="band wall" id="visit-view" aria-labelledby="wall-h2">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="wall-h2">One chart in. All of this out.</h2>
+      <p class="lede">Real screens from the app, with demo patients.</p>
     </div>
-    <figure class="shot"><img src="/assets/app/visit-view.webp" width="1140" height="1410" loading="lazy" decoding="async" alt="Visit view for a 52-year-old demo patient. With a statin and systolic blood pressure at 120, the 10-year heart attack and stroke risk goes from 11.39% to 6.30%." /></figure>
+    <div class="shots6" tabindex="0" role="group" aria-label="Screens from the app">
+      <figure class="sx tall"><figcaption><h3>The whole visit on one screen</h3><p>The curve, the findings and the plan, ready to talk through.</p></figcaption><div class="sx-img"><img src="/assets/home/visit-view.webp" width="1200" height="1925" loading="lazy" decoding="async" alt="Visit view: 10-year risk goes from 11% to 6% with a statin and systolic blood pressure at 120" /></div></figure>
+      <figure class="sx wide gold"><figcaption><h3>Heart and kidney, staged together</h3><p>CKM stage and KDIGO risk, each with its reason.</p></figcaption><div class="sx-img"><img src="/assets/home/staging.webp" width="1200" height="748" loading="lazy" decoding="async" alt="CKM stage 3 and KDIGO G4A3, very high risk, for a demo patient" /></div></figure>
+      <figure class="sx green"><figcaption><h3>Know what a test would change</h3><p>See how each possible result would alter the plan, before you order it.</p></figcaption><div class="sx-img"><img src="/assets/home/next-test.webp" width="1200" height="1334" loading="lazy" decoding="async" alt="Each calcium score and ApoB range with the change in management it would bring" /></div></figure>
+      <figure class="sx rose"><figcaption><h3>What is driving the risk</h3><p>Every signal stacked and weighed.</p></figcaption><div class="sx-img"><img src="/assets/home/signals.webp" width="1200" height="987" loading="lazy" decoding="async" alt="Risk Signal Score of 40, with A1c, triglycerides, blood pressure, albuminuria and eGFR as contributors" /></div></figure>
+      <figure class="sx "><figcaption><h3>A decade in one glance</h3><p>Dated results become a direction.</p></figcaption><div class="sx-img"><img src="/assets/home/trends.webp" width="1200" height="1256" loading="lazy" decoding="async" alt="Ten trends for a demo patient, from A1c to weight, each marked improving, stable or worsening" /></div></figure>
+      <figure class="sx "><figcaption><h3>Diagnoses the data supports</h3><p>Considerations with codes, for your review.</p></figcaption><div class="sx-img"><img src="/assets/home/diagnoses.webp" width="1200" height="919" loading="lazy" decoding="async" alt="Established diagnoses and diagnosis considerations with ICD-10 codes" /></div></figure>
+      <figure class="sx dark"><figcaption><h3>Beyond the heart</h3><p>Fracture, cancer screening, aortic aneurysm and liver, from the same chart.</p></figcaption><div class="sx-img"><img src="/assets/home/checklist.webp" width="1200" height="869" loading="lazy" decoding="async" alt="Checklist for a demo patient: fracture, vascular event and cancer screening" /></div></figure>
+    </div>
+    <p class="wall-more"><b>Also in the note:</b> incidental imaging findings that ask for follow-up, medication safety with kidney function, and the guideline behind each step. <a class="go" href="/how-it-works">See how it works</a></p>
+  </div>
+</section>
+
+<!-- INSIDE THE EHR -->
+<section class="inside" id="inside" aria-labelledby="ins-h2">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="ins-h2">Built to live in the chart.</h2>
+      <p class="lede">Start today with copy and paste. Risk Continuum is designed to go further: open with the patient, read the record, and have the plan drafted.</p>
+    </div>
+    <div class="ins-grid">
+      <div class="ins-steps" role="tablist" aria-label="Ways to work with the EHR">
+        <button type="button" role="tab" id="ins-t0" aria-controls="ins-win" aria-selected="true"><b>Copy and paste</b><span class="status now">Available now</span><span>Works beside any EHR, with nothing to install. Paste chart text, and copy the note back.</span></button>
+        <button type="button" role="tab" id="ins-t1" aria-controls="ins-win" aria-selected="false" tabindex="-1"><b>Opens with the patient</b><span class="status test">Built, in testing</span><span>SMART on FHIR is designed to open from the chart and fill the worksheet from the record. Read-only, with no copying.</span></button>
+        <button type="button" role="tab" id="ins-t2" aria-controls="ins-win" aria-selected="false" tabindex="-1"><b>A summary as the chart opens</b><span class="status test">Built, in testing</span><span>One card with the stage, the risk and the steps worth considering, designed to appear before you ask.</span></button>
+        <button type="button" role="tab" id="ins-t3" aria-controls="ins-win" aria-selected="false" tabindex="-1"><b>The plan, drafted</b><span class="status test">Prototype</span><span>What you and the patient agree on, designed to become draft orders. You review. You sign.</span></button>
+      </div>
+      <div class="ins-win" id="ins-win" role="tabpanel" aria-labelledby="ins-t0" data-s="0">
+        <div class="ins-bar"><i></i><i></i><i></i><span>Illustration of an EHR, demo patient</span></div>
+        <div class="ins-body">
+          <div class="ins-chart" aria-hidden="true"><p class="ins-pt"><b>Luis Herrera</b>52, man</p><div class="ins-text" id="ins-text"></div></div>
+          <div class="ins-rc"><div class="ins-rcbar"><svg viewBox="0 0 900 190" class="ins-dots" aria-hidden="true"><g fill="#861327" transform="translate(-44 -46) scale(.675)"><circle cx="372" cy="191" r="19"/><circle cx="507" cy="186" r="35"/><circle cx="669" cy="180" r="51"/><circle cx="851" cy="172" r="65"/><circle cx="1050" cy="161" r="80"/></g></svg><span id="ins-from"></span></div><img src="/assets/home/visit-view.webp" width="1200" height="1925" loading="lazy" decoding="async" alt="Risk Continuum open beside the chart" /></div>
+          <div class="ins-card" id="ins-card"></div>
+          <div class="ins-draft" id="ins-draft"></div>
+        </div>
+      </div>
+    </div>
+    <p class="ins-note">SMART on FHIR, the card and draft orders have been tested with test patients only. Each organization approves its own connection. <a class="go" href="/partners#ehr">See what&rsquo;s ready</a></p>
   </div>
 </section>
 
@@ -358,6 +379,27 @@ Management Considerations:
       <blockquote>&ldquo;It actually convinced me to get more serious about my own&nbsp;health.&rdquo;</blockquote>
     </div>
   </figure>
+</section>
+
+<!-- WHERE THIS GOES -->
+<section class="pan" id="panel" aria-labelledby="pan-h2">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="pan-h2">One patient today. Every&nbsp;patient&nbsp;next.</h2>
+      <p class="lede">The same engine, across a whole panel: where prevention could matter most, and what might help. Each dot is a made-up patient Risk Continuum has already assessed.</p>
+    </div>
+    <div class="pan-tabs" id="pan-tabs" role="group" aria-label="Sort the panel by"></div>
+    <div class="pan-stage"><canvas id="pan-dots" role="img" aria-label=""></canvas><ul class="pan-cols" id="pan-cols"></ul></div>
+    <p class="limits" id="pan-cap"></p>
+    <div class="next">
+      <h3>On the way</h3>
+      <ul>
+        <li><b>The whole panel</b><span class="status">Concept</span><p>Prevention across a practice, ordered by what matters for each patient.</p></li>
+        <li><b>AI that stays on the device</b><span class="status">In development</span><p>An AI reader for harder report wording, designed to run locally, so the AI stays on the device. Fixed rules still do the clinical math.</p></li>
+        <li><b>A living assessment</b><span class="status">Planned</span><p>Designed to look again when a new result arrives, so the plan keeps up with the patient.</p></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- DEMO CASES -->
@@ -400,7 +442,7 @@ Management Considerations:
       <h2 class="h2" id="trust-h2">Engineered for clinical trust.</h2>
     </div>
     <ul class="trust">
-      <li><h3>Fixed rules</h3><p>The same confirmed inputs, in the same version, always give the same assessment. AI isn&rsquo;t used.</p></li>
+      <li><h3>Fixed rules</h3><p>The same confirmed inputs, in the same version, always give the same assessment.</p></li>
       <li><h3>Cited guidelines</h3><p>ACC/AHA, ADA, KDIGO, USPSTF and bone health guidance, with the source beside each step.</p></li>
       <li><h3>Checked before release</h3><p>More than 15,000 automated software tests, and PREVENT results that match the AHA&rsquo;s own code for 725 test patients.</p></li>
       <li><h3>Private</h3><p>The chart is read in your browser and stays on your device.</p></li>

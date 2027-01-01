@@ -134,13 +134,14 @@
 
   /* ---- The chart, read line by line. Rows are the same engine rows as George's board below. ---- */
   (function () {
-    var sec = $("read"), box = $("read-lines"), list = $("read-list"), n = $("read-n"), C = T.chart, lines = [], rows = {}, last = -1, lh = 26, ticking = false;
+    var sec = $("read"), box = $("read-lines"), list = $("read-list"), n = $("read-n"), C = T.chart, lines = [], rows = {}, last = -1, lh = 26;
     C.lines.forEach(function (t) { var s = document.createElement("span"); s.textContent = t.replace(/^\t/, "  "); box.appendChild(s); lines.push(s); });
     document.querySelectorAll("#ev-p3 .ev-list > li").forEach(function (li) {
       var c = li.cloneNode(true), name = c.querySelector("h3").textContent;
       if (!C.reads.some(function (r) { return r[1] === name; })) return;
-      c.classList.remove("in"); rows[name] = c; list.appendChild(c);
+      c.classList.remove("in"); rows[name] = c; c.querySelectorAll("p").forEach(function (p) { p.innerHTML = p.innerHTML.replace(/LDL-C \d+/g, "<span style=\"white-space:nowrap\">$&</span>"); });
     });
+    C.reads.slice().sort(function (x, y) { return x[0] - y[0]; }).forEach(function (q) { if (!rows[q[1]].parentNode) list.appendChild(rows[q[1]]); }); // in the order the chart gives them, so the list fills from the top
     var small = function () { return window.innerWidth <= 720; };
     if (reduced) {
       sec.classList.add("still"); lines.forEach(function (s) { s.classList.add("seen"); });
@@ -153,24 +154,31 @@
       f.className = "read-fly"; f.textContent = text.trim().replace(/\t/g, "  "); f.style.left = a.left + "px"; f.style.top = a.top + "px"; document.body.appendChild(f);
       f.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + (b.left - a.left) + "px," + (b.top - a.top + 6) + "px) scale(.86)", opacity: .15 }], { duration: 620, easing: "cubic-bezier(.3,.7,.2,1)" }).onfinish = function () { f.remove(); };
     }
-    function step() {
-      ticking = false;
-      var r = sec.getBoundingClientRect(), p = clamp(-r.top / (r.height - window.innerHeight) / .9), at = p * (lines.length - 1), i = r.top > 0 ? -1 : Math.floor(at);
-      lh = lines[0].offsetHeight; box.style.transform = "translateY(" + (-at * lh).toFixed(1) + "px)";
-      if (i === last) return;
-      var jump = Math.abs(i - last) > 24;
-      lines.forEach(function (s, k) { s.classList.toggle("seen", k <= i); });
-      var done = {};
+    // Plays by itself once in view: the first result lands at 0.35 s and the last about 3 s later, however far apart their lines are.
+    var beam = sec.querySelector(".read-beam"), N = lines.length, keys = [[0, 0]], t = 350, half = 0;
+    C.reads.map(function (q) { return q[0]; }).sort(function (x, y) { return x - y; }).forEach(function (k) { if (k > keys[keys.length - 1][1]) { keys.push([t, k]); t += 430; } });
+    if (keys[keys.length - 1][1] < N - 1) keys.push([t, N - 1]);
+    var END = keys[keys.length - 1][0];
+    function size() { lh = lines[0].offsetHeight; half = Math.min((N - 1) / 2, box.parentNode.clientHeight / 2 / lh - 1); }
+    function place(at) { var p = clamp((at - half) / (N - 1 - 2 * half)) * (N - 1 - 2 * half) + half; box.style.transform = "translateY(" + (-p * lh).toFixed(1) + "px)"; beam.style.transform = "translateY(" + ((at - p) * lh).toFixed(1) + "px)"; }
+    function read(i) {
+      for (var k = last + 1; k <= i; k++) lines[k].classList.add("seen");
       C.reads.forEach(function (q) {
-        var hit = q[0] <= i, was = lines[q[0]].classList.contains("hit"), row = rows[q[1]];
-        lines[q[0]].classList.toggle("hit", hit); done[q[1]] = done[q[1]] || hit;
-        if (hit && !was && !jump && i > last) { fly(lines[q[0]], row, C.lines[q[0]]); row.classList.remove("now"); void row.offsetWidth; row.classList.add("now"); }
+        if (q[0] > i || q[0] <= last) return;
+        var row = rows[q[1]]; lines[q[0]].classList.add("hit"); fly(lines[q[0]], row, C.lines[q[0]]); row.classList.add("in"); row.classList.remove("now"); void row.offsetWidth; row.classList.add("now");
       });
-      Object.keys(rows).forEach(function (k) { rows[k].classList.toggle("in", !!done[k]); });
       n.textContent = i + 1; last = i;
     }
-    var ask = function () { if (!ticking) { ticking = true; requestAnimationFrame(step); } };
-    window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask); step();
+    var el = 0, at = 0, prev = 0, running = false;
+    function frame(now) {
+      el += Math.min(50, now - prev); prev = now;
+      for (var k = 1; k < keys.length - 1 && el > keys[k][0]; k++);
+      var a = keys[k - 1], b = keys[k]; at = a[1] + (b[1] - a[1]) * clamp((el - a[0]) / (b[0] - a[0]));
+      place(at); var i = Math.floor(at + .001); if (i > last) read(i);
+      if (el < END) requestAnimationFrame(frame);
+    }
+    size(); place(0); window.addEventListener("resize", function () { size(); place(at); });
+    seen(box.parentNode, function (v) { if (!v || running) return; running = true; size(); prev = performance.now(); requestAnimationFrame(frame); }, small() ? "0px 0px -20% 0px" : "0px 0px -40% 0px");
   })();
 
   /* ---- The conversation: the same patient as 100 people. ---- */

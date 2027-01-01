@@ -6,7 +6,9 @@ Needs the app's API requirements (fastapi). Writes one block of index.html, <!--
   panel   every made-up patient in the app's clinical snapshots: age, PREVENT 10- and 30-year risk,
           and how the engine marked the cholesterol, blood pressure and kidney steps (the opening's curves, the panel view)
   chart   one Showcase patient's chart text, with the lines each event was read from
-  ehr     the card the CDS Hooks service returns for one Showcase patient, and the draft plan for the same visit
+  ehr     for the film: the card the CDS Hooks service returns for one Showcase patient, today and at the visit before,
+          its signal contributors, the diagnosis considerations from its note, the draft orders, and PREVENT with a statin and systolic BP at 120
+  ct      for the film: one site patient's chest CT report
 Nothing is typed by hand. READS pairs a chart line with the event it informs; the script stops if a line is gone.
 """
 from __future__ import annotations
@@ -20,7 +22,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CHART_PATIENT, EHR_PATIENT = "george-whitaker", "luis-herrera"
+CHART_PATIENT, EHR_PATIENT, CT_PATIENT = "george-whitaker", "luis-herrera", "teresa-vance"
 STATE = {"action": 2, "consider": 1}
 READS = [  # regex for one chart line, the event it informs, in chart order
     (r"Packs/day: .*Pack years: 36", "Aortic aneurysm"),
@@ -56,12 +58,13 @@ def story(app: Path) -> dict:
     sys.path.insert(0, str(app))
     from api.cds_hooks import build_card
     from api.headless_worksheet import WorksheetSession
+    from api.simulate import simulate
     from modules.actions.cart import build_prevention_cart
     from tools import showcase
 
-    def visit(pid: str) -> tuple:
+    def visit(pid: str, back: int = 1) -> tuple:
         record = showcase.get(pid)
-        on = record.visits.strip().splitlines()[-1].split()[0]
+        on = record.visits.strip().splitlines()[-back].split()[0]
         return record, on, showcase.run_visit(record, on, WorksheetSession())
 
     record, on, _ = visit(CHART_PATIENT)
@@ -80,13 +83,33 @@ def story(app: Path) -> dict:
     card = build_card(result, res["report"], "")
     actions = {a["label"]: a["headline"] for a in res["report"]["actions"]}
     cart = build_prevention_cart(patient, result, modules={m: res["modules"].get(m) for m in ("bone", "cancer", "aorta", "liver")})
+    base = simulate(res["session"], {})
+    patch = {lever["id"]: lever["patch"] for lever in base["levers"]}
+    both = simulate(res["session"], {**patch["statin"], **patch["bp"]})["plan"]
+    now = base["now"]
+    _, before_on, before = visit(EHR_PATIENT, 2)
+    before_card = build_card(before["session"].last[1], before["report"], "")
+
+    sys.path.insert(0, str(Path(__file__).parent))
+    from site_cases import SITE_RECORDS
+    ct = next(e[2] for e in SITE_RECORDS[CT_PATIENT].events if e[1] == "imaging")
     return {
         "panel": panel(app),
         "chart": {"who": record_name(showcase, CHART_PATIENT), "lines": lines, "reads": reads},
         "ehr": {"summary": card["summary"].removeprefix("Risk Continuum: "), "level": re.search(r"\*\*(.+?)\*\*", card["detail"])[1],
                 "lines": [[k, actions[k]] for k in re.findall(r"^- ([^:]+):", card["detail"], re.M)],
-                "draft": [[c["title"], c["group"], bool(c.get("preselected"))] for c in cart["candidates"]]},
+                "draft": [[c["title"], c["group"], bool(c.get("preselected"))] for c in cart["candidates"]],
+                "drivers": [c["value_label"] for c in res["report"]["rss"]["contributors"]], "diagnoses": note(res, "Diagnosis Considerations"),
+                "on": on, "before": {"on": before_on, "summary": before_card["summary"].removeprefix("Risk Continuum: ")},
+                "r10": [now["ascvd_10y"], both["ascvd_10y"]], "r30": [now["ascvd_30y"], both["ascvd_30y"]]},
+        "ct": ct,
     }
+
+
+def note(res: dict, title: str) -> list[str]:
+    """One pipe-separated line of the clinical note, without the dated qualifiers in parentheses."""
+    line = re.search(rf"^{title}:\n(.*)$", res["report"]["emr_note"], re.M)[1]
+    return [re.sub(r" \(dated.*\)$", "", x) for x in line.split(" | ")]
 
 
 def record_name(showcase, pid: str) -> str:

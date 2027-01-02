@@ -6,7 +6,7 @@
   "engine_revision": "3f14b8f348088bc847e78999eeb488df1fbe1bd6",
   "tested_application_revision": "1a7b573e40962f6b59c6f908c7ec482bcdc5045a",
   "source_relationship": "The methods, rules and weights documented here describe engine_revision, deployed to production on December 26, 2026. The checks below were recorded on tested_application_revision, whose files are identical to the head of application PR #512.",
-  "deployment_note": "The tested revision is merged and not yet deployed; it ships with the next release.",
+  "deployment_note": "The tested revision was deployed to the production API and web services on January 2, 2027, as part of release aff26a15ac9cf6e51f4eabda9993997c92fd44f5, which adds application PRs #510, #511 and #514. The full checks passed on the head of PR #514, whose files are identical to that release; the counts below are from the tested revision.",
   "current_ci": {
     "record": "https://github.com/shereefelibiary-tech/rcckm-nextjs-preview/pull/512",
     "recorded_head": "21806fa7c9ec3b799fafd6c8193e5690d527ac18",

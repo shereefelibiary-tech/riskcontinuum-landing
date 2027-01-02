@@ -1265,3 +1265,4 @@ footer .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 
 .built .stat p { color: #F3D5DA; }
 @media (max-width: 980px) { .built { grid-template-columns: repeat(2, 1fr); } .built .stat { padding: 28px 24px; } }
 @media (max-width: 560px) { .built { grid-template-columns: 1fr; } }
+.built-epic { max-width: 46em; margin: 32px 0 0; font-size: 20px; line-height: 1.5; color: #F3D5DA; } .built-epic b { color: #fff; } .built-tm { margin: 12px 0 0; font-size: 15px; color: #E2B9C1; }
